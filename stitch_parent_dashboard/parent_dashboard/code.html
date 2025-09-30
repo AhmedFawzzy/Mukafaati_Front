@@ -1,0 +1,209 @@
+<html><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Be+Vietnam+Pro%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<title>Stitch Design</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+      :root {
+        --primary-50: #f0fdf4;
+        --primary-100: #dcfce7;
+        --primary-200: #bbf7d0;
+        --primary-300: #86efac;
+        --primary-400: #4ade80;
+        --primary-500: #22c55e;
+        --primary-600: #16a34a;
+        --primary-700: #15803d;
+        --primary-800: #166534;
+        --primary-900: #14532d;
+        --primary-950: #052e16;
+      }
+      .active-nav {
+        background-color: var(--primary-50);
+        color: var(--primary-600);
+        font-weight: 700;
+      }
+    </style>
+</head>
+<body class="bg-gray-50 font-['Be_Vietnam_Pro',_'Noto_Sans',_sans-serif]">
+<div class="relative flex min-h-screen w-full overflow-x-hidden group/design-root">
+<div class="layout-container flex h-full w-full grow">
+<aside class="flex w-64 flex-col border-r border-solid border-gray-200 bg-white">
+<div class="flex h-[65px] items-center gap-4 border-b border-solid border-gray-200 px-6">
+<div class="flex h-8 w-8 items-center justify-center rounded-full bg-primary-500 text-white">
+<span class="material-symbols-outlined">stars</span>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-[-0.015em] text-gray-800">My Reward</h2>
+</div>
+<nav class="flex flex-col gap-2 p-4">
+<a class="flex items-center gap-3 rounded-md px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 active-nav" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 rounded-md px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<span>Tasks</span>
+</a>
+<a class="flex items-center gap-3 rounded-md px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span>Rewards</span>
+</a>
+<a class="flex items-center gap-3 rounded-md px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100" href="#">
+<span class="material-symbols-outlined">child_care</span>
+<span>Children</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-4 border-t border-solid border-gray-200 p-6">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD2cbxI-bG7zWvKbmKjLnNDAf9NRAhnU6vf7fderwN5mhxavkL6FeTSiLfNvpAdzyQtn1ViD1Sjj8TQxYCqzAAntUcxgZp3lFMuNb3JNqwYzvqc03MJGhKb4mspnb8qCmzjEHwMdjbxQ08-IENk6WyZnjrNGpOy27R-t8VkPyweOoMriZ_H7mKKDc0uh3waHYIohB9RnX3yXs5q_G9SfOOzkD4wU-ywA8avbco4DT8rTneL9WMDLUP2e9nwGYO6YBDprmQw0fmt9yQ");'></div>
+<div>
+<p class="text-sm font-bold text-gray-800">John Doe</p>
+<p class="text-xs text-gray-500">Parent</p>
+</div>
+</div>
+<button class="flex h-10 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg border border-gray-200 bg-white text-sm font-medium text-gray-700 hover:bg-gray-100">
+<span class="material-symbols-outlined">logout</span>
+<span>Log out</span>
+</button>
+</div>
+</aside>
+<div class="flex flex-1 flex-col">
+<header class="flex h-[65px] items-center justify-end whitespace-nowrap border-b border-solid border-gray-200 bg-white px-10">
+<div class="flex items-center gap-4">
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="flex-1 px-10 py-8">
+<div class="mx-auto max-w-7xl">
+<div class="mb-8">
+<h1 class="text-3xl font-bold leading-tight text-gray-900">Dashboard</h1>
+<p class="text-base font-normal leading-normal text-gray-500">Manage your children's tasks and rewards</p>
+</div>
+<div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
+<div class="lg:col-span-2">
+<section>
+<h2 class="mb-4 text-xl font-bold leading-tight tracking-[-0.015em] text-gray-800">Children Overview</h2>
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+<div class="flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<p class="text-lg font-bold leading-tight text-gray-900">Sophia</p>
+<p class="text-sm font-normal leading-normal text-gray-500">Age 8</p>
+</div>
+<div class="h-16 w-16 flex-shrink-0 rounded-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBGB47c_B5Xdew6WIdXtw97-AhycLD7oMsyEvKd1m3Kpaa4hTDnGFkuRk_TlmJtgypLzcqqlx1tZSFk8JrcFgr-yxuCds_1Pca7S64qmafQxESOKRQEhndtJ8sCsZGBSXYsCrfcR1P7q1dGKu43U0x1EaD5Tas-Zb3KKxJ7Nw4dMR7RZgdAIIYqREc2I5q0r3ke4Ti0zvf4i7wXiN6Fl1OzyTVWZHsg1Rw22cyc7FvY55SB5oT6yCT1i9cT7RVeppboCeDsX2mtTus");'></div>
+</div>
+<div class="flex items-center gap-2 text-sm font-medium">
+<div class="flex items-center gap-1 text-yellow-500">
+<span class="material-symbols-outlined text-base">star</span>
+<span>2,500 pts</span>
+</div>
+<span class="text-gray-400">·</span>
+<div class="flex items-center gap-1 text-green-500">
+<span class="material-symbols-outlined text-base">task_alt</span>
+<span>12 tasks</span>
+</div>
+</div>
+<button class="flex h-10 w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-primary-500 text-sm font-bold leading-normal text-white hover:bg-primary-600">
+<span>View Profile</span>
+</button>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<p class="text-lg font-bold leading-tight text-gray-900">Ethan</p>
+<p class="text-sm font-normal leading-normal text-gray-500">Age 10</p>
+</div>
+<div class="h-16 w-16 flex-shrink-0 rounded-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA9Hk2Im0lO9TDOHqBNzlz0g2HkDwM9x7yu-64Sv2rKRTRQ7zfajB_eMgxanuym67cWMq-rILORwGUEmhThHXXMegNF2ulmVORp4yWspDDXr3px7Oke4aXRWtiHn9jtqO5RanyrEgy6WFUI8O-tU64QZt8eFbjmNtaL9kSZQAup-lhIATmDrvPUmMzE32FW_JsaztewLQCMgu1Ze7VaLWbaLSFUvkvh6u4yiDDBd05DCHq08ANI7K92w5bLck9ApIdxZ8z51KNBSpU");'></div>
+</div>
+<div class="flex items-center gap-2 text-sm font-medium">
+<div class="flex items-center gap-1 text-yellow-500">
+<span class="material-symbols-outlined text-base">star</span>
+<span>3,200 pts</span>
+</div>
+<span class="text-gray-400">·</span>
+<div class="flex items-center gap-1 text-green-500">
+<span class="material-symbols-outlined text-base">task_alt</span>
+<span>15 tasks</span>
+</div>
+</div>
+<button class="flex h-10 w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-primary-500 text-sm font-bold leading-normal text-white hover:bg-primary-600">
+<span>View Profile</span>
+</button>
+</div>
+</div>
+</section>
+<section class="mt-8">
+<h2 class="mb-4 text-xl font-bold leading-tight tracking-[-0.015em] text-gray-800">Recent Activity</h2>
+<div class="space-y-4">
+<div class="flex items-center justify-between rounded-lg border border-gray-200 bg-white p-4">
+<div class="flex items-center gap-4">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-green-600">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div>
+<p class="font-medium text-gray-800">Completed Chores</p>
+<p class="text-sm text-gray-500">Sophia earned +20 points.</p>
+</div>
+</div>
+<p class="text-sm text-gray-500">2 hours ago</p>
+</div>
+<div class="flex items-center justify-between rounded-lg border border-gray-200 bg-white p-4">
+<div class="flex items-center gap-4">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-yellow-100 text-yellow-600">
+<span class="material-symbols-outlined">star</span>
+</div>
+<div>
+<p class="font-medium text-gray-800">Redeemed Reward</p>
+<p class="text-sm text-gray-500">Ethan spent 100 points on "Extra TV Time".</p>
+</div>
+</div>
+<p class="text-sm text-gray-500">3 hours ago</p>
+</div>
+</div>
+</section>
+</div>
+<div class="lg:col-span-1">
+<section>
+<h2 class="mb-4 text-xl font-bold leading-tight tracking-[-0.015em] text-gray-800">Pending Approvals</h2>
+<div class="space-y-4 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-600">
+<span class="material-symbols-outlined">book</span>
+</div>
+<div class="flex-grow">
+<p class="font-medium text-gray-800">Complete Reading Assignment</p>
+<p class="text-sm text-gray-500">Sophia</p>
+</div>
+<button class="flex h-9 min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-primary-500 px-4 text-sm font-medium text-white hover:bg-primary-600">
+<span class="truncate">Approve</span>
+</button>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-600">
+<span class="material-symbols-outlined">calculate</span>
+</div>
+<div class="flex-grow">
+<p class="font-medium text-gray-800">Finish Math Homework</p>
+<p class="text-sm text-gray-500">Ethan</p>
+</div>
+<button class="flex h-9 min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-primary-500 px-4 text-sm font-medium text-white hover:bg-primary-600">
+<span class="truncate">Approve</span>
+</button>
+</div>
+<button class="mt-4 flex h-10 w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-gray-100 text-sm font-bold leading-normal text-gray-700 hover:bg-gray-200">
+<span>View All</span>
+</button>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+</body></html>

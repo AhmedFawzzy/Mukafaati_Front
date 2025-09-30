@@ -2,26 +2,188 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AuthProvider, useAuth } from "@/contexts/AuthContext";
+import { BalanceProvider } from "@/contexts/BalanceContext";
+import ProtectedRoute from "@/components/auth/ProtectedRoute";
+import AuthGuard from "@/components/auth/AuthGuard";
+import DashboardLayout from "@/components/layout/DashboardLayout";
 import Index from "./pages/Index";
+import Tasks from "./pages/Tasks";
+import TaskCreate from "./pages/TaskCreate";
+import TaskCreateFromTemplate from "./pages/TaskCreateFromTemplate";
+import TaskSubmission from "./pages/TaskSubmission";
+import TaskTemplates from "./pages/TaskTemplates";
+import TaskTemplateCreate from "./pages/TaskTemplateCreate";
+import Rewards from "./pages/Rewards";
+import Children from "./pages/Children";
+import AddChild from "./pages/AddChild";
+import EditChild from "./pages/EditChild";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+// Component to handle authenticated routes
+const AuthenticatedApp = () => {
+  return (
+    <AuthGuard>
+      <Routes>
+        <Route path="/login" element={<Navigate to="/" replace />} />
+        <Route path="/register" element={<Navigate to="/" replace />} />
+        <Route 
+          path="/" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Admin']}>
+              <Index />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/tasks" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Child', 'Admin']}>
+              <Tasks />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/tasks/create" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Admin']}>
+              <TaskCreate />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/tasks/create-from-template" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Admin']}>
+              <TaskCreateFromTemplate />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/tasks/:taskId/submit" 
+          element={
+            <ProtectedRoute requiredRoles={['Child', 'Parent', 'Admin']}>
+              <TaskSubmission />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/templates" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Admin']}>
+              <TaskTemplates />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/templates/create" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Admin']}>
+              <TaskTemplateCreate />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/rewards" 
+          element={
+            <ProtectedRoute requiredRoles={['Child', 'Parent', 'Admin']}>
+              <Rewards />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/children" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Admin']}>
+              <Children />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/children/add" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Admin']}>
+              <AddChild />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/children/edit/:id" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Admin']}>
+              <EditChild />
+            </ProtectedRoute>
+          } 
+        />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </AuthGuard>
+  );
+};
+
+// Component to handle unauthenticated routes
+const UnauthenticatedApp = () => {
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="*" element={<Navigate to="/login" replace />} />
+    </Routes>
+  );
+};
+
+// Main App Router
+const AppRouter = () => {
+  const { user, isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <div className="flex flex-col items-center space-y-4">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (isAuthenticated && user) {
+    return (
+      <BalanceProvider>
+        <DashboardLayout>
+          <AuthenticatedApp />
+        </DashboardLayout>
+      </BalanceProvider>
+    );
+  }
+
+  return <UnauthenticatedApp />;
+};
+
+const App = () => {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter
+            future={{
+              v7_startTransition: true,
+              v7_relativeSplatPath: true,
+            }}
+          >
+            <AppRouter />
+          </BrowserRouter>
+        </TooltipProvider>
+      </AuthProvider>
+    </QueryClientProvider>
+  );
+};
 
 export default App;

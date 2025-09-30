@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stitch Design</title>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#46ec13",
+            "background-light": "#f6f8f6",
+            "background-dark": "#142210",
+          },
+          fontFamily: {
+            "display": ["Lexend"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.5rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#142210] dark:text-[#f6f8f6]">
+<div class="flex min-h-screen">
+<aside class="flex flex-col w-72 bg-white/50 dark:bg-black/10 p-4 border-r border-black/5 dark:border-white/5">
+<div class="flex items-center gap-3 mb-8 p-2">
+<div class="w-10 h-10 rounded-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBis0dA_Wx0HPcEZjWjYmnKrbE0ze1BmC2HLVI9ckcnbAyt0Vwjlt3DC9T_iYOoeUCJ2mjIPQMmJ1U1A2UcEWF03duO3RSMTqJqmSEq6Un9vye74b62Lxix_OrFyslXVPAFMOMLNKrudMEedR2KOYMVkypT3Xhgke4PDU-iCm6hqZBUL402uIdHg6yGH8mV4h7MVv_CYKG1PMCieDr7Xa4mPecmmybJXw3usJZLkOsMemr9W27NMuCFV6LwWtxp4jvIMmaxro8XIc0");'></div>
+<span class="font-bold text-lg">Sarah</span>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-2 rounded text-[#142210]/60 dark:text-[#f6f8f6]/60 hover:bg-primary/10 dark:hover:bg-primary/20 hover:text-[#142210] dark:hover:text-[#f6f8f6]" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-medium">Home</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded bg-primary/20 dark:bg-primary/30 text-[#142210] dark:text-[#f6f8f6] font-semibold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">list_alt</span>
+<span class="font-medium">Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded text-[#142210]/60 dark:text-[#f6f8f6]/60 hover:bg-primary/10 dark:hover:bg-primary/20 hover:text-[#142210] dark:hover:text-[#f6f8f6]" href="#">
+<span class="material-symbols-outlined">redeem</span>
+<span class="font-medium">Rewards</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 rounded text-[#142210]/60 dark:text-[#f6f8f6]/60 hover:bg-primary/10 dark:hover:bg-primary/20 hover:text-[#142210] dark:hover:text-[#f6f8f6]" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-medium">History</span>
+</a>
+</nav>
+<a class="flex items-center gap-3 px-4 py-2 mt-auto rounded text-[#142210]/60 dark:text-[#f6f8f6]/60 hover:bg-primary/10 dark:hover:bg-primary/20 hover:text-[#142210] dark:hover:text-[#f6f8f6]" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</aside>
+<main class="flex-1 p-8">
+<div class="max-w-2xl mx-auto">
+<header class="mb-8">
+<h1 class="text-4xl font-bold tracking-tight">Submit Task Record</h1>
+<p class="text-[#142210]/60 dark:text-[#f6f8f6]/60 mt-2">Complete the form below to submit your completed task.</p>
+</header>
+<form class="space-y-6">
+<div>
+<label class="block text-sm font-medium mb-1" for="task-name">Task Name</label>
+<input class="form-input w-full rounded border-black/10 dark:border-white/10 bg-background-light dark:bg-background-dark focus:ring-primary focus:border-primary text-base" id="task-name" type="text" value="Read Surah Al-Fatiha"/>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1" for="reflection">Reflection (Optional)</label>
+<textarea class="form-textarea w-full rounded border-black/10 dark:border-white/10 bg-background-light dark:bg-background-dark focus:ring-primary focus:border-primary min-h-28 text-base" id="reflection" placeholder="Write a short reflection on the task..."></textarea>
+</div>
+<div>
+<label class="block text-sm font-medium mb-1" for="answers">Answers (Optional)</label>
+<textarea class="form-textarea w-full rounded border-black/10 dark:border-white/10 bg-background-light dark:bg-background-dark focus:ring-primary focus:border-primary min-h-28 text-base" id="answers" placeholder="Input answers to questions..."></textarea>
+</div>
+<div>
+<h3 class="text-lg font-semibold mb-2">Attachments</h3>
+<div class="flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-primary/40 p-12 bg-primary/5 dark:bg-primary/10">
+<div class="flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-4xl text-primary mb-2">cloud_upload</span>
+<p class="font-semibold">Attach Media</p>
+<p class="text-sm text-[#142210]/60 dark:text-[#f6f8f6]/60">Add voice recordings or photos</p>
+</div>
+<button class="flex items-center justify-center gap-2 rounded bg-primary/20 dark:bg-primary/30 px-4 py-2 text-sm font-bold text-[#142210] dark:text-[#f6f8f6] hover:bg-primary/30 dark:hover:bg-primary/40" type="button">
+<span class="material-symbols-outlined text-base">upload_file</span>
+<span>Upload</span>
+</button>
+</div>
+</div>
+<div class="flex justify-end pt-4">
+<button class="flex items-center justify-center gap-2 rounded-lg h-12 px-6 bg-primary text-black font-bold hover:opacity-90 transition-opacity" type="submit">
+<span>Submit Task</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+</div>
+
+</body></html>

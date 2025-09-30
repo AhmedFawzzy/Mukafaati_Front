@@ -1,55 +1,60 @@
 import { Button } from "@/components/ui/button";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { useBalance } from "@/contexts/BalanceContext";
 
-const Header = () => {
-  const navigate = useNavigate();
+interface HeaderProps {
+  onMenuClick: () => void;
+}
+
+const Header = ({ onMenuClick }: HeaderProps) => {
   const location = useLocation();
-
-  const navItems = [
-    { name: "Dashboard", path: "/" },
-    { name: "Tasks", path: "/tasks" },
-    { name: "Rewards", path: "/rewards" },
-    { name: "Children", path: "/children" },
-  ];
-
-  const isActivePath = (path: string) => {
-    return location.pathname === path;
-  };
+  const { balance } = useBalance();
+  
+  // Show balance only on rewards page
+  const showBalance = location.pathname === '/rewards';
 
   return (
-    <header className="sticky top-0 z-50 flex items-center justify-between border-b border-border bg-card/80 px-6 py-3 backdrop-blur-sm lg:px-10">
-      <div className="flex items-center gap-4">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-md">
-          <span className="material-symbols-outlined text-2xl animate-bounce-gentle">stars</span>
+    <header className="flex h-[65px] items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 bg-white px-4 sm:px-6 lg:px-10">
+      {/* Mobile Menu Button */}
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={onMenuClick}
+        className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full text-gray-600 hover:bg-gray-100"
+      >
+        <span className="material-symbols-outlined">menu</span>
+      </Button>
+
+      {/* Mobile Title */}
+      <div className="lg:hidden flex items-center gap-2">
+        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-white">
+          <span className="material-symbols-outlined text-sm">stars</span>
         </div>
-        <h1 className="text-xl font-bold text-foreground">My Reward</h1>
+        <h1 className="text-lg font-bold text-gray-800">My Reward</h1>
       </div>
 
-      <nav className="hidden items-center gap-8 md:flex">
-        {navItems.map((item) => (
-          <button
-            key={item.path}
-            onClick={() => navigate(item.path)}
-            className={`text-sm font-medium transition-all duration-200 hover:text-primary ${
-              isActivePath(item.path)
-                ? "text-primary font-bold border-b-2 border-primary pb-1"
-                : "text-muted-foreground"
-            }`}
-          >
-            {item.name}
-          </button>
-        ))}
-      </nav>
+      {/* Desktop spacer */}
+      <div className="hidden lg:block"></div>
 
+      {/* Right side items */}
       <div className="flex items-center gap-4">
-        <Button variant="ghost" size="sm" className="relative rounded-full p-2">
+        {/* Balance Display (only on rewards page) */}
+        {showBalance && (
+          <div className="flex items-center gap-3 rounded-full bg-primary-100 px-4 py-2">
+            <span className="material-symbols-outlined text-primary-600">local_activity</span>
+            <p className="text-sm sm:text-lg font-bold text-primary-800">Your Balance: {balance}</p>
+          </div>
+        )}
+
+        {/* Notifications */}
+        <Button 
+          variant="ghost" 
+          size="sm" 
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 relative"
+        >
           <span className="material-symbols-outlined">notifications</span>
           <span className="absolute right-2 top-2 block h-2 w-2 rounded-full bg-primary animate-glow"></span>
         </Button>
-        
-        <div className="h-10 w-10 rounded-full bg-gradient-to-br from-primary-glow to-primary bg-cover bg-center flex items-center justify-center text-white font-bold text-sm shadow-md">
-          P
-        </div>
       </div>
     </header>
   );

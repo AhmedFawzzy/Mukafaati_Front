@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Reward - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --primary-50: #f0fdf4;
+            --primary-100: #dcfce7;
+            --primary-200: #bbf7d0;
+            --primary-300: #86efac;
+            --primary-400: #4ade80;
+            --primary-500: #22c55e;
+            --primary-600: #16a34a;
+            --primary-700: #15803d;
+            --primary-800: #166534;
+            --primary-900: #14532d;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+<div class="flex min-h-screen">
+<aside class="w-64 bg-white border-r border-gray-200 flex flex-col fixed top-0 left-0 h-full">
+<div class="px-6 py-4 border-b border-gray-200">
+<h1 class="text-xl font-bold text-gray-900">My Reward</h1>
+</div>
+<nav class="flex-grow p-4">
+<ul class="space-y-2">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 rounded-lg hover:bg-gray-100" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 rounded-lg hover:bg-gray-100" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="text-sm font-medium">Tasks</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 rounded-lg hover:bg-gray-100" href="#">
+<span class="material-symbols-outlined">redeem</span>
+<span class="text-sm font-medium">Rewards</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary-100 text-primary-700 rounded-lg" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-sm font-bold">Children</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 rounded-lg hover:bg-gray-100" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</li>
+</ul>
+</nav>
+<div class="p-4 border-t border-gray-200">
+<div class="flex items-center gap-3">
+<img alt="User avatar" class="h-10 w-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-0sNT9xgLTnMN0wesLqXFMGZOjVSHvXvcvcDm-JBmzHLjECZRpzTZpH02puJmcopCVlOh5q-_gMlBTJR5W2w4CjcFoqwLDEpGmWjn07WA5YCZrkXMXQMsGCY1TjHBU0LE1XIRJrbcJ7TEUq9cLJ5IEkLm7rgooMOLumL4eaOkmpelztB3Hc1-ZFEXHr9gCcqXUX5PsE2aLZhCKWvh94QX98e_w88Gqn64uJ2lNQ0MYz52K3-IgiHGOqLbMSgOFcq3RUEV2GG30ZA"/>
+<div>
+<p class="text-sm font-semibold text-gray-800">John Doe</p>
+<p class="text-xs text-gray-500">Parent</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="ml-64 flex-1 p-6 lg:p-8">
+<div class="mx-auto max-w-4xl">
+<div class="mb-8">
+<h1 class="text-3xl font-bold text-gray-900">Child Progress Report</h1>
+<p class="mt-1 text-gray-600">Track your child's task completion, streaks, and achievements.</p>
+</div>
+<div class="mb-6 border-b border-gray-200">
+<div class="flex gap-x-8">
+<a class="border-b-2 border-primary-500 py-3 text-sm font-semibold text-primary-600" href="#">Overview</a>
+<a class="border-b-2 border-transparent py-3 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700" href="#">Tasks</a>
+<a class="border-b-2 border-transparent py-3 text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700" href="#">Rewards</a>
+</div>
+</div>
+<div class="space-y-10">
+<section>
+<h2 class="text-xl font-bold text-gray-900">Task Completion</h2>
+<div class="mt-4 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+<div class="flex flex-col gap-2">
+<p class="text-base font-medium text-gray-600">Tasks Completed</p>
+<div class="flex items-baseline gap-x-4">
+<p class="text-4xl font-bold text-gray-900">75%</p>
+<div class="flex items-center gap-1 text-sm">
+<span class="font-medium text-gray-500">Last 30 Days</span>
+<span class="font-semibold text-green-600">+10%</span>
+</div>
+</div>
+</div>
+<div class="mt-6 h-48">
+<div class="grid h-full grid-cols-4 items-end gap-x-6">
+<div class="flex flex-col items-center gap-y-2">
+<div class="w-full rounded-t-lg bg-primary-200" style="height: 50%;"></div>
+<p class="text-xs font-medium text-gray-500">Week 1</p>
+</div>
+<div class="flex flex-col items-center gap-y-2">
+<div class="w-full rounded-t-lg bg-primary-200" style="height: 80%;"></div>
+<p class="text-xs font-medium text-gray-500">Week 2</p>
+</div>
+<div class="flex flex-col items-center gap-y-2">
+<div class="w-full rounded-t-lg bg-primary-400" style="height: 90%;"></div>
+<p class="text-xs font-bold text-gray-700">Week 3</p>
+</div>
+<div class="flex flex-col items-center gap-y-2">
+<div class="w-full rounded-t-lg bg-primary-200" style="height: 40%;"></div>
+<p class="text-xs font-medium text-gray-500">Week 4</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section>
+<h2 class="text-xl font-bold text-gray-900">Streaks</h2>
+<div class="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
+<div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+<p class="text-base font-medium text-gray-600">Current Streak</p>
+<p class="mt-2 text-3xl font-bold text-gray-900">5 Days</p>
+</div>
+<div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+<p class="text-base font-medium text-gray-600">Longest Streak</p>
+<p class="mt-2 text-3xl font-bold text-gray-900">12 Days</p>
+</div>
+</div>
+</section>
+<section>
+<h2 class="text-xl font-bold text-gray-900">Achievement Badges</h2>
+<div class="mt-4 grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+<div class="flex flex-col gap-3">
+<div class="w-full overflow-hidden rounded-xl bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuATLGP4pt_0ZQUq0jzB3Wjfzk6meoF_OyyJ9QxVu5q49b2ZItYu90AkSLFEaxh1SzDrRaw-rh5NaaPhNPkkSLAmkgy0D1d_Smavq-PquoWCvnG8xZpHnrYZBqfYTWC4uiHJFaLc8qMdIBil7z3TAtHd84tjVERfAstKVqRhB6xAzazHqqqq8vPLEIBxkUkZ0SwBPvHsMe6lIzZJlW2w7u7Xfj6MnB2weMxGvymQhnuSc9QZ98NCR4lO6rle7G_hFrP6ycRtJFFTb1k");'>
+<div class="aspect-square w-full"></div>
+</div>
+<div>
+<p class="font-semibold text-gray-800">Task Master</p>
+<p class="text-sm text-gray-500">Completed 50 tasks</p>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="w-full overflow-hidden rounded-xl bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBhYoqQeXrTL5VqDdxBTtRNIU_RcXwdJ_opYlSdlF3tbc-IPFEaK5qpXS6PAa0O_evPajEpnFCV7qnse_pn0IaVFLDlJNvckADsW5ex6hpwYTwV66H4qmTI6psSgGYB4BfVHUbTUt9uTFNchPyFchLSjCWbPo9Egjja4XbjWC_q2m-T8W5f7sRGO10PPmwYjBkrIfySKolUUUisZyagImieCP7F3YT6gcbDOYjv5IHmYBaUBN69DS9CaJXwaMOySibNiJVqqv0iRk0");'>
+<div class="aspect-square w-full"></div>
+</div>
+<div>
+<p class="font-semibold text-gray-800">Streak Champion</p>
+<p class="text-sm text-gray-500">Maintained a 10-day streak</p>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="w-full overflow-hidden rounded-xl bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDlNpRIX0Y7qCxS5nF5Zqpv6PHRZ0Wm8UZ14k0yHVgDU04K-mUq9qYJ9ewmUfmnmEOA97WZ_5g2urfWZiM7RfW2S4JqIlACED2XSkgpeW_tbsurtP0mFkzvtKxwsqvREhWNLtrLI3a_2LJV-Zs0bbhlsWVUWfdW1c5Gp9P2AmIlwkwas7BL2KeQ0J-eSM5Qi9scIV6uNSmU9S_P4-jpxTPMFEqK-8S_Ptz62uzh06SMbFEBmx4R2Q3pS7DgK-1t3jbyTBEpDvbRgoQ");'>
+<div class="aspect-square w-full"></div>
+</div>
+<div>
+<p class="font-semibold text-gray-800">Super Helper</p>
+<p class="text-sm text-gray-500">Helped with 20 chores</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

@@ -1,0 +1,134 @@
+<html><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<title>Stitch Design</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+      :root {
+        --primary-color: #46ec13;
+      }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+<div class="flex min-h-screen">
+<aside class="w-64 bg-white border-r border-gray-200 flex flex-col">
+<div class="p-6">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-12" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAI4jp12RXFy9RP6MsqJcimiWsMjvriRq4hOv_XWjYINmepVPO7ua4hk1ZoDfl2S3NcS9wXAYbD65oXJKWNLWKe_zv1gN1EPgtcx3kkLI_JlXXlrQY0AiNff9nZmDRq8ONII2zGr3Jz492jR8ip_T2O9abn3BXE72U-_atuwDHMHakewlBc4t-r4pqEWGv1aeCpDYa39HqyraAnlmPmN08wlKp1KBjy9r9_Ulc1VRtfk2c8um7SRm7Ypp1SHkHQy7wdzET3LzlmV1A");'></div>
+<div>
+<h1 class="text-gray-800 text-lg font-semibold">Sophia</h1>
+<p class="text-gray-500 text-sm">Parent</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 py-2">
+<a class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-medium">Home</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-900 bg-green-100 rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-medium">Children</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<span class="font-medium">Rewards</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg" href="#">
+<span class="material-symbols-outlined">checklist</span>
+<span class="font-medium">Tasks</span>
+</a>
+</nav>
+<div class="px-4 py-2">
+<a class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 p-8">
+<div class="max-w-4xl mx-auto">
+<div class="mb-8">
+<h1 class="text-4xl font-bold text-gray-800">Child Profile</h1>
+<p class="text-gray-500 mt-2">Manage and update your child's profile information.</p>
+</div>
+<form class="space-y-8">
+<div class="bg-white p-8 rounded-lg border border-gray-200">
+<h2 class="text-2xl font-semibold text-gray-800 mb-6">Personal Information</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2" for="child-name">Child's Name</label>
+<input class="w-full h-12 px-4 rounded-lg border-gray-300 focus:ring-green-500 focus:border-green-500 transition" id="child-name" type="text" value="Alex"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2" for="age">Age</label>
+<input class="w-full h-12 px-4 rounded-lg border-gray-300 focus:ring-green-500 focus:border-green-500 transition" id="age" type="number" value="8"/>
+</div>
+<div class="md:col-span-2">
+<label class="block text-sm font-medium text-gray-700 mb-2" for="capabilities">Capabilities</label>
+<select class="w-full h-12 px-4 rounded-lg border-gray-300 focus:ring-green-500 focus:border-green-500 transition" id="capabilities">
+<option>Can read and write</option>
+<option>Learning to read</option>
+<option>Needs assistance with tasks</option>
+</select>
+</div>
+</div>
+</div>
+<div class="bg-white p-8 rounded-lg border border-gray-200">
+<h2 class="text-2xl font-semibold text-gray-800 mb-6">School &amp; Location</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2" for="education-type">Education Type</label>
+<select class="w-full h-12 px-4 rounded-lg border-gray-300 focus:ring-green-500 focus:border-green-500 transition" id="education-type">
+<option>Public School</option>
+<option>Private School</option>
+<option>Homeschool</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2" for="grade">Grade</label>
+<select class="w-full h-12 px-4 rounded-lg border-gray-300 focus:ring-green-500 focus:border-green-500 transition" id="grade">
+<option>3rd Grade</option>
+<option>1st Grade</option>
+<option>2nd Grade</option>
+<option>4th Grade</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2" for="country">Country</label>
+<input class="w-full h-12 px-4 rounded-lg border-gray-300 focus:ring-green-500 focus:border-green-500 transition" id="country" type="text" value="United States"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2" for="city">City</label>
+<input class="w-full h-12 px-4 rounded-lg border-gray-300 focus:ring-green-500 focus:border-green-500 transition" id="city" type="text" value="New York"/>
+</div>
+</div>
+</div>
+<div class="bg-white p-8 rounded-lg border border-gray-200">
+<h2 class="text-2xl font-semibold text-gray-800 mb-6">Daily Schedule Preferences</h2>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2" for="schedule">Preferred Schedule</label>
+<select class="w-full h-12 px-4 rounded-lg border-gray-300 focus:ring-green-500 focus:border-green-500 transition" id="schedule">
+<option>After School</option>
+<option>Before School</option>
+<option>Weekends</option>
+</select>
+</div>
+</div>
+<div class="flex justify-end gap-4">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-gray-200 text-gray-800 text-sm font-bold hover:bg-gray-300 transition" type="button">
+<span class="truncate">Cancel</span>
+</button>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-[var(--primary-color)] text-gray-900 text-sm font-bold hover:opacity-90 transition" type="submit">
+<span class="truncate">Update Profile</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+</div>
+
+</body></html>

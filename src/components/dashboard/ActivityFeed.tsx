@@ -1,5 +1,3 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
 interface Activity {
   id: string;
   type: "task_completed" | "reward_redeemed" | "streak_achieved";
@@ -64,34 +62,29 @@ const ActivityFeed = () => {
   };
 
   return (
-    <Card className="shadow-md">
-      <CardHeader>
-        <CardTitle className="text-xl font-bold flex items-center gap-2">
-          <span className="material-symbols-outlined text-primary">timeline</span>
-          Recent Activity
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
+    <section>
+      <h2 className="mb-4 text-lg sm:text-xl font-bold leading-tight tracking-[-0.015em] text-gray-800">Recent Activity</h2>
+      <div className="space-y-3 sm:space-y-4">
         {activities.map((activity) => {
           const { icon, color } = getActivityIcon(activity.type);
           return (
-            <div key={activity.id} className="flex items-center justify-between rounded-lg border border-border bg-card p-4 hover:bg-accent/5 transition-colors">
-              <div className="flex items-center gap-4">
-                <div className={`flex h-12 w-12 items-center justify-center rounded-full ${color}`}>
-                  <span className="material-symbols-outlined">{icon}</span>
+            <div key={activity.id} className="flex items-center justify-between rounded-lg border border-gray-200 bg-white p-3 sm:p-4">
+              <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                <div className={`flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full flex-shrink-0 ${color}`}>
+                  <span className="material-symbols-outlined text-sm sm:text-base">{icon}</span>
                 </div>
-                <div>
-                  <p className="font-medium text-card-foreground">{activity.title}</p>
-                  <p className="text-sm text-muted-foreground">
+                <div className="min-w-0 flex-1">
+                  <p className="font-medium text-gray-800 text-sm sm:text-base truncate">{activity.title}</p>
+                  <p className="text-xs sm:text-sm text-gray-500 truncate">
                     {activity.childName} - {activity.description}
                   </p>
                 </div>
               </div>
-              <div className="text-right">
-                <p className="text-sm text-muted-foreground">{activity.timeAgo}</p>
+              <div className="text-right flex-shrink-0 ml-2">
+                <p className="text-xs sm:text-sm text-gray-500">{activity.timeAgo}</p>
                 {activity.points && (
-                  <p className={`text-sm font-bold ${
-                    activity.points > 0 ? 'text-success' : 'text-warning'
+                  <p className={`text-xs sm:text-sm font-bold ${
+                    activity.points > 0 ? 'text-green-500' : 'text-yellow-600'
                   }`}>
                     {activity.points > 0 ? '+' : ''}{activity.points} pts
                   </p>
@@ -100,8 +93,8 @@ const ActivityFeed = () => {
             </div>
           );
         })}
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   );
 };
 

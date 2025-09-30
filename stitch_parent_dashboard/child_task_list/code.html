@@ -1,0 +1,221 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Reward - Tasks</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+        :root {
+            --checkbox-tick-svg: url('data:image/svg+xml,%3csvg viewBox=%270 0 16 16%27 fill=%27white%27 xmlns=%27http://www.w3.org/2000/svg%27%3e%3cpath d=%27M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z%27/%3e%3c/svg%3e');
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-['Be_Vietnam_Pro'] text-gray-800">
+<div class="flex min-h-screen">
+<aside class="w-64 bg-white border-r border-gray-200 flex flex-col">
+<div class="flex items-center gap-3 p-6">
+<div class="w-10 h-10 bg-[#46EC13] rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl">
+                        stars
+                    </span>
+</div>
+<h1 class="text-xl font-bold text-gray-900">My Reward</h1>
+</div>
+<nav class="flex-1 px-4 py-2">
+<a class="flex items-center gap-3 px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 mt-1 text-gray-900 bg-green-100 font-semibold rounded-lg" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+                    Tasks
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 mt-1 text-gray-600 hover:bg-gray-100 rounded-lg" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+                    Rewards
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 mt-1 text-gray-600 hover:bg-gray-100 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</nav>
+<div class="p-4 border-t border-gray-200">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAc56QGIeeAqkzCx3KUyfxx6Dh9hVM1QoeuFCEhIjWGpuBTIHfuLCXwhGLDwab7MwGu5MYgqv4cyshhp_qYYR4u8tHXeyneB8dMA4pZPjTNCT6UR1jDBZNEz_XyfuyV8gQW6TwNGW5rk964qWts8dKVxo1CjzWm3MH6hkDn1OOQnJ4g7GJkL2soRwuJO0js43Lolrn_FGYQ4inpInmaW7Fkt7sxO6i7PzzdT4LUXe148Oc7pU2ZKtAp31T_uuuFE-C8E6tKqYB5Bmk");'></div>
+<div>
+<p class="font-medium text-gray-900">Alex</p>
+<a class="text-sm text-gray-500 hover:underline" href="#">View Profile</a>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 p-8">
+<div class="max-w-4xl mx-auto">
+<div class="mb-8">
+<h2 class="text-4xl font-bold text-gray-900">Good Morning, Alex!</h2>
+<p class="text-gray-500 mt-1">Complete your tasks to earn amazing rewards. You can do it!</p>
+</div>
+<div class="mb-10">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-2xl font-bold text-gray-900">Daily Tasks</h3>
+<div class="flex items-center gap-2 text-gray-500">
+<span class="material-symbols-outlined">
+                                calendar_today
+                            </span>
+<span>Today, July 24</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+<div class="text-green-500 flex items-center justify-center rounded-lg bg-green-100 shrink-0 size-12">
+<span class="material-symbols-outlined text-3xl">menu_book</span>
+</div>
+<div class="flex-1">
+<p class="text-gray-800 text-lg font-medium">Finish Math Homework</p>
+<p class="text-gray-500 text-sm">Complete by 5 PM</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100">
+<span class="material-symbols-outlined text-xl">mic</span>
+<span class="text-sm font-medium">Record</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100">
+<span class="material-symbols-outlined text-xl">photo_camera</span>
+<span class="text-sm font-medium">Photo</span>
+</button>
+<input class="h-6 w-6 rounded-md border-gray-300 text-[#46ec13] checked:bg-[#46ec13] checked:border-transparent focus:ring-2 focus:ring-offset-2 focus:ring-[#46ec13] checked:bg-[image:--checkbox-tick-svg]" type="checkbox"/>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+<div class="text-blue-500 flex items-center justify-center rounded-lg bg-blue-100 shrink-0 size-12">
+<span class="material-symbols-outlined text-3xl">music_note</span>
+</div>
+<div class="flex-1">
+<p class="text-gray-800 text-lg font-medium">Practice Piano</p>
+<p class="text-gray-500 text-sm">Complete by 7 PM</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100">
+<span class="material-symbols-outlined text-xl">mic</span>
+<span class="text-sm font-medium">Record</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100">
+<span class="material-symbols-outlined text-xl">photo_camera</span>
+<span class="text-sm font-medium">Photo</span>
+</button>
+<input class="h-6 w-6 rounded-md border-gray-300 text-[#46ec13] checked:bg-[#46ec13] checked:border-transparent focus:ring-2 focus:ring-offset-2 focus:ring-[#46ec13] checked:bg-[image:--checkbox-tick-svg]" type="checkbox"/>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+<div class="text-purple-500 flex items-center justify-center rounded-lg bg-purple-100 shrink-0 size-12">
+<span class="material-symbols-outlined text-3xl">auto_stories</span>
+</div>
+<div class="flex-1">
+<p class="text-gray-800 text-lg font-medium">Read for 30 Minutes</p>
+<p class="text-gray-500 text-sm">Complete by 8 PM</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100">
+<span class="material-symbols-outlined text-xl">mic</span>
+<span class="text-sm font-medium">Record</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100">
+<span class="material-symbols-outlined text-xl">photo_camera</span>
+<span class="text-sm font-medium">Photo</span>
+</button>
+<input class="h-6 w-6 rounded-md border-gray-300 text-[#46ec13] checked:bg-[#46ec13] checked:border-transparent focus:ring-2 focus:ring-offset-2 focus:ring-[#46ec13] checked:bg-[image:--checkbox-tick-svg]" type="checkbox"/>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+<div class="text-orange-500 flex items-center justify-center rounded-lg bg-orange-100 shrink-0 size-12">
+<span class="material-symbols-outlined text-3xl">home</span>
+</div>
+<div class="flex-1">
+<p class="text-gray-800 text-lg font-medium">Tidy Up Room</p>
+<p class="text-gray-500 text-sm">Complete by 9 PM</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100">
+<span class="material-symbols-outlined text-xl">mic</span>
+<span class="text-sm font-medium">Record</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100">
+<span class="material-symbols-outlined text-xl">photo_camera</span>
+<span class="text-sm font-medium">Photo</span>
+</button>
+<input class="h-6 w-6 rounded-md border-gray-300 text-[#46ec13] checked:bg-[#46ec13] checked:border-transparent focus:ring-2 focus:ring-offset-2 focus:ring-[#46ec13] checked:bg-[image:--checkbox-tick-svg]" type="checkbox"/>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h3 class="text-2xl font-bold text-gray-900 mb-4">Monthly Challenges</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+<div class="text-teal-500 flex items-center justify-center rounded-lg bg-teal-100 shrink-0 size-12">
+<span class="material-symbols-outlined text-3xl">yard</span>
+</div>
+<div class="flex-1">
+<p class="text-gray-800 text-lg font-medium">Help with Yard Work</p>
+<p class="text-gray-500 text-sm">Complete by End of Month</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100">
+<span class="material-symbols-outlined text-xl">mic</span>
+<span class="text-sm font-medium">Record</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100">
+<span class="material-symbols-outlined text-xl">photo_camera</span>
+<span class="text-sm font-medium">Photo</span>
+</button>
+<input class="h-6 w-6 rounded-md border-gray-300 text-[#46ec13] checked:bg-[#46ec13] checked:border-transparent focus:ring-2 focus:ring-offset-2 focus:ring-[#46ec13] checked:bg-[image:--checkbox-tick-svg]" type="checkbox"/>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+<div class="text-indigo-500 flex items-center justify-center rounded-lg bg-indigo-100 shrink-0 size-12">
+<span class="material-symbols-outlined text-3xl">checkroom</span>
+</div>
+<div class="flex-1">
+<p class="text-gray-800 text-lg font-medium">Organize Closet</p>
+<p class="text-gray-500 text-sm">Complete by End of Month</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100">
+<span class="material-symbols-outlined text-xl">mic</span>
+<span class="text-sm font-medium">Record</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100">
+<span class="material-symbols-outlined text-xl">photo_camera</span>
+<span class="text-sm font-medium">Photo</span>
+</button>
+<input class="h-6 w-6 rounded-md border-gray-300 text-[#46ec13] checked:bg-[#46ec13] checked:border-transparent focus:ring-2 focus:ring-offset-2 focus:ring-[#46ec13] checked:bg-[image:--checkbox-tick-svg]" type="checkbox"/>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-white p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
+<div class="text-pink-500 flex items-center justify-center rounded-lg bg-pink-100 shrink-0 size-12">
+<span class="material-symbols-outlined text-3xl">volunteer_activism</span>
+</div>
+<div class="flex-1">
+<p class="text-gray-800 text-lg font-medium">Volunteer at Local Shelter</p>
+<p class="text-gray-500 text-sm">Complete by End of Month</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100">
+<span class="material-symbols-outlined text-xl">mic</span>
+<span class="text-sm font-medium">Record</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-gray-600 hover:bg-gray-100">
+<span class="material-symbols-outlined text-xl">photo_camera</span>
+<span class="text-sm font-medium">Photo</span>
+</button>
+<input class="h-6 w-6 rounded-md border-gray-300 text-[#46ec13] checked:bg-[#46ec13] checked:border-transparent focus:ring-2 focus:ring-offset-2 focus:ring-[#46ec13] checked:bg-[image:--checkbox-tick-svg]" type="checkbox"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>
