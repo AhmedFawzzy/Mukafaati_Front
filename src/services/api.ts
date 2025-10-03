@@ -426,7 +426,6 @@ class ApiService {
       ...options,
     };
 
-
     try {
       const response = await fetch(url, config);
       
@@ -440,7 +439,19 @@ class ApiService {
         return {} as T;
       }
 
-      return await response.json();
+      const result = await response.json();
+      
+      // Handle new response format {isSuccess, message, data}
+      if (result && typeof result === 'object' && 'isSuccess' in result) {
+        if (result.isSuccess && result.data !== undefined) {
+          return result.data;
+        } else {
+          throw new Error(result.message || 'API request failed');
+        }
+      }
+      
+      // Fallback to direct response for backward compatibility
+      return result;
     } catch (error) {
       console.error('API request failed:', error);
       throw error;
@@ -1103,10 +1114,9 @@ export interface RedemptionResponseDto {
 
 // API Response wrappers
 export interface ApiResponse<T> {
-  success: boolean;
+  isSuccess: boolean;
+  message: string;
   data: T;
-  message?: string;
-  error?: string;
 }
 
 export interface PaginatedResponse<T> {
@@ -1129,15 +1139,10 @@ export const rewardsApi = {
       throw new ApiError('Failed to fetch rewards', response.status);
     }
     
-    const result = await response.json();
+    const result: ApiResponse<RewardDto[]> = await response.json();
     
-    // Handle both wrapped and direct response formats
-    if (result && typeof result === 'object') {
-      if (Array.isArray(result)) {
-        return result;
-      } else if (result.data && Array.isArray(result.data)) {
-        return result.data;
-      }
+    if (result.isSuccess && Array.isArray(result.data)) {
+      return result.data;
     }
     
     // Return empty array if no valid data found
@@ -1154,15 +1159,10 @@ export const rewardsApi = {
       throw new ApiError('Failed to fetch featured rewards', response.status);
     }
     
-    const result = await response.json();
+    const result: ApiResponse<RewardDto[]> = await response.json();
     
-    // Handle both wrapped and direct response formats
-    if (result && typeof result === 'object') {
-      if (Array.isArray(result)) {
-        return result;
-      } else if (result.data && Array.isArray(result.data)) {
-        return result.data;
-      }
+    if (result.isSuccess && Array.isArray(result.data)) {
+      return result.data;
     }
     
     // Return empty array if no valid data found
@@ -1179,18 +1179,13 @@ export const rewardsApi = {
       throw new ApiError('Failed to fetch reward', response.status);
     }
     
-    const result = await response.json();
+    const result: ApiResponse<RewardDto> = await response.json();
     
-    // Handle both wrapped and direct response formats
-    if (result && typeof result === 'object') {
-      if (result.data) {
-        return result.data;
-      } else if (result.id) {
-        return result;
-      }
+    if (result.isSuccess && result.data) {
+      return result.data;
     }
     
-    throw new ApiError('Invalid reward data received', response.status);
+    throw new ApiError(result.message || 'Invalid reward data received', response.status);
   },
 
   // Create reward (Admin only)
@@ -1206,7 +1201,12 @@ export const rewardsApi = {
     }
     
     const result: ApiResponse<RewardDto> = await response.json();
-    return result.data;
+    
+    if (result.isSuccess && result.data) {
+      return result.data;
+    }
+    
+    throw new ApiError(result.message || 'Failed to create reward', response.status);
   },
 
   // Update reward (Admin only)
@@ -1222,7 +1222,12 @@ export const rewardsApi = {
     }
     
     const result: ApiResponse<RewardDto> = await response.json();
-    return result.data;
+    
+    if (result.isSuccess && result.data) {
+      return result.data;
+    }
+    
+    throw new ApiError(result.message || 'Failed to update reward', response.status);
   },
 
   // Delete reward (Admin only)
@@ -1250,15 +1255,10 @@ export const balanceApi = {
       throw new ApiError('Failed to fetch balance', response.status);
     }
     
-    const result = await response.json();
+    const result: ApiResponse<BalanceDto> = await response.json();
     
-    // Handle both wrapped and direct response formats
-    if (result && typeof result === 'object') {
-      if (result.data) {
-        return result.data;
-      } else if (result.currentBalance !== undefined) {
-        return result;
-      }
+    if (result.isSuccess && result.data) {
+      return result.data;
     }
     
     // Return default balance if no valid data found
@@ -1282,7 +1282,12 @@ export const balanceApi = {
     }
     
     const result: ApiResponse<BalanceDto> = await response.json();
-    return result.data;
+    
+    if (result.isSuccess && result.data) {
+      return result.data;
+    }
+    
+    throw new ApiError(result.message || 'Failed to update balance', response.status);
   },
 };
 
@@ -1298,15 +1303,10 @@ export const transactionsApi = {
       throw new ApiError('Failed to fetch transactions', response.status);
     }
     
-    const result = await response.json();
+    const result: ApiResponse<TransactionDto[]> = await response.json();
     
-    // Handle both wrapped and direct response formats
-    if (result && typeof result === 'object') {
-      if (Array.isArray(result)) {
-        return result;
-      } else if (result.data && Array.isArray(result.data)) {
-        return result.data;
-      }
+    if (result.isSuccess && Array.isArray(result.data)) {
+      return result.data;
     }
     
     // Return empty array if no valid data found
@@ -1326,7 +1326,12 @@ export const transactionsApi = {
     }
     
     const result: ApiResponse<TransactionDto> = await response.json();
-    return result.data;
+    
+    if (result.isSuccess && result.data) {
+      return result.data;
+    }
+    
+    throw new ApiError(result.message || 'Failed to create transaction', response.status);
   },
 };
 
@@ -1344,21 +1349,16 @@ export const redemptionApi = {
       throw new ApiError('Failed to redeem reward', response.status);
     }
     
-    const result = await response.json();
+    const result: ApiResponse<RedemptionResponseDto> = await response.json();
     
-    // Handle both wrapped and direct response formats
-    if (result && typeof result === 'object') {
-      if (result.data) {
-        return result.data;
-      } else if (result.success !== undefined) {
-        return result;
-      }
+    if (result.isSuccess && result.data) {
+      return result.data;
     }
     
     // Return default response if no valid data found
     return {
       success: false,
-      message: 'Invalid response received',
+      message: result.message || 'Invalid response received',
       newBalance: 0,
       error: 'Invalid response format'
     };
@@ -1374,15 +1374,10 @@ export const redemptionApi = {
       throw new ApiError('Failed to fetch redemptions', response.status);
     }
     
-    const result = await response.json();
+    const result: ApiResponse<RewardRedemptionDto[]> = await response.json();
     
-    // Handle both wrapped and direct response formats
-    if (result && typeof result === 'object') {
-      if (Array.isArray(result)) {
-        return result;
-      } else if (result.data && Array.isArray(result.data)) {
-        return result.data;
-      }
+    if (result.isSuccess && Array.isArray(result.data)) {
+      return result.data;
     }
     
     // Return empty array if no valid data found
@@ -1402,7 +1397,12 @@ export const redemptionApi = {
     }
     
     const result: ApiResponse<RewardRedemptionDto> = await response.json();
-    return result.data;
+    
+    if (result.isSuccess && result.data) {
+      return result.data;
+    }
+    
+    throw new ApiError(result.message || 'Failed to approve redemption', response.status);
   },
 
   // Deny redemption (Parent/Admin only)
@@ -1418,7 +1418,12 @@ export const redemptionApi = {
     }
     
     const result: ApiResponse<RewardRedemptionDto> = await response.json();
-    return result.data;
+    
+    if (result.isSuccess && result.data) {
+      return result.data;
+    }
+    
+    throw new ApiError(result.message || 'Failed to deny redemption', response.status);
   },
 };
 
