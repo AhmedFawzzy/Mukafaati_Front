@@ -1,6 +1,15 @@
 // API Configuration and Base Service
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5062';
 
+// Helper function to get auth headers
+const getAuthHeaders = (): HeadersInit => {
+  const token = localStorage.getItem('authToken');
+  return {
+    'Content-Type': 'application/json',
+    ...(token && { Authorization: `Bearer ${token}` }),
+  };
+};
+
 // Types based on API schema
 export interface AuthResponse {
   token: string | null;
@@ -53,8 +62,8 @@ export interface ChildDto {
   gender: Gender;
   age: number;
   profileImageUrl: string | null;
-  schoolInfo: SchoolInfo;
-  dailySchedule: DailySchedule;
+  schoolInfo: SchoolInfo | null;
+  dailySchedule: DailySchedule | null;
   wallet: Wallet;
   isActive: boolean;
   lastActiveAt: string | null;
@@ -1007,6 +1016,411 @@ export class ApiError extends Error {
     this.name = 'ApiError';
   }
 }
+
+// Reward DTOs
+export interface RewardDto {
+  id: string;
+  title: string;
+  cost: number;
+  image: string;
+  category: string;
+  createdAt: string;
+  updatedAt?: string;
+  isActive: boolean;
+}
+
+export interface CreateRewardDto {
+  title: string;
+  cost: number;
+  image: string;
+  category: string;
+}
+
+export interface UpdateRewardDto {
+  title?: string;
+  cost?: number;
+  image?: string;
+  category?: string;
+  isActive?: boolean;
+}
+
+// Balance DTOs
+export interface BalanceDto {
+  currentBalance: number;
+  totalEarned: number;
+  totalSpent: number;
+}
+
+export interface UpdateBalanceDto {
+  childId: string;
+  amount: number;
+  type: 'earned' | 'spent';
+  description: string;
+  taskId?: string;
+  rewardId?: string;
+}
+
+// Transaction DTOs
+export interface TransactionDto {
+  id: string;
+  date: string;
+  description: string;
+  amount: number;
+  type: 'earned' | 'spent';
+}
+
+export interface CreateTransactionDto {
+  childId: string;
+  description: string;
+  amount: number;
+  type: 'earned' | 'spent';
+  taskId?: string;
+  rewardId?: string;
+}
+
+// Reward Redemption DTOs
+export interface RewardRedemptionDto {
+  id: string;
+  childId: string;
+  rewardId: string;
+  pointsSpent: number;
+  redeemedAt: string;
+  status: 'pending' | 'approved' | 'denied';
+  notes?: string;
+}
+
+export interface RedeemRewardDto {
+  childId: string;
+  rewardId: string;
+}
+
+export interface RedemptionResponseDto {
+  success: boolean;
+  message: string;
+  newBalance: number;
+  error?: string;
+}
+
+// API Response wrappers
+export interface ApiResponse<T> {
+  success: boolean;
+  data: T;
+  message?: string;
+  error?: string;
+}
+
+export interface PaginatedResponse<T> {
+  items: T[];
+  totalCount: number;
+  pageNumber: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+// Rewards API
+export const rewardsApi = {
+  // Get all rewards
+  getAll: async (): Promise<RewardDto[]> => {
+    const response = await fetch(`${API_BASE_URL}/api/Rewards`, {
+      headers: getAuthHeaders(),
+    });
+    
+    if (!response.ok) {
+      throw new ApiError('Failed to fetch rewards', response.status);
+    }
+    
+    const result = await response.json();
+    
+    // Handle both wrapped and direct response formats
+    if (result && typeof result === 'object') {
+      if (Array.isArray(result)) {
+        return result;
+      } else if (result.data && Array.isArray(result.data)) {
+        return result.data;
+      }
+    }
+    
+    // Return empty array if no valid data found
+    return [];
+  },
+
+  // Get featured rewards
+  getFeatured: async (): Promise<RewardDto[]> => {
+    const response = await fetch(`${API_BASE_URL}/api/Rewards/featured`, {
+      headers: getAuthHeaders(),
+    });
+    
+    if (!response.ok) {
+      throw new ApiError('Failed to fetch featured rewards', response.status);
+    }
+    
+    const result = await response.json();
+    
+    // Handle both wrapped and direct response formats
+    if (result && typeof result === 'object') {
+      if (Array.isArray(result)) {
+        return result;
+      } else if (result.data && Array.isArray(result.data)) {
+        return result.data;
+      }
+    }
+    
+    // Return empty array if no valid data found
+    return [];
+  },
+
+  // Get reward by ID
+  getById: async (id: string): Promise<RewardDto> => {
+    const response = await fetch(`${API_BASE_URL}/api/Rewards/${id}`, {
+      headers: getAuthHeaders(),
+    });
+    
+    if (!response.ok) {
+      throw new ApiError('Failed to fetch reward', response.status);
+    }
+    
+    const result = await response.json();
+    
+    // Handle both wrapped and direct response formats
+    if (result && typeof result === 'object') {
+      if (result.data) {
+        return result.data;
+      } else if (result.id) {
+        return result;
+      }
+    }
+    
+    throw new ApiError('Invalid reward data received', response.status);
+  },
+
+  // Create reward (Admin only)
+  create: async (reward: CreateRewardDto): Promise<RewardDto> => {
+    const response = await fetch(`${API_BASE_URL}/api/Rewards`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(reward),
+    });
+    
+    if (!response.ok) {
+      throw new ApiError('Failed to create reward', response.status);
+    }
+    
+    const result: ApiResponse<RewardDto> = await response.json();
+    return result.data;
+  },
+
+  // Update reward (Admin only)
+  update: async (id: string, reward: UpdateRewardDto): Promise<RewardDto> => {
+    const response = await fetch(`${API_BASE_URL}/api/Rewards/${id}`, {
+      method: 'PUT',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(reward),
+    });
+    
+    if (!response.ok) {
+      throw new ApiError('Failed to update reward', response.status);
+    }
+    
+    const result: ApiResponse<RewardDto> = await response.json();
+    return result.data;
+  },
+
+  // Delete reward (Admin only)
+  delete: async (id: string): Promise<void> => {
+    const response = await fetch(`${API_BASE_URL}/api/Rewards/${id}`, {
+      method: 'DELETE',
+      headers: getAuthHeaders(),
+    });
+    
+    if (!response.ok) {
+      throw new ApiError('Failed to delete reward', response.status);
+    }
+  },
+};
+
+// Balance API
+export const balanceApi = {
+  // Get child's balance
+  getChildBalance: async (childId: string): Promise<BalanceDto> => {
+    const response = await fetch(`${API_BASE_URL}/api/children/${childId}/Balance`, {
+      headers: getAuthHeaders(),
+    });
+    
+    if (!response.ok) {
+      throw new ApiError('Failed to fetch balance', response.status);
+    }
+    
+    const result = await response.json();
+    
+    // Handle both wrapped and direct response formats
+    if (result && typeof result === 'object') {
+      if (result.data) {
+        return result.data;
+      } else if (result.currentBalance !== undefined) {
+        return result;
+      }
+    }
+    
+    // Return default balance if no valid data found
+    return {
+      currentBalance: 0,
+      totalEarned: 0,
+      totalSpent: 0
+    };
+  },
+
+  // Update child's balance
+  updateBalance: async (childId: string, update: UpdateBalanceDto): Promise<BalanceDto> => {
+    const response = await fetch(`${API_BASE_URL}/api/children/${childId}/Balance`, {
+      method: 'PUT',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(update),
+    });
+    
+    if (!response.ok) {
+      throw new ApiError('Failed to update balance', response.status);
+    }
+    
+    const result: ApiResponse<BalanceDto> = await response.json();
+    return result.data;
+  },
+};
+
+// Transactions API
+export const transactionsApi = {
+  // Get child's transactions
+  getChildTransactions: async (childId: string): Promise<TransactionDto[]> => {
+    const response = await fetch(`${API_BASE_URL}/api/Transactions/children/${childId}`, {
+      headers: getAuthHeaders(),
+    });
+    
+    if (!response.ok) {
+      throw new ApiError('Failed to fetch transactions', response.status);
+    }
+    
+    const result = await response.json();
+    
+    // Handle both wrapped and direct response formats
+    if (result && typeof result === 'object') {
+      if (Array.isArray(result)) {
+        return result;
+      } else if (result.data && Array.isArray(result.data)) {
+        return result.data;
+      }
+    }
+    
+    // Return empty array if no valid data found
+    return [];
+  },
+
+  // Create transaction
+  create: async (transaction: CreateTransactionDto): Promise<TransactionDto> => {
+    const response = await fetch(`${API_BASE_URL}/api/Transactions`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(transaction),
+    });
+    
+    if (!response.ok) {
+      throw new ApiError('Failed to create transaction', response.status);
+    }
+    
+    const result: ApiResponse<TransactionDto> = await response.json();
+    return result.data;
+  },
+};
+
+// Reward Redemption API
+export const redemptionApi = {
+  // Redeem reward
+  redeem: async (redemption: RedeemRewardDto): Promise<RedemptionResponseDto> => {
+    const response = await fetch(`${API_BASE_URL}/api/RewardRedemption/redeem`, {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(redemption),
+    });
+    
+    if (!response.ok) {
+      throw new ApiError('Failed to redeem reward', response.status);
+    }
+    
+    const result = await response.json();
+    
+    // Handle both wrapped and direct response formats
+    if (result && typeof result === 'object') {
+      if (result.data) {
+        return result.data;
+      } else if (result.success !== undefined) {
+        return result;
+      }
+    }
+    
+    // Return default response if no valid data found
+    return {
+      success: false,
+      message: 'Invalid response received',
+      newBalance: 0,
+      error: 'Invalid response format'
+    };
+  },
+
+  // Get child's redemptions
+  getChildRedemptions: async (childId: string): Promise<RewardRedemptionDto[]> => {
+    const response = await fetch(`${API_BASE_URL}/api/RewardRedemption/children/${childId}`, {
+      headers: getAuthHeaders(),
+    });
+    
+    if (!response.ok) {
+      throw new ApiError('Failed to fetch redemptions', response.status);
+    }
+    
+    const result = await response.json();
+    
+    // Handle both wrapped and direct response formats
+    if (result && typeof result === 'object') {
+      if (Array.isArray(result)) {
+        return result;
+      } else if (result.data && Array.isArray(result.data)) {
+        return result.data;
+      }
+    }
+    
+    // Return empty array if no valid data found
+    return [];
+  },
+
+  // Approve redemption (Parent/Admin only)
+  approve: async (id: string, notes?: string): Promise<RewardRedemptionDto> => {
+    const response = await fetch(`${API_BASE_URL}/api/RewardRedemption/${id}/approve`, {
+      method: 'PUT',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ notes }),
+    });
+    
+    if (!response.ok) {
+      throw new ApiError('Failed to approve redemption', response.status);
+    }
+    
+    const result: ApiResponse<RewardRedemptionDto> = await response.json();
+    return result.data;
+  },
+
+  // Deny redemption (Parent/Admin only)
+  deny: async (id: string, notes?: string): Promise<RewardRedemptionDto> => {
+    const response = await fetch(`${API_BASE_URL}/api/RewardRedemption/${id}/deny`, {
+      method: 'PUT',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ notes }),
+    });
+    
+    if (!response.ok) {
+      throw new ApiError('Failed to deny redemption', response.status);
+    }
+    
+    const result: ApiResponse<RewardRedemptionDto> = await response.json();
+    return result.data;
+  },
+};
 
 export const handleApiError = (error: any): string => {
   if (error instanceof ApiError) {

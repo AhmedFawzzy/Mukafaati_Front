@@ -16,6 +16,7 @@ import TaskSubmission from "./pages/TaskSubmission";
 import TaskTemplates from "./pages/TaskTemplates";
 import TaskTemplateCreate from "./pages/TaskTemplateCreate";
 import Rewards from "./pages/Rewards";
+import ChildWallet from "./pages/ChildWallet";
 import Children from "./pages/Children";
 import AddChild from "./pages/AddChild";
 import EditChild from "./pages/EditChild";
@@ -35,7 +36,7 @@ const AuthenticatedApp = () => {
         <Route 
           path="/" 
           element={
-            <ProtectedRoute requiredRoles={['Parent', 'Admin']}>
+            <ProtectedRoute requiredRoles={['Parent', 'Child', 'Admin']}>
               <Index />
             </ProtectedRoute>
           } 
@@ -93,6 +94,14 @@ const AuthenticatedApp = () => {
           element={
             <ProtectedRoute requiredRoles={['Child', 'Parent', 'Admin']}>
               <Rewards />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/wallet" 
+          element={
+            <ProtectedRoute requiredRoles={['Child', 'Parent', 'Admin']}>
+              <ChildWallet />
             </ProtectedRoute>
           } 
         />

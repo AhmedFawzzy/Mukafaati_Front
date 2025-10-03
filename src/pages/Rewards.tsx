@@ -1,131 +1,237 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useBalance } from "@/contexts/BalanceContext";
 import { useToast } from "@/hooks/use-toast";
-
-interface Reward {
-  id: string;
-  title: string;
-  cost: number;
-  image: string;
-  category: "featured" | "all";
-}
+import { rewardsApi, redemptionApi, RewardDto, handleApiError } from "@/services/api";
 
 const Rewards = () => {
   const { user } = useAuth();
   const { balance, spendBalance } = useBalance();
   const { toast } = useToast();
+  const [rewards, setRewards] = useState<RewardDto[]>([]);
+  const [featuredRewards, setFeaturedRewards] = useState<RewardDto[]>([]);
+  const [allRewards, setAllRewards] = useState<RewardDto[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const rewards: Reward[] = [
-    // Featured Rewards
+  // Load rewards from API
+  useEffect(() => {
+    const loadRewards = async () => {
+      try {
+        setLoading(true);
+        const [allRewardsData, featuredRewardsData] = await Promise.all([
+          rewardsApi.getAll(),
+          rewardsApi.getFeatured()
+        ]);
+        
+        console.log('Rewards API Results:', { allRewardsData, featuredRewardsData });
+        
+        // Ensure we have arrays
+        const safeAllRewards = Array.isArray(allRewardsData) ? allRewardsData : [];
+        const safeFeaturedRewards = Array.isArray(featuredRewardsData) ? featuredRewardsData : [];
+        
+        setRewards(safeAllRewards);
+        setFeaturedRewards(safeFeaturedRewards);
+        setAllRewards(safeAllRewards.filter(reward => reward.category === "all"));
+        
+        console.log('Successfully loaded rewards from API:', {
+          totalRewards: safeAllRewards.length,
+          featuredRewards: safeFeaturedRewards.length,
+          allRewards: safeAllRewards.filter(reward => reward.category === "all").length
+        });
+      } catch (error) {
+        console.error('Failed to load rewards:', error);
+        toast({
+          title: "Error",
+          description: "Failed to load rewards. Please try again.",
+          variant: "destructive",
+        });
+        
+        // Set empty arrays on error to use fallback data
+        setRewards([]);
+        setFeaturedRewards([]);
+        setAllRewards([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadRewards();
+  }, [toast]);
+
+  // Use fallback data if API fails
+  const displayFeaturedRewards = featuredRewards.length > 0 ? featuredRewards : (() => {
+    console.log('Using fallback featured rewards data');
+    return [
     {
       id: "1",
       title: "Remote Control Car",
       cost: 50,
-      image: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400&h=400&fit=crop&crop=center",
-      category: "featured"
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDhXFU-i9KSch4SOSTfk2axmHJhkHe3qAZqaiPsdc11LyJZVy28--z2YzC1iPhFhbG4LbY-hUIqExnRO9BBiQx5W0cfDc9Hmzq5YG8ccTat57UEilIUaZRbs-1hIEPyTDQ2RgNEpvqxXPQScaejaeBcCfSE24XxTdwPXOv8mpqt04r-ooB_y-wi4gDPYdrQXYm0i3ViCXERBiMpMGMK8TkR_2b8qp4ue4g3goj6xk-E3bLz9KaiRP7ZyTfLNWgMLSbE_k0RuPBAIgo",
+      category: "featured",
+      createdAt: new Date().toISOString(),
+      isActive: true
     },
     {
       id: "2", 
       title: "Family Board Game Night",
       cost: 75,
-      image: "https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=400&h=400&fit=crop&crop=center",
-      category: "featured"
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAG8zjCsi_ROXg3qk-KI_yL6MiGO540swgi4nJ40rFsxjYoanQ8vyICpQwUH5eXRIyFWklNjVZivJCQM-UYPx2Hfh8uLBuZs38ZjgHTPVrb_EholGqfymR3a1TKB4xoGNrSKSJPsGUjAqhgOhtxs-X0dRxAhtyYcXe-uDT9xK9o1PL_hkRY1fe1bVWj79s5rFIgIBJfF26k1Naa0GypI6GHoOZIYmBbrbmy3v19TDV7HN47iy4POPq-AbrualAnW6kkWgiZBnuUcLk",
+      category: "featured",
+      createdAt: new Date().toISOString(),
+      isActive: true
     },
     {
       id: "3",
       title: "Ice Cream Treat",
       cost: 25,
-      image: "https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?w=400&h=400&fit=crop&crop=center",
-      category: "featured"
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBHX9qsW2rf1NQ6p0e3lS9LdmdX198nxHkqX4v7MPo2KzQxNEF-ozV8Kz_137_Li_SOIn1im-bVHkqcupmga9rlWcozTvD6AoQpJtHgPTzCSCtIA9aZ-27hJn8DZpaAIWoP4_pFLz6E2lUvz0CNK4nX5NrUcsyCTDWCPHz3ElPwbBbC0d0xjTPs5v9GvzhLEjtuW7fgHCamTZk_mp3Z1BGaStQFE60HerM8ZaraDfdWCb80c_ydpMoJkZcMiPtwGufputIfmVZBanQ",
+      category: "featured",
+      createdAt: new Date().toISOString(),
+      isActive: true
     },
     {
       id: "4",
       title: "Movie Night Out",
       cost: 100,
-      image: "https://images.unsplash.com/photo-1489185078230-b7d4fedeac00?w=400&h=400&fit=crop&crop=center",
-      category: "featured"
-    },
-    // All Rewards
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDu0g_f-dnb6xdqMXpgmjTYoNfGyvZQ767gKLzq7cuG7nCXuN-FymB5J6IgFTQR4zkKiWZCFvkkjANVwD6AxdcPDC8m3T-fJeJ9NTrz1exS0GIrVyI9xlj9S4lAf_JyjN0PfUZcs26D-0E1KOewIkH6NxyOghSifcvTPLgq6cdaQwslOc-abxVNIMX8UfkrC190Q_wuh74M6PXmIwAula8L98v4Bc7-fbEXqeuqS9q7FAdFGwjVQR3QEz9CYyyL8MolIfk4nyYcN4g",
+      category: "featured",
+      createdAt: new Date().toISOString(),
+      isActive: true
+    }
+  ];
+  })();
+
+  const displayAllRewards = allRewards.length > 0 ? allRewards : (() => {
+    console.log('Using fallback all rewards data');
+    return [
     {
       id: "5",
       title: "Building Blocks Set",
       cost: 60,
-      image: "https://images.unsplash.com/photo-1558877385-7a7be4df2b52?w=400&h=400&fit=crop&crop=center",
-      category: "all"
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDdsVutcRcXHB9P9Ni5Sajrqte86qFitQ3DcYJO9neuHZ8dXr86M3ITAhaATM1HVx2ng-7LzcIOzav7rjWmJkUIGVdjrj0NAZ7k6NL5SmSidR5m_6JagnqpQ0sBH2XHpcCnZRCicDXmcwqcSAoa8CEXqfMUGBS_5SguY65X65-vlrTVzYT9xYi88IKhU493p6fqTkYz07ay1lK9ap7wpqK-5l7C1Nyh1HEKhAEKt7OESaHNK-CCtwg15vi2YLjcdZr9B4qP4vecT14",
+      category: "all",
+      createdAt: new Date().toISOString(),
+      isActive: true
     },
     {
       id: "6",
       title: "Art Supplies Kit", 
       cost: 40,
-      image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=400&fit=crop&crop=center",
-      category: "all"
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDYz175xcu1bpKWfTzoI-JXgLz-Otvx4-eEkToPQ9DS7_e5Iss80alLeYekSkb_JHi8xV17BO6U2IwuikA0YkSzRc2UA83Dt7F6ncyiWAyk1hai452fiuXZnqa4ooFTlCB-e2YguUUsesJ9xbwbsqTEmyw2V0QSih2X8AARewsZuZwo6E57pkKrKpspf2vDXmac2J8b1ufSML29XeesrWqDTkue4ErkpeQpSMEX9zIfvdSCReu3J6XuUjRupJ9HEq39n_Xzay7sxjY",
+      category: "all",
+      createdAt: new Date().toISOString(),
+      isActive: true
     },
     {
       id: "7",
       title: "New Book",
       cost: 30,
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=center",
-      category: "all"
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuC6iX69NVTuzoN1vTqL2Og6nKM9fFnMzVcVHz9Bj6Zr_SIty-DMNK8alaX65m2KAUciQwrubfMCE-nbFgB6X6EzhiU_jfUIawaX4rrdDVQOsOCxdwrjtvnyoMFUoQh8JZYyhYZb-2MVFYB-l5tr3spvsHt1uRdBliKL018uDyhIdr2j0o89CoTCvHkAw0TDAqBMDsT89E2-2y3-oFLCdk-JkE0afi8j7FrB076wQ2tbiT6Hi2n-ZWPNvViiyp6SfqwCK6UxVcGmeGk",
+      category: "all",
+      createdAt: new Date().toISOString(),
+      isActive: true
     },
     {
       id: "8",
       title: "Pizza Night",
       cost: 80,
-      image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=400&fit=crop&crop=center",
-      category: "all"
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBtIdyzKdgz6XkP1gNH9DFUlZ6LoCLjixiyuPVi_2KAKbYm3vatlWocUN5YjoJAgGL7NPbq6jAErQP__YcdWAaa4f3lifmY5t8Dr9JkMIq5gniPzGX85nOus-QY9UBFc1E--eC2BGiIRo8bVx0u401JtYwMiaalbQqIxYVKysbRIlwL-5aTsdgi-rwluSaeBu6dak1dNdmYMfAs_CLIUvWj2qqOAAdjcr3spDbdP2vPQMbJziIxXXYhNmqhaKuv-9BGaK6wPVaUE14",
+      category: "all",
+      createdAt: new Date().toISOString(),
+      isActive: true
     },
     {
       id: "9",
       title: "Park Outing",
       cost: 50,
-      image: "https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400&h=400&fit=crop&crop=center",
-      category: "all"
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAO3LGmPYYyoKP2PfKnAclvcxYpTGxjsM2ZQDhwtqmbttCsUm5BLtCygu-fOL6qREHPPHGXSHkRXvcejC8OzguY0eVjNpowI8PZpPeBzHbEkM8RJLEuyTjcgEvY3DgGKNrkmcqYAY7ZmpUIfn2d1VB65CeJHoVE3czPZX725GmWE0Z97MktAK_hAnsFOtsscGCnPyE2vF7ajYIhbpycwyvIOG3NiQzNAnOYAj3ABjUNBDGP28nqffqxV38GXijM3d4QedcsTlDfCd0",
+      category: "all",
+      createdAt: new Date().toISOString(),
+      isActive: true
     },
     {
       id: "10",
       title: "Video Game Time",
       cost: 90,
-      image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&h=400&fit=crop&crop=center",
-      category: "all"
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDb3cpnyHkLgpZoCJYx0v_3Ylw0GNbWs3dPYYvcPsljSJp2UExou34pG2OWyHXAkAwep5z85uRrnb_C2YjwQqR4u7hl7jB-puCYSdVCX1Z67v1qQBzgN6yOejuo66g1PP3EBhl12hMNs0MnsCQupmyYlH9lzjc1VzYr62kenghN6_hTpfjvlA9MmzgxWXT43YJnVuqU6YO0hgwG4NKeNCNjJJ6-ljEMz94ay2VYjmC5t1V0cCSVGBL8ElqCKT5K2YWaWRfevJH-Yak",
+      category: "all",
+      createdAt: new Date().toISOString(),
+      isActive: true
     }
   ];
+  })();
 
-  const featuredRewards = rewards.filter(reward => reward.category === "featured");
-  const allRewards = rewards.filter(reward => reward.category === "all");
-
-  const handleRedeem = (reward: Reward) => {
-    if (spendBalance(reward.cost)) {
+  const handleRedeem = async (reward: RewardDto) => {
+    if (!user?.childId) {
       toast({
-        title: "Reward Redeemed! 🎉",
-        description: `You've successfully redeemed "${reward.title}" for ${reward.cost} coins!`,
+        title: "Error",
+        description: "Child ID not found. Please log in again.",
+        variant: "destructive",
       });
-    } else {
+      return;
+    }
+
+    try {
+      const result = await redemptionApi.redeem({
+        childId: user.childId,
+        rewardId: reward.id
+      });
+
+      if (result.success) {
+        // Update local balance
+        spendBalance(reward.cost);
+        
+        toast({
+          title: "Reward Redeemed! 🎉",
+          description: result.message,
+        });
+      } else {
+        toast({
+          title: "Redemption Failed 😔",
+          description: result.error || "Unable to redeem reward. Please try again.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('Redemption error:', error);
       toast({
-        title: "Insufficient Balance 😔",
-        description: `You need ${reward.cost - balance} more coins to redeem "${reward.title}".`,
+        title: "Error",
+        description: handleApiError(error),
         variant: "destructive",
       });
     }
   };
 
+  if (loading) {
+    return (
+      <div className="max-w-7xl mx-auto">
+        <div className="flex items-center justify-center min-h-[400px]">
+          <div className="flex flex-col items-center space-y-4">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+            <p className="text-gray-600">Loading rewards...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-7xl mx-auto">
         {/* Header Section */}
-        <div className="flex flex-col items-start justify-between gap-4 mb-8">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tighter text-primary-900">
+        <div className="flex flex-col items-start justify-between gap-4">
+          <h2 className="text-4xl font-bold tracking-tighter text-primary-900">
             Reward Store
           </h2>
-          <p className="text-sm sm:text-base text-gray-600">
+          <p className="mt-1 text-base text-gray-600">
             Browse and redeem your hard-earned rewards!
           </p>
         </div>
 
         {/* Featured Rewards Section */}
-        <section className="mb-12">
-          <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-4">Featured Rewards</h3>
-          <div className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredRewards.map((reward) => (
+        <section className="mt-12">
+          <h3 className="text-2xl font-bold tracking-tight">Featured Rewards</h3>
+          <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {displayFeaturedRewards.map((reward) => (
               <FeaturedRewardCard 
                 key={reward.id} 
                 reward={reward} 
@@ -137,10 +243,10 @@ const Rewards = () => {
         </section>
 
         {/* All Rewards Section */}
-        <section>
-          <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-4">All Rewards</h3>
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-            {allRewards.map((reward) => (
+        <section className="mt-12">
+          <h3 className="text-2xl font-bold tracking-tight">All Rewards</h3>
+          <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+            {displayAllRewards.map((reward) => (
               <RewardCard 
                 key={reward.id} 
                 reward={reward} 
@@ -156,8 +262,8 @@ const Rewards = () => {
 
 // Featured Reward Card Component
 interface RewardCardProps {
-  reward: Reward;
-  onRedeem: (reward: Reward) => void;
+  reward: RewardDto;
+  onRedeem: (reward: RewardDto) => void;
   canAfford: boolean;
 }
 
@@ -169,18 +275,18 @@ const FeaturedRewardCard = ({ reward, onRedeem, canAfford }: RewardCardProps) =>
         style={{ backgroundImage: `url("${reward.image}")` }}
       />
       <div className="p-4">
-        <h4 className="font-bold text-gray-900 text-sm sm:text-base">{reward.title}</h4>
-        <p className="text-xs sm:text-sm text-gray-600">Cost: {reward.cost} Coins</p>
+        <h4 className="font-bold">{reward.title}</h4>
+        <p className="text-sm text-gray-600">Cost: {reward.cost} Points</p>
         <button 
           onClick={() => onRedeem(reward)}
           disabled={!canAfford}
-          className={`absolute bottom-4 right-4 flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-full text-white opacity-0 transition-opacity group-hover:opacity-100 ${
+          className={`absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full text-white opacity-0 transition-opacity group-hover:opacity-100 ${
             canAfford 
               ? 'bg-primary-500 hover:bg-primary-600' 
               : 'bg-gray-400 cursor-not-allowed'
           }`}
         >
-          <span className="material-symbols-outlined text-lg sm:text-xl">shopping_cart</span>
+          <span className="material-symbols-outlined">shopping_cart</span>
         </button>
       </div>
     </div>
@@ -198,19 +304,19 @@ const RewardCard = ({ reward, onRedeem, canAfford }: RewardCardProps) => {
         />
       </div>
       <div className="mt-2">
-        <h4 className="font-semibold text-gray-900 text-xs sm:text-sm">{reward.title}</h4>
-        <p className="text-xs text-gray-600">{reward.cost} Coins</p>
+        <h4 className="font-semibold">{reward.title}</h4>
+        <p className="text-sm text-gray-600">{reward.cost} Points</p>
       </div>
       <button 
         onClick={() => onRedeem(reward)}
         disabled={!canAfford}
-        className={`mt-2 w-full rounded-lg py-2 text-xs sm:text-sm font-bold text-white opacity-0 transition-opacity group-hover:opacity-100 ${
+        className={`mt-2 w-full rounded-lg bg-primary-500 py-2 text-sm font-bold text-white opacity-0 transition-opacity group-hover:opacity-100 ${
           canAfford 
-            ? 'bg-primary-500 hover:bg-primary-600' 
+            ? 'hover:bg-primary-600' 
             : 'bg-gray-400 cursor-not-allowed'
         }`}
       >
-        {canAfford ? 'Redeem' : 'Need More Coins'}
+        Redeem
       </button>
     </div>
   );

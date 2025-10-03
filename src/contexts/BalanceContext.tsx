@@ -1,9 +1,13 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+import { useAuth } from './AuthContext';
+import { balanceApi, handleApiError } from '@/services/api';
 
 interface BalanceContextType {
   balance: number;
   updateBalance: (newBalance: number) => void;
   spendBalance: (amount: number) => boolean;
+  refreshBalance: () => Promise<void>;
+  loading: boolean;
 }
 
 const BalanceContext = createContext<BalanceContextType | undefined>(undefined);
@@ -21,7 +25,31 @@ interface BalanceProviderProps {
 }
 
 export const BalanceProvider = ({ children }: BalanceProviderProps) => {
-  const [balance, setBalance] = useState(150); // Initial balance
+  const { user } = useAuth();
+  const [balance, setBalance] = useState(255); // Initial balance in points
+  const [loading, setLoading] = useState(false);
+
+  // Load balance from API when user changes
+  useEffect(() => {
+    const loadBalance = async () => {
+      if (!user?.childId) {
+        return;
+      }
+
+      try {
+        setLoading(true);
+        const balanceData = await balanceApi.getChildBalance(user.childId);
+        setBalance(balanceData.currentBalance);
+      } catch (error) {
+        console.error('Failed to load balance:', error);
+        // Keep the default balance if API fails
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadBalance();
+  }, [user?.childId]);
 
   const updateBalance = (newBalance: number) => {
     setBalance(newBalance);
@@ -35,10 +63,29 @@ export const BalanceProvider = ({ children }: BalanceProviderProps) => {
     return false;
   };
 
+  const refreshBalance = async () => {
+    if (!user?.childId) {
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const balanceData = await balanceApi.getChildBalance(user.childId);
+      setBalance(balanceData.currentBalance);
+    } catch (error) {
+      console.error('Failed to refresh balance:', error);
+      throw error;
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const value: BalanceContextType = {
     balance,
     updateBalance,
     spendBalance,
+    refreshBalance,
+    loading,
   };
 
   return (

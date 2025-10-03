@@ -165,16 +165,16 @@ const EditChild = () => {
           age: childDto.age.toString(),
           gender: childDto.gender === 1 ? "Male" : "Female",
           capabilities: "Can read and write", // Default, could be enhanced
-          educationType: childDto.schoolInfo.educationType === 1 ? "Public School" :
-                        childDto.schoolInfo.educationType === 2 ? "Private School" :
-                        childDto.schoolInfo.educationType === 3 ? "Homeschool" :
-                        childDto.schoolInfo.educationType === 4 ? "Online School" : "Other",
-          grade: childDto.schoolInfo.grade || "1st Grade",
-          schoolName: childDto.schoolInfo.schoolName || "",
+          educationType: childDto.schoolInfo?.educationType === 1 ? "Public School" :
+                        childDto.schoolInfo?.educationType === 2 ? "Private School" :
+                        childDto.schoolInfo?.educationType === 3 ? "Homeschool" :
+                        childDto.schoolInfo?.educationType === 4 ? "Online School" : "Public School",
+          grade: childDto.schoolInfo?.grade || "1st Grade",
+          schoolName: childDto.schoolInfo?.schoolName || "",
           country: "United States", // Default, could be enhanced
           city: "New York", // Default, could be enhanced
-          schedule: childDto.dailySchedule.schoolStartTime ? "Before School" : 
-                   childDto.dailySchedule.schoolEndTime ? "After School" : "Flexible",
+          schedule: childDto.dailySchedule?.schoolStartTime ? "Before School" : 
+                   childDto.dailySchedule?.schoolEndTime ? "After School" : "After School",
           interests: "", // Default, could be enhanced
           allergies: "", // Default, could be enhanced
           emergencyContact: "", // Default, could be enhanced

@@ -42,7 +42,7 @@ const Header = ({ onMenuClick }: HeaderProps) => {
         {showBalance && (
           <div className="flex items-center gap-3 rounded-full bg-primary-100 px-4 py-2">
             <span className="material-symbols-outlined text-primary-600">local_activity</span>
-            <p className="text-sm sm:text-lg font-bold text-primary-800">Your Balance: {balance}</p>
+            <p className="text-sm sm:text-lg font-bold text-primary-800">Your Balance: {balance} Points</p>
           </div>
         )}
 

@@ -23,8 +23,14 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
     { 
       name: "Tasks", 
       path: "/tasks", 
-      icon: "task_alt",
+      icon: "checklist",
       roles: ['Parent', 'Child', 'Admin']
+    },
+    { 
+      name: "Store", 
+      path: "/rewards", 
+      icon: "store",
+      roles: ['Child', 'Parent', 'Admin']
     },
     { 
       name: "Templates", 
@@ -33,9 +39,9 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
       roles: ['Parent', 'Admin']
     },
     { 
-      name: "Rewards", 
-      path: "/rewards", 
-      icon: "emoji_events",
+      name: "Wallet", 
+      path: "/wallet", 
+      icon: "account_balance_wallet",
       roles: ['Child', 'Parent', 'Admin']
     },
     { 
@@ -47,11 +53,20 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
   ];
 
   const isActivePath = (path: string) => {
+    // For Child role users, consider wallet page as the dashboard
+    if (user?.role === 'Child' && path === '/' && location.pathname === '/wallet') {
+      return true;
+    }
     return location.pathname === path;
   };
 
   const handleNavigation = (path: string) => {
-    navigate(path);
+    // For Child role users, redirect dashboard to wallet
+    if (user?.role === 'Child' && path === '/') {
+      navigate('/wallet');
+    } else {
+      navigate(path);
+    }
     onClose(); // Close sidebar on mobile after navigation
   };
 

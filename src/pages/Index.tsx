@@ -1,8 +1,20 @@
+import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 import ChildCard from "@/components/dashboard/ChildCard";
 import ActivityFeed from "@/components/dashboard/ActivityFeed";
 import PendingApprovals from "@/components/dashboard/PendingApprovals";
 
 const Index = () => {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  // Redirect Child role users to wallet page
+  useEffect(() => {
+    if (user?.role === 'Child') {
+      navigate('/wallet', { replace: true });
+    }
+  }, [user?.role, navigate]);
   const children = [
     {
       id: "1",
