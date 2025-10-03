@@ -1,5 +1,5 @@
 // API Configuration and Base Service
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5062';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://gigapp.runasp.net';
 
 // Helper function to get auth headers
 const getAuthHeaders = (): HeadersInit => {
