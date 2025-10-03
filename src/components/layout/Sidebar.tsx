@@ -30,7 +30,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
       name: "Store", 
       path: "/rewards", 
       icon: "store",
-      roles: ['Child', 'Parent', 'Admin']
+      roles: ['Parent', 'Child', 'Admin']
     },
     { 
       name: "Templates", 
@@ -42,7 +42,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
       name: "Wallet", 
       path: "/wallet", 
       icon: "account_balance_wallet",
-      roles: ['Child', 'Parent', 'Admin']
+      roles: ['Child']
     },
     { 
       name: "Children", 

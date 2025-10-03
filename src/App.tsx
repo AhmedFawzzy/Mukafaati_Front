@@ -92,7 +92,7 @@ const AuthenticatedApp = () => {
         <Route 
           path="/rewards" 
           element={
-            <ProtectedRoute requiredRoles={['Child', 'Parent', 'Admin']}>
+            <ProtectedRoute requiredRoles={['Parent', 'Child', 'Admin']}>
               <Rewards />
             </ProtectedRoute>
           } 
@@ -100,7 +100,7 @@ const AuthenticatedApp = () => {
         <Route 
           path="/wallet" 
           element={
-            <ProtectedRoute requiredRoles={['Child', 'Parent', 'Admin']}>
+            <ProtectedRoute requiredRoles={['Child']}>
               <ChildWallet />
             </ProtectedRoute>
           } 
