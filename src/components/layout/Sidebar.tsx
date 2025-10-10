@@ -39,6 +39,12 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
       roles: ['Parent', 'Admin']
     },
     { 
+      name: "Child Orders", 
+      path: "/child-orders", 
+      icon: "shopping_bag",
+      roles: ['Parent', 'Admin']
+    },
+    { 
       name: "Wallet", 
       path: "/wallet", 
       icon: "account_balance_wallet",

@@ -1280,7 +1280,7 @@
         "tags": [
           "Rewards"
         ],
-        "summary": "Get all rewards with optional filtering",
+        "summary": "Get all rewards with optional filtering. If user is a parent, returns rewards ordered by their children's order.",
         "parameters": [
           {
             "name": "category",
@@ -2139,6 +2139,442 @@
               "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Rewards/store/upload/image": {
+      "post": {
+        "tags": [
+          "Rewards"
+        ],
+        "summary": "Upload image file for reward store (Parent only)",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "description": "Image file to upload",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "file": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "File uploaded successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": true,
+                  "message": "Operation completed successfully",
+                  "data": { }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid file or file type",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Invalid request data",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Only parents can upload files",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Rewards/store": {
+      "post": {
+        "tags": [
+          "Rewards"
+        ],
+        "summary": "Add a new reward to the store (Parent only)",
+        "requestBody": {
+          "description": "Reward creation details",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRewardDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRewardDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRewardDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Reward added to store successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardDtoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardDtoApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardDtoApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request data",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Invalid request data",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Only parents can add rewards",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Rewards/store/with-file": {
+      "post": {
+        "tags": [
+          "Rewards"
+        ],
+        "summary": "Add a new reward to the store with file upload (Parent only)",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "Category",
+                  "Cost",
+                  "ImageFile",
+                  "Title"
+                ],
+                "type": "object",
+                "properties": {
+                  "Title": {
+                    "maxLength": 100,
+                    "minLength": 0,
+                    "type": "string"
+                  },
+                  "Cost": {
+                    "maximum": 10000,
+                    "minimum": 1,
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "ImageFile": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "Category": {
+                    "pattern": "^(featured|all)$",
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "Title": {
+                  "style": "form"
+                },
+                "Cost": {
+                  "style": "form"
+                },
+                "ImageFile": {
+                  "style": "form"
+                },
+                "Category": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Reward added to store successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardDtoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardDtoApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardDtoApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request data",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Invalid request data",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Only parents can add rewards",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Rewards/child-orders": {
+      "get": {
+        "tags": [
+          "Rewards"
+        ],
+        "summary": "Get child reward orders for the current parent",
+        "responses": {
+          "200": {
+            "description": "Child reward orders retrieved successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParentChildrenRewardOrdersDtoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParentChildrenRewardOrdersDtoApiResponse"
+                },
+                "example": {
+                  "isSuccess": true,
+                  "message": "Operation completed successfully",
+                  "data": { }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParentChildrenRewardOrdersDtoApiResponse"
                 }
               }
             }
@@ -11575,6 +12011,62 @@
         },
         "additionalProperties": false
       },
+      "ChildRewardOrderDto": {
+        "type": "object",
+        "properties": {
+          "childId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "childName": {
+            "type": "string",
+            "nullable": true
+          },
+          "childProfileImage": {
+            "type": "string",
+            "nullable": true
+          },
+          "totalRedemptions": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPurchases": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPointsSpent": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalCurrencySpent": {
+            "type": "number",
+            "format": "double"
+          },
+          "pendingRedemptions": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pendingDeliveries": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "recentRedemptions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RewardRedemptionDto"
+            },
+            "nullable": true
+          },
+          "recentPurchases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RewardPurchaseDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "ChildTaskAnalyticsDto": {
         "type": "object",
         "properties": {
@@ -12457,6 +12949,76 @@
         },
         "additionalProperties": false
       },
+      "ParentChildrenRewardOrdersDto": {
+        "type": "object",
+        "properties": {
+          "parentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "parentName": {
+            "type": "string",
+            "nullable": true
+          },
+          "totalChildren": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalRedemptions": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPurchases": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPointsSpent": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalCurrencySpent": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalPendingRedemptions": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPendingDeliveries": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChildRewardOrderDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ParentChildrenRewardOrdersDtoApiResponse": {
+        "required": [
+          "isSuccess",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "type": "boolean",
+            "description": "Indicates whether the operation was successful"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable message describing the result"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ParentChildrenRewardOrdersDto"
+          }
+        },
+        "additionalProperties": false
+      },
       "ParentTaskAnalyticsDto": {
         "type": "object",
         "properties": {
@@ -12915,6 +13477,74 @@
         },
         "additionalProperties": false
       },
+      "RewardPurchaseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "childId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rewardItemId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "purchaseDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "pointsSpent": {
+            "type": "number",
+            "format": "double"
+          },
+          "currencySpent": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "isDelivered": {
+            "type": "boolean"
+          },
+          "deliveredAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "childName": {
+            "type": "string",
+            "nullable": true
+          },
+          "rewardItemName": {
+            "type": "string",
+            "nullable": true
+          },
+          "rewardItemImage": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "RewardRedemptionDto": {
         "type": "object",
         "properties": {
@@ -12954,6 +13584,22 @@
           "notes": {
             "type": "string",
             "nullable": true
+          },
+          "childName": {
+            "type": "string",
+            "nullable": true
+          },
+          "rewardTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "rewardImage": {
+            "type": "string",
+            "nullable": true
+          },
+          "rewardCost": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false

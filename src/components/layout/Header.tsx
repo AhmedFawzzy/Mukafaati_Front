@@ -10,8 +10,12 @@ const Header = ({ onMenuClick }: HeaderProps) => {
   const location = useLocation();
   const { balance } = useBalance();
   
-  // Show balance only on rewards page
-  const showBalance = location.pathname === '/rewards';
+  // Show balance on rewards page and wallet page
+  const showBalance = location.pathname === '/rewards' || location.pathname === '/wallet';
+  
+  console.log('Header: Current path:', location.pathname);
+  console.log('Header: Show balance:', showBalance);
+  console.log('Header: Current balance:', balance);
 
   return (
     <header className="flex h-[65px] items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 bg-white px-4 sm:px-6 lg:px-10">

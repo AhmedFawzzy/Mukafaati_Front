@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useBalance } from "@/contexts/BalanceContext";
 import { useToast } from "@/hooks/use-toast";
+import { Button } from "@/components/ui/button";
 import { rewardsApi, redemptionApi, RewardDto, handleApiError } from "@/services/api";
 
 const Rewards = () => {
+  const navigate = useNavigate();
   const { user } = useAuth();
   const { balance, spendBalance } = useBalance();
   const { toast } = useToast();
@@ -218,13 +221,26 @@ const Rewards = () => {
   return (
     <div className="max-w-7xl mx-auto">
         {/* Header Section */}
-        <div className="flex flex-col items-start justify-between gap-4">
-          <h2 className="text-4xl font-bold tracking-tighter text-primary-900">
-            Reward Store
-          </h2>
-          <p className="mt-1 text-base text-gray-600">
-            Browse and redeem your hard-earned rewards!
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 className="text-4xl font-bold tracking-tighter text-primary-900">
+              Reward Store
+            </h2>
+            <p className="mt-1 text-base text-gray-600">
+              Browse and redeem your hard-earned rewards!
+            </p>
+          </div>
+          
+          {/* Add Reward Button - Only for Parent/Admin */}
+          {(user?.role === 'Parent' || user?.role === 'Admin') && (
+            <Button
+              onClick={() => navigate('/rewards/add')}
+              className="bg-primary-500 hover:bg-primary-600 text-white"
+            >
+              <span className="material-symbols-outlined mr-2">add</span>
+              Add Reward
+            </Button>
+          )}
         </div>
 
         {/* Featured Rewards Section */}
@@ -237,6 +253,7 @@ const Rewards = () => {
                 reward={reward} 
                 onRedeem={handleRedeem}
                 canAfford={balance >= reward.cost}
+                userRole={user?.role}
               />
             ))}
           </div>
@@ -252,6 +269,7 @@ const Rewards = () => {
                 reward={reward} 
                 onRedeem={handleRedeem}
                 canAfford={balance >= reward.cost}
+                userRole={user?.role}
               />
             ))}
           </div>
@@ -265,9 +283,10 @@ interface RewardCardProps {
   reward: RewardDto;
   onRedeem: (reward: RewardDto) => void;
   canAfford: boolean;
+  userRole?: string;
 }
 
-const FeaturedRewardCard = ({ reward, onRedeem, canAfford }: RewardCardProps) => {
+const FeaturedRewardCard = ({ reward, onRedeem, canAfford, userRole }: RewardCardProps) => {
   return (
     <div className="group relative overflow-hidden rounded-2xl bg-white shadow-md transition-all hover:-translate-y-1 hover:shadow-xl">
       <div 
@@ -277,24 +296,26 @@ const FeaturedRewardCard = ({ reward, onRedeem, canAfford }: RewardCardProps) =>
       <div className="p-4">
         <h4 className="font-bold">{reward.title}</h4>
         <p className="text-sm text-gray-600">Cost: {reward.cost} Points</p>
-        <button 
-          onClick={() => onRedeem(reward)}
-          disabled={!canAfford}
-          className={`absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full text-white opacity-0 transition-opacity group-hover:opacity-100 ${
-            canAfford 
-              ? 'bg-primary-500 hover:bg-primary-600' 
-              : 'bg-gray-400 cursor-not-allowed'
-          }`}
-        >
-          <span className="material-symbols-outlined">shopping_cart</span>
-        </button>
+        {userRole === 'Child' && (
+          <button 
+            onClick={() => onRedeem(reward)}
+            disabled={!canAfford}
+            className={`absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full text-white opacity-0 transition-opacity group-hover:opacity-100 ${
+              canAfford 
+                ? 'bg-primary-500 hover:bg-primary-600' 
+                : 'bg-gray-400 cursor-not-allowed'
+            }`}
+          >
+            <span className="material-symbols-outlined">shopping_cart</span>
+          </button>
+        )}
       </div>
     </div>
   );
 };
 
 // Regular Reward Card Component  
-const RewardCard = ({ reward, onRedeem, canAfford }: RewardCardProps) => {
+const RewardCard = ({ reward, onRedeem, canAfford, userRole }: RewardCardProps) => {
   return (
     <div className="group relative">
       <div className="aspect-square w-full overflow-hidden rounded-2xl bg-white shadow-md transition-shadow group-hover:shadow-xl">
@@ -307,17 +328,19 @@ const RewardCard = ({ reward, onRedeem, canAfford }: RewardCardProps) => {
         <h4 className="font-semibold">{reward.title}</h4>
         <p className="text-sm text-gray-600">{reward.cost} Points</p>
       </div>
-      <button 
-        onClick={() => onRedeem(reward)}
-        disabled={!canAfford}
-        className={`mt-2 w-full rounded-lg bg-primary-500 py-2 text-sm font-bold text-white opacity-0 transition-opacity group-hover:opacity-100 ${
-          canAfford 
-            ? 'hover:bg-primary-600' 
-            : 'bg-gray-400 cursor-not-allowed'
-        }`}
-      >
-        Redeem
-      </button>
+      {userRole === 'Child' && (
+        <button 
+          onClick={() => onRedeem(reward)}
+          disabled={!canAfford}
+          className={`mt-2 w-full rounded-lg bg-primary-500 py-2 text-sm font-bold text-white opacity-0 transition-opacity group-hover:opacity-100 ${
+            canAfford 
+              ? 'hover:bg-primary-600' 
+              : 'bg-gray-400 cursor-not-allowed'
+          }`}
+        >
+          Redeem
+        </button>
+      )}
     </div>
   );
 };

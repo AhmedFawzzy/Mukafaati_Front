@@ -32,13 +32,18 @@ export const BalanceProvider = ({ children }: BalanceProviderProps) => {
   // Load balance from API when user changes
   useEffect(() => {
     const loadBalance = async () => {
+      console.log('BalanceContext: Loading balance for user:', user);
+      
       if (!user?.childId) {
+        console.log('BalanceContext: No childId found, skipping balance load');
         return;
       }
 
       try {
         setLoading(true);
+        console.log('BalanceContext: Loading balance for childId:', user.childId);
         const balanceData = await balanceApi.getChildBalance(user.childId);
+        console.log('BalanceContext: Balance data received:', balanceData);
         setBalance(balanceData.currentBalance);
       } catch (error) {
         console.error('Failed to load balance:', error);

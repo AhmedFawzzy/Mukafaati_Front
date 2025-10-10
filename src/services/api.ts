@@ -1,5 +1,5 @@
 // API Configuration and Base Service
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://gigapp.runasp.net';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5062';
 
 // Helper function to get auth headers
 const getAuthHeaders = (): HeadersInit => {
@@ -1112,6 +1112,58 @@ export interface RedemptionResponseDto {
   error?: string;
 }
 
+// Child Reward Orders DTOs
+export interface RewardRedemptionDto {
+  id: string;
+  createdAt: string;
+  updatedAt?: string;
+  childId: string;
+  rewardId: string;
+  pointsSpent: number;
+  redeemedAt: string;
+  status: 'pending' | 'approved' | 'denied';
+  notes?: string;
+}
+
+export interface RewardPurchaseDto {
+  id: string;
+  createdAt: string;
+  updatedAt?: string;
+  childId: string;
+  rewardItemId: string;
+  purchaseDate: string;
+  pointsSpent: number;
+  status: 'pending' | 'completed' | 'cancelled';
+  notes?: string;
+}
+
+export interface ChildRewardOrderDto {
+  childId: string;
+  childName?: string;
+  childProfileImage?: string;
+  totalRedemptions: number;
+  totalPurchases: number;
+  totalPointsSpent: number;
+  totalCurrencySpent: number;
+  pendingRedemptions: number;
+  pendingDeliveries: number;
+  recentRedemptions?: RewardRedemptionDto[];
+  recentPurchases?: RewardPurchaseDto[];
+}
+
+export interface ParentChildrenRewardOrdersDto {
+  parentId: string;
+  parentName?: string;
+  totalChildren: number;
+  totalRedemptions: number;
+  totalPurchases: number;
+  totalPointsSpent: number;
+  totalCurrencySpent: number;
+  totalPendingRedemptions: number;
+  totalPendingDeliveries: number;
+  children?: ChildRewardOrderDto[];
+}
+
 // API Response wrappers
 export interface ApiResponse<T> {
   isSuccess: boolean;
@@ -1240,6 +1292,52 @@ export const rewardsApi = {
     if (!response.ok) {
       throw new ApiError('Failed to delete reward', response.status);
     }
+  },
+
+  // Get child reward orders (Parent/Admin only)
+  getChildOrders: async (): Promise<ParentChildrenRewardOrdersDto> => {
+    const response = await fetch(`${API_BASE_URL}/api/Rewards/child-orders`, {
+      headers: getAuthHeaders(),
+    });
+    
+    if (!response.ok) {
+      throw new ApiError('Failed to fetch child reward orders', response.status);
+    }
+    
+    const result: ApiResponse<ParentChildrenRewardOrdersDto> = await response.json();
+    
+    if (result.isSuccess && result.data) {
+      return result.data;
+    }
+    
+    throw new ApiError(result.message || 'Failed to fetch child reward orders', response.status);
+  },
+
+  // Upload image for reward (Parent/Admin only)
+  uploadImage: async (file: File): Promise<string> => {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const token = localStorage.getItem('authToken');
+    const response = await fetch(`${API_BASE_URL}/api/Rewards/upload/image`, {
+      method: 'POST',
+      headers: {
+        ...(token && { Authorization: `Bearer ${token}` }),
+      },
+      body: formData,
+    });
+    
+    if (!response.ok) {
+      throw new ApiError('Failed to upload image', response.status);
+    }
+    
+    const result: ApiResponse<{ imageUrl: string }> = await response.json();
+    
+    if (result.isSuccess && result.data?.imageUrl) {
+      return result.data.imageUrl;
+    }
+    
+    throw new ApiError(result.message || 'Failed to upload image', response.status);
   },
 };
 
