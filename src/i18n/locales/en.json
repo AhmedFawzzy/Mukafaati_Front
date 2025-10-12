@@ -29,7 +29,9 @@
     "required": "Required",
     "optional": "Optional",
     "points": "Points",
-    "appName": "My Reward"
+    "appName": "My Reward",
+    "refresh": "Refresh",
+    "tryAgain": "Try Again"
   },
   "navigation": {
     "dashboard": "Dashboard",
@@ -88,7 +90,23 @@
     "noChildren": "No children found",
     "addChildSuccess": "Child added successfully!",
     "updateChildSuccess": "Child updated successfully!",
-    "deleteChildSuccess": "Child deleted successfully!"
+    "deleteChildSuccess": "Child deleted successfully!",
+    "familyOverview": "Family Overview",
+    "familyOverviewDescription": "A quick glance at your children's profiles and their progress.",
+    "showingDemoData": "Showing demo data",
+    "errorLoading": "Error loading children",
+    "noChildrenYet": "No children added yet",
+    "addFirstChildDescription": "Add your first child to get started!",
+    "addFirstChild": "Add Your First Child",
+    "yearOld": "year old",
+    "yearsOld": "years old",
+    "overallProgress": "Overall Progress",
+    "active": "Active",
+    "inactive": "Inactive",
+    "clickToEdit": "Click to edit",
+    "profile": "Profile",
+    "tasksCompleted": "tasks completed",
+    "pending": "pending"
   },
   "tasks": {
     "title": "Tasks",

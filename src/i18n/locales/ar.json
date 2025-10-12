@@ -29,7 +29,9 @@
     "required": "مطلوب",
     "optional": "اختياري",
     "points": "نقاط",
-    "appName": "مكافأتي"
+    "appName": "مكافأتي",
+    "refresh": "تحديث",
+    "tryAgain": "حاول مرة أخرى"
   },
   "navigation": {
     "dashboard": "لوحة التحكم",
@@ -88,7 +90,23 @@
     "noChildren": "لم يتم العثور على أطفال",
     "addChildSuccess": "تم إضافة الطفل بنجاح!",
     "updateChildSuccess": "تم تحديث الطفل بنجاح!",
-    "deleteChildSuccess": "تم حذف الطفل بنجاح!"
+    "deleteChildSuccess": "تم حذف الطفل بنجاح!",
+    "familyOverview": "نظرة عامة على العائلة",
+    "familyOverviewDescription": "نظرة سريعة على ملفات أطفالك وتقدمهم.",
+    "showingDemoData": "عرض بيانات تجريبية",
+    "errorLoading": "خطأ في تحميل الأطفال",
+    "noChildrenYet": "لم يتم إضافة أطفال بعد",
+    "addFirstChildDescription": "أضف طفلك الأول للبدء!",
+    "addFirstChild": "أضف طفلك الأول",
+    "yearOld": "سنة",
+    "yearsOld": "سنوات",
+    "overallProgress": "التقدم العام",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "clickToEdit": "انقر للتعديل",
+    "profile": "الملف الشخصي",
+    "tasksCompleted": "مهام مكتملة",
+    "pending": "معلق"
   },
   "tasks": {
     "title": "المهام",

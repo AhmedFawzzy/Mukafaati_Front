@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { useToast } from "@/hooks/use-toast";
 import { apiService, ChildListDto, handleApiError } from "@/services/api";
 import { getAbsoluteFileUrl } from "@/utils/urlUtils";
@@ -21,6 +23,8 @@ const Children = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { toast } = useToast();
+  const { t } = useTranslation();
+  const { isRTL } = useLanguage();
   
   const [children, setChildren] = useState<Child[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -158,7 +162,7 @@ const Children = () => {
         <div className="flex items-center justify-center py-12">
           <div className="flex flex-col items-center space-y-4">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
-            <p className="text-gray-600">Loading children...</p>
+            <p className="text-gray-600">{t('common.loading')}</p>
           </div>
         </div>
       </div>
@@ -177,7 +181,7 @@ const Children = () => {
               </span>
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-gray-900">Error loading children</h3>
+              <h3 className="text-lg font-semibold text-gray-900">{t('children.errorLoading')}</h3>
               <p className="text-gray-500 mt-1">{error}</p>
             </div>
             <button 
@@ -185,7 +189,7 @@ const Children = () => {
               className="flex items-center gap-2 px-6 py-3 rounded-lg bg-primary-500 text-white font-semibold hover:bg-primary-600 transition-colors shadow-sm"
             >
               <span className="material-symbols-outlined">refresh</span>
-              <span>Try Again</span>
+              <span>{t('common.tryAgain')}</span>
             </button>
           </div>
         </div>
@@ -196,23 +200,23 @@ const Children = () => {
   return (
     <div className="max-w-7xl mx-auto">
       {/* Header Section */}
-      <header className="mb-8 flex flex-col sm:flex-row justify-between items-start gap-4">
-        <div>
+      <header className={`mb-8 flex flex-col sm:flex-row justify-between items-start gap-4 ${isRTL ? '' : ''}`}>
+        <div className={isRTL ? 'text-right' : 'text-left'}>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight">
-            Family Overview
+            {t('children.familyOverview')}
           </h2>
           <p className="text-gray-500 mt-2 text-sm sm:text-base">
-            A quick glance at your children's profiles and their progress.
+            {t('children.familyOverviewDescription')}
           </p>
           {error && (
             <div className="mt-2 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
               <p className="text-sm text-yellow-800">
-                ⚠️ {error} - Showing demo data
+                ⚠️ {error} - {t('children.showingDemoData')}
               </p>
             </div>
           )}
         </div>
-        <div className="flex items-center gap-3">
+        <div className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
           <button 
             onClick={handleRefresh}
             disabled={isLoading}
@@ -221,14 +225,14 @@ const Children = () => {
             <span className={`material-symbols-outlined text-xl ${isLoading ? 'animate-spin' : ''}`}>
               refresh
             </span>
-            <span>Refresh</span>
+            <span>{t('common.refresh')}</span>
           </button>
           <button 
             onClick={handleAddChild}
             className="flex items-center gap-2 px-4 py-2.5 sm:px-6 sm:py-3 rounded-lg bg-primary-500 text-white font-semibold hover:bg-primary-600 transition-colors shadow-sm whitespace-nowrap"
           >
             <span className="material-symbols-outlined text-xl">add</span>
-            <span>Add Child</span>
+            <span>{t('children.addChild')}</span>
           </button>
         </div>
       </header>
@@ -253,16 +257,16 @@ const Children = () => {
                 family_restroom
               </span>
             </div>
-            <div>
-              <h3 className="text-lg font-semibold text-gray-900">No children added yet</h3>
-              <p className="text-gray-500 mt-1">Add your first child to get started!</p>
+            <div className={isRTL ? 'text-right' : 'text-left'}>
+              <h3 className="text-lg font-semibold text-gray-900">{t('children.noChildrenYet')}</h3>
+              <p className="text-gray-500 mt-1">{t('children.addFirstChildDescription')}</p>
             </div>
             <button 
               onClick={handleAddChild}
               className="flex items-center gap-2 px-6 py-3 rounded-lg bg-primary-500 text-white font-semibold hover:bg-primary-600 transition-colors shadow-sm"
             >
               <span className="material-symbols-outlined">add</span>
-              <span>Add Your First Child</span>
+              <span>{t('children.addFirstChild')}</span>
             </button>
           </div>
         </div>
@@ -278,6 +282,9 @@ interface ChildCardProps {
 }
 
 const ChildCard = ({ child, onClick }: ChildCardProps) => {
+  const { t } = useTranslation();
+  const { isRTL } = useLanguage();
+  
   return (
     <div 
       onClick={onClick}
@@ -306,15 +313,15 @@ const ChildCard = ({ child, onClick }: ChildCardProps) => {
 
       {/* Content Section */}
       <div className="p-5">
-        <h3 className="text-lg sm:text-xl font-bold text-gray-900">{child.name}</h3>
-        <p className="text-gray-500 text-sm sm:text-base">
-          {child.age} year{child.age !== 1 ? 's' : ''} old
+        <h3 className={`text-lg sm:text-xl font-bold text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`}>{child.name}</h3>
+        <p className={`text-gray-500 text-sm sm:text-base ${isRTL ? 'text-right' : 'text-left'}`}>
+          {child.age} {child.age === 1 ? t('children.yearOld') : t('children.yearsOld')}
         </p>
         
         {/* Progress Bar */}
         <div className="mt-4">
-          <div className="flex justify-between items-center mb-1">
-            <span className="text-sm font-medium text-gray-700">Overall Progress</span>
+          <div className={`flex justify-between items-center mb-1 ${isRTL ? 'flex-row-reverse' : ''}`}>
+            <span className={`text-sm font-medium text-gray-700 ${isRTL ? 'text-right' : 'text-left'}`}>{t('children.overallProgress')}</span>
             <span className="text-sm font-medium text-primary-600">{child.progress}%</span>
           </div>
           <div className="w-full bg-gray-200 rounded-full h-2.5">
@@ -327,23 +334,23 @@ const ChildCard = ({ child, onClick }: ChildCardProps) => {
 
         {/* Quick Stats */}
         <div className="mt-4 space-y-2">
-          <div className="flex items-center justify-between text-sm">
-            <div className="flex items-center gap-2 text-gray-600">
+          <div className={`flex items-center justify-between text-sm ${isRTL ? 'flex-row-reverse' : ''}`}>
+            <div className={`flex items-center gap-2 text-gray-600 ${isRTL ? 'flex-row-reverse' : ''}`}>
               <span className={`material-symbols-outlined ${child.isActive ? 'text-green-500' : 'text-gray-400'}`}>
                 {child.isActive ? 'check_circle' : 'pause_circle'}
               </span>
-              <span>{child.isActive ? 'Active' : 'Inactive'}</span>
+              <span>{child.isActive ? t('children.active') : t('children.inactive')}</span>
             </div>
-            <div className="text-right">
-              <p className="text-xs text-gray-500">Click to edit</p>
-              <p className="text-sm font-medium text-gray-700">Profile</p>
+            <div className={isRTL ? 'text-left' : 'text-right'}>
+              <p className="text-xs text-gray-500">{t('children.clickToEdit')}</p>
+              <p className="text-sm font-medium text-gray-700">{t('children.profile')}</p>
             </div>
           </div>
           
           {/* Task Stats */}
-          <div className="flex items-center justify-between text-xs text-gray-500">
-            <span>{child.completedTasks}/{child.totalTasks} tasks completed</span>
-            <span>{child.pendingTasks} pending</span>
+          <div className={`flex items-center justify-between text-xs text-gray-500 ${isRTL ? 'flex-row-reverse' : ''}`}>
+            <span>{child.completedTasks}/{child.totalTasks} {t('children.tasksCompleted')}</span>
+            <span>{child.pendingTasks} {t('children.pending')}</span>
           </div>
         </div>
       </div>
