@@ -318,8 +318,11 @@ export interface TaskTemplateDto {
   updatedAt?: string | null;
   categoryId: string;
   name?: string | null;
+  arabicName?: string | null;
   description?: string | null;
+  arabicDescription?: string | null;
   instructions?: string | null;
+  arabicInstructions?: string | null;
   estimatedDurationMinutes?: number | null;
   defaultRewardPoints: number;
   defaultPenaltyPoints: number;

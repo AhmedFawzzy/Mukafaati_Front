@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { apiService, TaskTemplateListDto, handleApiError } from "@/services/api";
 import { useToast } from "@/hooks/use-toast";
 
@@ -13,6 +15,8 @@ const TaskCreationChoiceModal = ({ isOpen, onClose }: TaskCreationChoiceModalPro
   const { user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { t } = useTranslation();
+  const { isRTL } = useLanguage();
   const [templates, setTemplates] = useState<TaskTemplateListDto[]>([]);
   const [isLoadingTemplates, setIsLoadingTemplates] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState<string>("");
@@ -36,8 +40,8 @@ const TaskCreationChoiceModal = ({ isOpen, onClose }: TaskCreationChoiceModalPro
     } catch (error) {
       console.error('Error loading templates:', error);
       toast({
-        title: "Error Loading Templates",
-        description: "Could not load templates. Please try again.",
+        title: t('taskCreationChoice.error.loadingTemplates'),
+        description: t('taskCreationChoice.error.loadingTemplatesDescription'),
         variant: "destructive",
       });
     } finally {
@@ -53,8 +57,8 @@ const TaskCreationChoiceModal = ({ isOpen, onClose }: TaskCreationChoiceModalPro
   const handleUseTemplate = () => {
     if (!selectedTemplate) {
       toast({
-        title: "No Template Selected",
-        description: "Please select a template to continue.",
+        title: t('taskCreationChoice.error.noTemplateSelected'),
+        description: t('taskCreationChoice.error.selectTemplateToContinue'),
         variant: "destructive",
       });
       return;
@@ -82,8 +86,8 @@ const TaskCreationChoiceModal = ({ isOpen, onClose }: TaskCreationChoiceModalPro
       <div className="relative bg-white rounded-xl shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           {/* Header */}
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="text-xl font-semibold text-gray-900">Create New Task</h3>
+          <div className={`flex items-center justify-between mb-6 ${isRTL ? '' : ''}`}>
+            <h3 className={`text-xl font-semibold text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`}>{t('taskCreationChoice.createNewTask')}</h3>
             <button
               onClick={handleCancel}
               className="text-gray-400 hover:text-gray-600 transition-colors"
@@ -96,47 +100,47 @@ const TaskCreationChoiceModal = ({ isOpen, onClose }: TaskCreationChoiceModalPro
           <div className="space-y-6">
             {/* Custom Task Option */}
             <div className="border border-gray-200 rounded-lg p-4 hover:border-primary-300 transition-colors cursor-pointer" onClick={handleCustomTask}>
-              <div className="flex items-center gap-4">
+              <div className={`flex items-center gap-4 ${isRTL ? '' : ''}`}>
                 <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
                   <span className="material-symbols-outlined text-primary-600 text-xl">edit</span>
                 </div>
                 <div className="flex-1">
-                  <h4 className="text-lg font-medium text-gray-900">Create Custom Task</h4>
-                  <p className="text-sm text-gray-500">Create a new task from scratch with your own specifications.</p>
+                  <h4 className={`text-lg font-medium text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`}>{t('taskCreationChoice.createCustomTask')}</h4>
+                  <p className={`text-sm text-gray-500 ${isRTL ? 'text-right' : 'text-left'}`}>{t('taskCreationChoice.createCustomTaskDescription')}</p>
                 </div>
-                <span className="material-symbols-outlined text-gray-400">arrow_forward_ios</span>
+                <span className="material-symbols-outlined text-gray-400">{isRTL ? 'arrow_back_ios' : 'arrow_forward_ios'}</span>
               </div>
             </div>
 
             {/* Template Option */}
             <div className="border border-gray-200 rounded-lg p-4">
-              <div className="flex items-center gap-4 mb-4">
+              <div className={`flex items-center gap-4 mb-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
                 <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
                   <span className="material-symbols-outlined text-green-600 text-xl">content_copy</span>
                 </div>
                 <div className="flex-1">
-                  <h4 className="text-lg font-medium text-gray-900">Use Template</h4>
-                  <p className="text-sm text-gray-500">Create a task using one of your saved templates.</p>
+                  <h4 className={`text-lg font-medium text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`}>{t('taskCreationChoice.useTemplate')}</h4>
+                  <p className={`text-sm text-gray-500 ${isRTL ? 'text-right' : 'text-left'}`}>{t('taskCreationChoice.useTemplateDescription')}</p>
                 </div>
               </div>
 
               {/* Template Selection */}
               {isLoadingTemplates ? (
-                <div className="flex items-center justify-center py-4">
+                <div className={`flex items-center justify-center py-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
                   <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary-500"></div>
-                  <span className="ml-2 text-sm text-gray-600">Loading templates...</span>
+                  <span className={`text-sm text-gray-600 ${isRTL ? 'mr-2' : 'ml-2'}`}>{t('taskCreationChoice.loadingTemplates')}</span>
                 </div>
               ) : templates.length > 0 ? (
                 <div className="space-y-2">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Select a template:
+                  <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>
+                    {t('taskCreationChoice.selectTemplate')}:
                   </label>
                   <select
                     value={selectedTemplate}
                     onChange={(e) => setSelectedTemplate(e.target.value)}
                     className="w-full bg-white border border-gray-300 text-gray-900 rounded-lg focus:ring-primary focus:border-primary block p-3"
                   >
-                    <option value="">Choose a template...</option>
+                    <option value="">{t('taskCreationChoice.chooseTemplate')}</option>
                     {templates.map((template) => (
                       <option key={template.id} value={template.id}>
                         {template.name} {template.categoryName && `(${template.categoryName})`}
@@ -151,14 +155,14 @@ const TaskCreationChoiceModal = ({ isOpen, onClose }: TaskCreationChoiceModalPro
                         className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition-colors"
                       >
                         <span className="material-symbols-outlined text-sm">check</span>
-                        Use Selected Template
+                        {t('taskCreationChoice.useSelectedTemplate')}
                       </button>
                     </div>
                   )}
                 </div>
               ) : (
-                <div className="text-center py-4 bg-gray-50 rounded-lg">
-                  <p className="text-sm text-gray-500 mb-3">No templates available</p>
+                <div className={`text-center py-4 bg-gray-50 rounded-lg ${isRTL ? 'text-right' : 'text-left'}`}>
+                  <p className="text-sm text-gray-500 mb-3">{t('taskCreationChoice.noTemplatesAvailable')}</p>
                   <button
                     onClick={() => {
                       onClose();
@@ -166,7 +170,7 @@ const TaskCreationChoiceModal = ({ isOpen, onClose }: TaskCreationChoiceModalPro
                     }}
                     className="text-sm text-primary-600 hover:text-primary-700 font-medium"
                   >
-                    Create your first template
+                    {t('taskCreationChoice.createFirstTemplate')}
                   </button>
                 </div>
               )}
@@ -174,12 +178,12 @@ const TaskCreationChoiceModal = ({ isOpen, onClose }: TaskCreationChoiceModalPro
           </div>
 
           {/* Actions */}
-          <div className="flex justify-end space-x-3 pt-6 border-t border-gray-100 mt-6">
+          <div className={`flex justify-end space-x-3 pt-6 border-t border-gray-100 mt-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
             <button
               onClick={handleCancel}
               className="px-4 py-2 rounded-lg text-sm font-medium bg-gray-200 text-gray-800 hover:bg-gray-300 transition-colors"
             >
-              Cancel
+              {t('common.cancel')}
             </button>
           </div>
         </div>

@@ -9,10 +9,12 @@ const Index = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  // Redirect Child role users to wallet page
+  // Redirect users based on their role
   useEffect(() => {
     if (user?.role === 'Child') {
       navigate('/wallet', { replace: true });
+    } else if (user?.role === 'Parent') {
+      navigate('/tasks', { replace: true });
     }
   }, [user?.role, navigate]);
   const children = [

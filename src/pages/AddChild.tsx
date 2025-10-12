@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { useToast } from "@/hooks/use-toast";
 import { apiService, CreateChildDto, Gender, EducationType, formatDateForAPI, handleApiError } from "@/services/api";
 import ImageUpload from "@/components/ui/ImageUpload";
@@ -29,6 +31,8 @@ const AddChild = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { toast } = useToast();
+  const { t } = useTranslation();
+  const { isRTL } = useLanguage();
   
   const [formData, setFormData] = useState<ChildFormData>({
     name: "",
@@ -55,46 +59,46 @@ const AddChild = () => {
   const [profileImage, setProfileImage] = useState<File | null>(null);
 
   const genderOptions = [
-    "Male",
-    "Female"
+    { value: "Male", label: t('addChild.gender.male') },
+    { value: "Female", label: t('addChild.gender.female') }
   ];
 
   const capabilitiesOptions = [
-    "Can read and write",
-    "Learning to read", 
-    "Needs assistance with tasks"
+    { value: "Can read and write", label: t('addChild.capabilities.canReadWrite') },
+    { value: "Learning to read", label: t('addChild.capabilities.learningToRead') },
+    { value: "Needs assistance with tasks", label: t('addChild.capabilities.needsAssistance') }
   ];
 
   const educationTypeOptions = [
-    "Public School",
-    "Private School", 
-    "Homeschool",
-    "Online School",
-    "Other"
+    { value: "Public School", label: t('addChild.educationType.publicSchool') },
+    { value: "Private School", label: t('addChild.educationType.privateSchool') },
+    { value: "Homeschool", label: t('addChild.educationType.homeschool') },
+    { value: "Online School", label: t('addChild.educationType.onlineSchool') },
+    { value: "Other", label: t('addChild.educationType.other') }
   ];
 
   const gradeOptions = [
-    "Pre-K",
-    "Kindergarten",
-    "1st Grade",
-    "2nd Grade", 
-    "3rd Grade",
-    "4th Grade",
-    "5th Grade",
-    "6th Grade",
-    "7th Grade",
-    "8th Grade",
-    "9th Grade",
-    "10th Grade",
-    "11th Grade",
-    "12th Grade"
+    { value: "Pre-K", label: t('addChild.grades.preK') },
+    { value: "Kindergarten", label: t('addChild.grades.kindergarten') },
+    { value: "1st Grade", label: t('addChild.grades.firstGrade') },
+    { value: "2nd Grade", label: t('addChild.grades.secondGrade') },
+    { value: "3rd Grade", label: t('addChild.grades.thirdGrade') },
+    { value: "4th Grade", label: t('addChild.grades.fourthGrade') },
+    { value: "5th Grade", label: t('addChild.grades.fifthGrade') },
+    { value: "6th Grade", label: t('addChild.grades.sixthGrade') },
+    { value: "7th Grade", label: t('addChild.grades.seventhGrade') },
+    { value: "8th Grade", label: t('addChild.grades.eighthGrade') },
+    { value: "9th Grade", label: t('addChild.grades.ninthGrade') },
+    { value: "10th Grade", label: t('addChild.grades.tenthGrade') },
+    { value: "11th Grade", label: t('addChild.grades.eleventhGrade') },
+    { value: "12th Grade", label: t('addChild.grades.twelfthGrade') }
   ];
 
   const scheduleOptions = [
-    "Before School",
-    "After School", 
-    "Weekends",
-    "Flexible"
+    { value: "Before School", label: t('addChild.schedule.beforeSchool') },
+    { value: "After School", label: t('addChild.schedule.afterSchool') },
+    { value: "Weekends", label: t('addChild.schedule.weekends') },
+    { value: "Flexible", label: t('addChild.schedule.flexible') }
   ];
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -118,45 +122,45 @@ const AddChild = () => {
     const newErrors: { [key: string]: string } = {};
     
     if (!formData.name.trim()) {
-      newErrors.name = "Child's name is required";
+      newErrors.name = t('addChild.errors.nameRequired');
     }
     
     if (!formData.age.trim()) {
-      newErrors.age = "Age is required";
+      newErrors.age = t('addChild.errors.ageRequired');
     } else if (parseInt(formData.age) < 1 || parseInt(formData.age) > 18) {
-      newErrors.age = "Age must be between 1 and 18";
+      newErrors.age = t('addChild.errors.ageRange');
     }
     
     if (!formData.city.trim()) {
-      newErrors.city = "City is required";
+      newErrors.city = t('addChild.errors.cityRequired');
     }
 
     if (!formData.emergencyContact.trim()) {
-      newErrors.emergencyContact = "Emergency contact is required";
+      newErrors.emergencyContact = t('addChild.errors.emergencyContactRequired');
     }
 
     if (!formData.emergencyPhone.trim()) {
-      newErrors.emergencyPhone = "Emergency phone is required";
+      newErrors.emergencyPhone = t('addChild.errors.emergencyPhoneRequired');
     } else if (!/^\+?[\d\s\-\(\)]+$/.test(formData.emergencyPhone)) {
-      newErrors.emergencyPhone = "Please enter a valid phone number";
+      newErrors.emergencyPhone = t('addChild.errors.validPhoneNumber');
     }
 
     if (!formData.email.trim()) {
-      newErrors.email = "Email is required";
+      newErrors.email = t('addChild.errors.emailRequired');
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = "Please enter a valid email address";
+      newErrors.email = t('addChild.errors.validEmail');
     }
 
     if (!formData.password.trim()) {
-      newErrors.password = "Password is required";
+      newErrors.password = t('addChild.errors.passwordRequired');
     } else if (formData.password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters long";
+      newErrors.password = t('addChild.errors.passwordLength');
     }
 
     if (!formData.confirmPassword.trim()) {
-      newErrors.confirmPassword = "Please confirm your password";
+      newErrors.confirmPassword = t('addChild.errors.confirmPasswordRequired');
     } else if (formData.password !== formData.confirmPassword) {
-      newErrors.confirmPassword = "Passwords do not match";
+      newErrors.confirmPassword = t('addChild.errors.passwordsDoNotMatch');
     }
 
     setErrors(newErrors);
@@ -209,15 +213,15 @@ const AddChild = () => {
       await apiService.createChildWithCredentials(createChildDto, user.id, formData.email, formData.password, profileImage || undefined);
       
       toast({
-        title: "Child Added Successfully! 🎉",
-        description: `${formData.name} has been added to your family with their own account.`,
+        title: t('addChild.success.title'),
+        description: t('addChild.success.description', { childName: formData.name }),
       });
       
       navigate("/children");
     } catch (error) {
       const errorMessage = handleApiError(error);
       toast({
-        title: "Error adding child",
+        title: t('addChild.error.title'),
         description: errorMessage,
         variant: "destructive",
       });
@@ -236,18 +240,18 @@ const AddChild = () => {
       <div className="mb-6">
         <button
           onClick={() => navigate("/children")}
-          className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
+          className={`flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors ${isRTL ? 'flex-row-reverse' : ''}`}
         >
           <span className="material-symbols-outlined">arrow_back</span>
-          <span>Back to Children</span>
+          <span>{t('addChild.backToChildren')}</span>
         </button>
       </div>
 
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-800">Child Profile</h1>
-        <p className="text-gray-500 mt-2 text-sm sm:text-base">
-          Add a new child to your family and set up their profile.
+        <h1 className={`text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-800 ${isRTL ? 'text-right' : 'text-left'}`}>{t('addChild.title')}</h1>
+        <p className={`text-gray-500 mt-2 text-sm sm:text-base ${isRTL ? 'text-right' : 'text-left'}`}>
+          {t('addChild.subtitle')}
         </p>
       </div>
 
@@ -255,12 +259,12 @@ const AddChild = () => {
       <form onSubmit={handleSubmit} className="space-y-8">
         {/* Personal Information Section */}
         <div className="bg-white p-6 sm:p-8 rounded-lg border border-gray-200">
-          <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6">Personal Information</h2>
+          <h2 className={`text-xl sm:text-2xl font-semibold text-gray-800 mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>{t('addChild.personalInformation')}</h2>
           
           {/* Profile Image Upload */}
           <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Profile Image
+            <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>
+              {t('addChild.profileImage')}
             </label>
             <ImageUpload
               value={profileImage}
@@ -272,8 +276,8 @@ const AddChild = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="name">
-                Child's Name
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="name">
+                {t('addChild.childName')}
               </label>
               <input
                 className={`w-full h-12 px-4 rounded-lg border transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500 ${
@@ -284,15 +288,15 @@ const AddChild = () => {
                 type="text"
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="Enter child's name"
+                placeholder={t('addChild.placeholders.childName')}
               />
               {errors.name && (
-                <p className="mt-1 text-sm text-red-600">{errors.name}</p>
+                <p className={`mt-1 text-sm text-red-600 ${isRTL ? 'text-right' : 'text-left'}`}>{errors.name}</p>
               )}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="age">
-                Age
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="age">
+                {t('addChild.age')}
               </label>
               <input
                 className={`w-full h-12 px-4 rounded-lg border transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500 ${
@@ -305,15 +309,15 @@ const AddChild = () => {
                 max="18"
                 value={formData.age}
                 onChange={handleChange}
-                placeholder="Enter age"
+                placeholder={t('addChild.placeholders.age')}
               />
               {errors.age && (
-                <p className="mt-1 text-sm text-red-600">{errors.age}</p>
+                <p className={`mt-1 text-sm text-red-600 ${isRTL ? 'text-right' : 'text-left'}`}>{errors.age}</p>
               )}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="gender">
-                Gender
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="gender">
+                {t('addChild.gender.label')}
               </label>
               <select
                 className="w-full h-12 px-4 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -323,13 +327,13 @@ const AddChild = () => {
                 onChange={handleChange}
               >
                 {genderOptions.map(option => (
-                  <option key={option} value={option}>{option}</option>
+                  <option key={option.value} value={option.value}>{option.label}</option>
                 ))}
               </select>
             </div>
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="capabilities">
-                Capabilities
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="capabilities">
+                {t('addChild.capabilities.label')}
               </label>
               <select
                 className="w-full h-12 px-4 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -339,7 +343,7 @@ const AddChild = () => {
                 onChange={handleChange}
               >
                 {capabilitiesOptions.map(option => (
-                  <option key={option} value={option}>{option}</option>
+                  <option key={option.value} value={option.value}>{option.label}</option>
                 ))}
               </select>
             </div>
@@ -348,14 +352,14 @@ const AddChild = () => {
 
         {/* Account Information Section */}
         <div className="bg-white p-6 sm:p-8 rounded-lg border border-gray-200">
-          <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6">Account Information</h2>
-          <p className="text-gray-600 mb-6 text-sm">
-            Create login credentials for your child so they can access their own account.
+          <h2 className={`text-xl sm:text-2xl font-semibold text-gray-800 mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>{t('addChild.accountInformation')}</h2>
+          <p className={`text-gray-600 mb-6 text-sm ${isRTL ? 'text-right' : 'text-left'}`}>
+            {t('addChild.accountDescription')}
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="email">
-                Email Address
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="email">
+                {t('addChild.emailAddress')}
               </label>
               <input
                 className={`w-full h-12 px-4 rounded-lg border transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500 ${
@@ -366,15 +370,15 @@ const AddChild = () => {
                 type="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="Enter child's email address"
+                placeholder={t('addChild.placeholders.email')}
               />
               {errors.email && (
-                <p className="mt-1 text-sm text-red-600">{errors.email}</p>
+                <p className={`mt-1 text-sm text-red-600 ${isRTL ? 'text-right' : 'text-left'}`}>{errors.email}</p>
               )}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="password">
-                Password
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="password">
+                {t('addChild.password')}
               </label>
               <input
                 className={`w-full h-12 px-4 rounded-lg border transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500 ${
@@ -385,15 +389,15 @@ const AddChild = () => {
                 type="password"
                 value={formData.password}
                 onChange={handleChange}
-                placeholder="Enter password"
+                placeholder={t('addChild.placeholders.password')}
               />
               {errors.password && (
-                <p className="mt-1 text-sm text-red-600">{errors.password}</p>
+                <p className={`mt-1 text-sm text-red-600 ${isRTL ? 'text-right' : 'text-left'}`}>{errors.password}</p>
               )}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="confirmPassword">
-                Confirm Password
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="confirmPassword">
+                {t('addChild.confirmPassword')}
               </label>
               <input
                 className={`w-full h-12 px-4 rounded-lg border transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500 ${
@@ -404,10 +408,10 @@ const AddChild = () => {
                 type="password"
                 value={formData.confirmPassword}
                 onChange={handleChange}
-                placeholder="Confirm password"
+                placeholder={t('addChild.placeholders.confirmPassword')}
               />
               {errors.confirmPassword && (
-                <p className="mt-1 text-sm text-red-600">{errors.confirmPassword}</p>
+                <p className={`mt-1 text-sm text-red-600 ${isRTL ? 'text-right' : 'text-left'}`}>{errors.confirmPassword}</p>
               )}
             </div>
           </div>
@@ -415,11 +419,11 @@ const AddChild = () => {
 
         {/* School & Location Section */}
         <div className="bg-white p-6 sm:p-8 rounded-lg border border-gray-200">
-          <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6">School & Location</h2>
+          <h2 className={`text-xl sm:text-2xl font-semibold text-gray-800 mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>{t('addChild.schoolLocation')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="educationType">
-                Education Type
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="educationType">
+                {t('addChild.educationType.label')}
               </label>
               <select
                 className="w-full h-12 px-4 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -429,13 +433,13 @@ const AddChild = () => {
                 onChange={handleChange}
               >
                 {educationTypeOptions.map(option => (
-                  <option key={option} value={option}>{option}</option>
+                  <option key={option.value} value={option.value}>{option.label}</option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="grade">
-                Grade
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="grade">
+                {t('addChild.grade')}
               </label>
               <select
                 className="w-full h-12 px-4 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -445,13 +449,13 @@ const AddChild = () => {
                 onChange={handleChange}
               >
                 {gradeOptions.map(option => (
-                  <option key={option} value={option}>{option}</option>
+                  <option key={option.value} value={option.value}>{option.label}</option>
                 ))}
               </select>
             </div>
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="schoolName">
-                School Name
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="schoolName">
+                {t('addChild.schoolName')}
               </label>
               <input
                 className="w-full h-12 px-4 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -460,12 +464,12 @@ const AddChild = () => {
                 type="text"
                 value={formData.schoolName}
                 onChange={handleChange}
-                placeholder="Enter school name (optional)"
+                placeholder={t('addChild.placeholders.schoolName')}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="country">
-                Country
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="country">
+                {t('addChild.country')}
               </label>
               <input
                 className="w-full h-12 px-4 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -474,12 +478,12 @@ const AddChild = () => {
                 type="text"
                 value={formData.country}
                 onChange={handleChange}
-                placeholder="Enter country"
+                placeholder={t('addChild.placeholders.country')}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="city">
-                City
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="city">
+                {t('addChild.city')}
               </label>
               <input
                 className={`w-full h-12 px-4 rounded-lg border transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500 ${
@@ -490,10 +494,10 @@ const AddChild = () => {
                 type="text"
                 value={formData.city}
                 onChange={handleChange}
-                placeholder="Enter city"
+                placeholder={t('addChild.placeholders.city')}
               />
               {errors.city && (
-                <p className="mt-1 text-sm text-red-600">{errors.city}</p>
+                <p className={`mt-1 text-sm text-red-600 ${isRTL ? 'text-right' : 'text-left'}`}>{errors.city}</p>
               )}
             </div>
           </div>
@@ -501,10 +505,10 @@ const AddChild = () => {
 
         {/* Daily Schedule Section */}
         <div className="bg-white p-6 sm:p-8 rounded-lg border border-gray-200">
-          <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6">Daily Schedule Preferences</h2>
+          <h2 className={`text-xl sm:text-2xl font-semibold text-gray-800 mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>{t('addChild.dailySchedule')}</h2>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="schedule">
-              Preferred Schedule
+            <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="schedule">
+              {t('addChild.preferredSchedule')}
             </label>
             <select
               className="w-full h-12 px-4 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -514,7 +518,7 @@ const AddChild = () => {
               onChange={handleChange}
             >
               {scheduleOptions.map(option => (
-                <option key={option} value={option}>{option}</option>
+                <option key={option.value} value={option.value}>{option.label}</option>
               ))}
             </select>
           </div>
@@ -522,11 +526,11 @@ const AddChild = () => {
 
         {/* Additional Information Section */}
         <div className="bg-white p-6 sm:p-8 rounded-lg border border-gray-200">
-          <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6">Additional Information</h2>
+          <h2 className={`text-xl sm:text-2xl font-semibold text-gray-800 mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>{t('addChild.additionalInformation')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="interests">
-                Interests & Hobbies
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="interests">
+                {t('addChild.interestsHobbies')}
               </label>
               <textarea
                 className="w-full h-20 px-4 py-3 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500 resize-none"
@@ -534,12 +538,12 @@ const AddChild = () => {
                 name="interests"
                 value={formData.interests}
                 onChange={handleChange}
-                placeholder="Enter child's interests and hobbies (optional)"
+                placeholder={t('addChild.placeholders.interests')}
               />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="allergies">
-                Allergies & Medical Information
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="allergies">
+                {t('addChild.allergiesMedical')}
               </label>
               <textarea
                 className="w-full h-20 px-4 py-3 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500 resize-none"
@@ -547,7 +551,7 @@ const AddChild = () => {
                 name="allergies"
                 value={formData.allergies}
                 onChange={handleChange}
-                placeholder="Enter any allergies or medical information (optional)"
+                placeholder={t('addChild.placeholders.allergies')}
               />
             </div>
           </div>
@@ -555,11 +559,11 @@ const AddChild = () => {
 
         {/* Emergency Contact Section */}
         <div className="bg-white p-6 sm:p-8 rounded-lg border border-gray-200">
-          <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6">Emergency Contact</h2>
+          <h2 className={`text-xl sm:text-2xl font-semibold text-gray-800 mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>{t('addChild.emergencyContact')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="emergencyContact">
-                Emergency Contact Name
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="emergencyContact">
+                {t('addChild.emergencyContactName')}
               </label>
               <input
                 className={`w-full h-12 px-4 rounded-lg border transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500 ${
@@ -570,15 +574,15 @@ const AddChild = () => {
                 type="text"
                 value={formData.emergencyContact}
                 onChange={handleChange}
-                placeholder="Enter emergency contact name"
+                placeholder={t('addChild.placeholders.emergencyContact')}
               />
               {errors.emergencyContact && (
-                <p className="mt-1 text-sm text-red-600">{errors.emergencyContact}</p>
+                <p className={`mt-1 text-sm text-red-600 ${isRTL ? 'text-right' : 'text-left'}`}>{errors.emergencyContact}</p>
               )}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="emergencyPhone">
-                Emergency Contact Phone
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="emergencyPhone">
+                {t('addChild.emergencyContactPhone')}
               </label>
               <input
                 className={`w-full h-12 px-4 rounded-lg border transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500 ${
@@ -589,23 +593,23 @@ const AddChild = () => {
                 type="tel"
                 value={formData.emergencyPhone}
                 onChange={handleChange}
-                placeholder="Enter emergency contact phone"
+                placeholder={t('addChild.placeholders.emergencyPhone')}
               />
               {errors.emergencyPhone && (
-                <p className="mt-1 text-sm text-red-600">{errors.emergencyPhone}</p>
+                <p className={`mt-1 text-sm text-red-600 ${isRTL ? 'text-right' : 'text-left'}`}>{errors.emergencyPhone}</p>
               )}
             </div>
           </div>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex justify-end gap-4">
+        <div className={`flex justify-end gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
           <button
             type="button"
             onClick={handleCancel}
             className="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-gray-200 text-gray-800 text-sm font-bold hover:bg-gray-300 transition"
           >
-            <span className="truncate">Cancel</span>
+            <span className="truncate">{t('addChild.cancel')}</span>
           </button>
           <button
             type="submit"
@@ -615,10 +619,10 @@ const AddChild = () => {
             {isLoading ? (
               <div className="flex items-center">
                 <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                Adding...
+                {t('addChild.adding')}
               </div>
             ) : (
-              <span className="truncate">Add Child</span>
+              <span className="truncate">{t('addChild.addChild')}</span>
             )}
           </button>
         </div>

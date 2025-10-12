@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { apiService, CreateTaskCategoryDto, handleApiError } from "@/services/api";
 import { useToast } from "@/hooks/use-toast";
 
@@ -18,6 +20,8 @@ interface CategoryForm {
 
 const CategoryCreateModal = ({ isOpen, onClose, onCategoryCreated }: CategoryCreateModalProps) => {
   const { toast } = useToast();
+  const { t } = useTranslation();
+  const { isRTL } = useLanguage();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [formData, setFormData] = useState<CategoryForm>({
@@ -72,8 +76,8 @@ const CategoryCreateModal = ({ isOpen, onClose, onCategoryCreated }: CategoryCre
   const validateForm = (): boolean => {
     if (!formData.name.trim()) {
       toast({
-        title: "Validation Error",
-        description: "Category name is required.",
+        title: t('categoryCreate.errors.validationError'),
+        description: t('categoryCreate.errors.nameRequired'),
         variant: "destructive",
       });
       return false;
@@ -103,8 +107,8 @@ const CategoryCreateModal = ({ isOpen, onClose, onCategoryCreated }: CategoryCre
       const createdCategory = await apiService.createTaskCategory(categoryData);
 
       toast({
-        title: "Category Created Successfully! ✅",
-        description: `"${formData.name}" category has been created.`,
+        title: t('categoryCreate.success.title'),
+        description: t('categoryCreate.success.description', { categoryName: formData.name }),
       });
 
       // Reset form
@@ -127,7 +131,7 @@ const CategoryCreateModal = ({ isOpen, onClose, onCategoryCreated }: CategoryCre
     } catch (error) {
       console.error('Error creating category:', error);
       toast({
-        title: "Error Creating Category",
+        title: t('categoryCreate.error.title'),
         description: handleApiError(error),
         variant: "destructive",
       });
@@ -162,8 +166,8 @@ const CategoryCreateModal = ({ isOpen, onClose, onCategoryCreated }: CategoryCre
       <div className="relative bg-white rounded-xl shadow-xl max-w-md w-full mx-4 max-h-[90vh] overflow-y-auto">
         <div className="p-6">
           {/* Header */}
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="text-lg font-semibold text-gray-900">Create New Category</h3>
+          <div className={`flex items-center justify-between mb-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
+            <h3 className={`text-lg font-semibold text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`}>{t('categoryCreate.createNewCategory')}</h3>
             <button
               onClick={handleCancel}
               className="text-gray-400 hover:text-gray-600 transition-colors"
@@ -176,8 +180,8 @@ const CategoryCreateModal = ({ isOpen, onClose, onCategoryCreated }: CategoryCre
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Category Name */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="name">
-                Category Name *
+              <label className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="name">
+                {t('categoryCreate.categoryName')} *
               </label>
               <input
                 type="text"
@@ -185,7 +189,7 @@ const CategoryCreateModal = ({ isOpen, onClose, onCategoryCreated }: CategoryCre
                 name="name"
                 value={formData.name}
                 onChange={handleInputChange}
-                placeholder="e.g., Household Chores"
+                placeholder={t('categoryCreate.categoryNamePlaceholder')}
                 className="w-full bg-white border border-gray-300 text-gray-900 rounded-lg focus:ring-primary focus:border-primary block p-3"
                 required
               />
@@ -193,15 +197,15 @@ const CategoryCreateModal = ({ isOpen, onClose, onCategoryCreated }: CategoryCre
 
             {/* Description */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="description">
-                Description
+              <label className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="description">
+                {t('categoryCreate.description')}
               </label>
               <textarea
                 id="description"
                 name="description"
                 value={formData.description}
                 onChange={handleInputChange}
-                placeholder="Brief description of this category"
+                placeholder={t('categoryCreate.descriptionPlaceholder')}
                 rows={2}
                 className="w-full bg-white border border-gray-300 text-gray-900 rounded-lg focus:ring-primary focus:border-primary block p-3"
               />
@@ -210,8 +214,8 @@ const CategoryCreateModal = ({ isOpen, onClose, onCategoryCreated }: CategoryCre
             {/* Icon and Color */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="icon">
-                  Icon
+                <label className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="icon">
+                  {t('categoryCreate.icon')}
                 </label>
                 <select
                   id="icon"
@@ -222,14 +226,14 @@ const CategoryCreateModal = ({ isOpen, onClose, onCategoryCreated }: CategoryCre
                 >
                   {iconOptions.map((option) => (
                     <option key={option.value} value={option.value}>
-                      {option.label}
+                      {t(`categoryCreate.icons.${option.value}`)}
                     </option>
                   ))}
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="color">
-                  Color
+                <label className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="color">
+                  {t('categoryCreate.color')}
                 </label>
                 <select
                   id="color"
@@ -240,7 +244,7 @@ const CategoryCreateModal = ({ isOpen, onClose, onCategoryCreated }: CategoryCre
                 >
                   {colorOptions.map((option) => (
                     <option key={option.value} value={option.value}>
-                      {option.label}
+                      {t(`categoryCreate.colors.${option.label.toLowerCase()}`)}
                     </option>
                   ))}
                 </select>
@@ -249,16 +253,16 @@ const CategoryCreateModal = ({ isOpen, onClose, onCategoryCreated }: CategoryCre
 
             {/* Preview */}
             <div className="bg-gray-50 rounded-lg p-4">
-              <div className="flex items-center gap-3">
+              <div className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
                 <div 
                   className="w-8 h-8 rounded-lg flex items-center justify-center text-white"
                   style={{ backgroundColor: formData.color }}
                 >
                   <span className="material-symbols-outlined text-sm">{formData.icon}</span>
                 </div>
-                <div>
+                <div className={isRTL ? 'text-right' : 'text-left'}>
                   <p className="font-medium text-gray-900">
-                    {formData.name || "Category Name"}
+                    {formData.name || t('categoryCreate.categoryName')}
                   </p>
                   {formData.description && (
                     <p className="text-sm text-gray-500">{formData.description}</p>
@@ -268,8 +272,8 @@ const CategoryCreateModal = ({ isOpen, onClose, onCategoryCreated }: CategoryCre
             </div>
 
             {/* Default Category */}
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-gray-700">Set as Default Category</span>
+            <div className={`flex items-center justify-between ${isRTL ? 'flex-row-reverse' : ''}`}>
+              <span className={`text-sm font-medium text-gray-700 ${isRTL ? 'text-right' : 'text-left'}`}>{t('categoryCreate.setAsDefault')}</span>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
                   type="checkbox"
@@ -283,20 +287,20 @@ const CategoryCreateModal = ({ isOpen, onClose, onCategoryCreated }: CategoryCre
             </div>
 
             {/* Actions */}
-            <div className="flex justify-end space-x-3 pt-4">
+            <div className={`flex justify-end space-x-3 pt-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
               <button
                 type="button"
                 onClick={handleCancel}
                 className="px-4 py-2 rounded-lg text-sm font-medium bg-gray-200 text-gray-800 hover:bg-gray-300 transition-colors"
               >
-                Cancel
+                {t('common.cancel')}
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
                 className="px-4 py-2 rounded-lg text-sm font-medium bg-primary text-white hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
-                {isSubmitting ? "Creating..." : "Create Category"}
+                {isSubmitting ? t('categoryCreate.creating') : t('categoryCreate.createCategory')}
               </button>
             </div>
           </form>

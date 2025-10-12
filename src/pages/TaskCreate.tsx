@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { apiService, CreateTaskDto, TaskPriority, ChildListDto, FileType, handleApiError } from "@/services/api";
 
 interface TaskForm {
@@ -28,6 +30,8 @@ const TaskCreate = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const { user } = useAuth();
+  const { t } = useTranslation();
+  const { isRTL } = useLanguage();
   
   const [formData, setFormData] = useState<TaskForm>({
     taskName: "",
@@ -112,8 +116,8 @@ const TaskCreate = () => {
       } catch (error) {
         console.error('Error loading children:', error);
         toast({
-          title: "Error Loading Children",
-          description: "Could not load children list. Please try again.",
+          title: t('taskCreate.error.loadingChildren'),
+          description: t('taskCreate.error.loadingChildrenDescription'),
           variant: "destructive",
         });
       } finally {
@@ -147,15 +151,15 @@ const TaskCreate = () => {
     const newErrors: { [key: string]: string } = {};
 
     if (!formData.taskName.trim()) {
-      newErrors.taskName = "Task name is required";
+      newErrors.taskName = t('taskCreate.errors.taskNameRequired');
     }
 
     if (!formData.assignedToUserId) {
-      newErrors.assignedToUserId = "Please select a child to assign this task to";
+      newErrors.assignedToUserId = t('taskCreate.errors.selectChild');
     }
 
     if (!formData.rewardValue || parseInt(formData.rewardValue) <= 0) {
-      newErrors.rewardValue = "Please enter a valid reward value";
+      newErrors.rewardValue = t('taskCreate.errors.validRewardValue');
     }
 
     setErrors(newErrors);
@@ -193,8 +197,8 @@ const TaskCreate = () => {
       await apiService.createTask(taskData);
 
       toast({
-        title: "Task Created Successfully! ✅",
-        description: `"${formData.taskName}" has been added to the task list.`,
+        title: t('taskCreate.success.title'),
+        description: t('taskCreate.success.description', { taskName: formData.taskName }),
       });
 
       // Reset form
@@ -223,7 +227,7 @@ const TaskCreate = () => {
     } catch (error) {
       console.error('Error creating task:', error);
       toast({
-        title: "Error Creating Task",
+        title: t('taskCreate.error.title'),
         description: handleApiError(error),
         variant: "destructive",
       });
@@ -242,23 +246,23 @@ const TaskCreate = () => {
       <div className="mb-4">
         <button
           onClick={() => navigate("/tasks")}
-          className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
+          className={`flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors ${isRTL ? 'flex-row-reverse' : ''}`}
         >
           <span className="material-symbols-outlined">arrow_back</span>
-          <span>Back to Tasks</span>
+          <span>{t('taskCreate.backToTasks')}</span>
         </button>
       </div>
 
       {/* Header Section */}
-      <div className="mb-6 sm:mb-8 text-center">
+      <div className={`mb-6 sm:mb-8 text-center ${isRTL ? 'text-right' : 'text-left'}`}>
         <div className="mb-4 inline-flex items-center justify-center rounded-full bg-green-100 p-3 text-green-600">
           <span className="material-symbols-outlined text-2xl">assignment_add</span>
         </div>
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-gray-900">
-          Create a New Task
+          {t('taskCreate.createNewTask')}
         </h1>
         <p className="mt-2 text-sm sm:text-base lg:text-lg text-green-600">
-          Set up a new task for your child to complete and earn rewards.
+          {t('taskCreate.createNewTaskDescription')}
         </p>
       </div>
 
@@ -267,13 +271,13 @@ const TaskCreate = () => {
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Child Selection */}
           <div>
-            <label className="block text-sm font-medium text-gray-900" htmlFor="assignedToUserId">
-              Assign to Child
+            <label className={`block text-sm font-medium text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="assignedToUserId">
+              {t('taskCreate.assignToChild')}
             </label>
             <div className="mt-1">
               {isLoadingChildren ? (
                 <div className="block w-full rounded-lg border-green-200 bg-green-50 px-4 py-3 text-gray-500">
-                  Loading children...
+                  {t('common.loading')}
                 </div>
               ) : (
                 <select
@@ -284,10 +288,10 @@ const TaskCreate = () => {
                   onChange={handleChange}
                   required
                 >
-                  <option value="">Select a child</option>
+                  <option value="">{t('taskCreate.selectChild')}</option>
                   {children.map((child) => (
                     <option key={child.id} value={child.id}>
-                      {child.fullName || child.firstName || 'Child'}
+                      {child.fullName || child.firstName || t('taskCreate.child')}
                     </option>
                   ))}
                 </select>
@@ -300,15 +304,15 @@ const TaskCreate = () => {
 
           {/* Task Name */}
           <div>
-            <label className="block text-sm font-medium text-gray-900" htmlFor="taskName">
-              Task Name
+            <label className={`block text-sm font-medium text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="taskName">
+              {t('taskCreate.taskName')}
             </label>
             <div className="mt-1">
               <input
                 className="block w-full rounded-lg border-green-200 bg-green-50 px-4 py-3 placeholder:text-green-600 focus:border-green-500 focus:ring-green-500 text-gray-900"
                 id="taskName"
                 name="taskName"
-                placeholder="e.g., Quran Memorization"
+                placeholder={t('taskCreate.taskNamePlaceholder')}
                 type="text"
                 value={formData.taskName}
                 onChange={handleChange}
@@ -322,15 +326,15 @@ const TaskCreate = () => {
 
           {/* Description */}
           <div>
-            <label className="block text-sm font-medium text-gray-900" htmlFor="description">
-              Description (Optional)
+            <label className={`block text-sm font-medium text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="description">
+              {t('taskCreate.description')} ({t('common.optional')})
             </label>
             <div className="mt-1">
               <textarea
                 className="block w-full rounded-lg border-green-200 bg-green-50 px-4 py-3 placeholder:text-green-600 focus:border-green-500 focus:ring-green-500 text-gray-900"
                 id="description"
                 name="description"
-                placeholder="Describe what needs to be done..."
+                placeholder={t('taskCreate.descriptionPlaceholder')}
                 rows={3}
                 value={formData.description}
                 onChange={handleChange}
@@ -340,15 +344,15 @@ const TaskCreate = () => {
 
           {/* Instructions */}
           <div>
-            <label className="block text-sm font-medium text-gray-900" htmlFor="instructions">
-              Instructions (Optional)
+            <label className={`block text-sm font-medium text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="instructions">
+              {t('taskCreate.instructions')} ({t('common.optional')})
             </label>
             <div className="mt-1">
               <textarea
                 className="block w-full rounded-lg border-green-200 bg-green-50 px-4 py-3 placeholder:text-green-600 focus:border-green-500 focus:ring-green-500 text-gray-900"
                 id="instructions"
                 name="instructions"
-                placeholder="Step-by-step instructions..."
+                placeholder={t('taskCreate.instructionsPlaceholder')}
                 rows={3}
                 value={formData.instructions}
                 onChange={handleChange}
@@ -358,8 +362,8 @@ const TaskCreate = () => {
 
           {/* Template Selection */}
           <div>
-            <label className="block text-sm font-medium text-gray-900" htmlFor="template">
-              Select Template
+            <label className={`block text-sm font-medium text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="template">
+              {t('taskCreate.selectTemplate')}
             </label>
             <div className="mt-1">
               <select
@@ -371,7 +375,7 @@ const TaskCreate = () => {
               >
                 {templates.map((template) => (
                   <option key={template} value={template === templates[0] ? "" : template}>
-                    {template}
+                    {template === templates[0] ? t('taskCreate.chooseTemplateOrCreate') : template}
                   </option>
                 ))}
               </select>
@@ -380,8 +384,8 @@ const TaskCreate = () => {
 
           {/* Repetition */}
           <div>
-            <label className="block text-sm font-medium text-gray-900" htmlFor="repetition">
-              Repetition
+            <label className={`block text-sm font-medium text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="repetition">
+              {t('taskCreate.repetition')}
             </label>
             <div className="mt-1">
               <select
@@ -393,7 +397,7 @@ const TaskCreate = () => {
               >
                 {repetitionOptions.map((option) => (
                   <option key={option} value={option}>
-                    {option}
+                    {t(`taskCreate.repetitionOptions.${option.toLowerCase().replace('-', '')}`)}
                   </option>
                 ))}
               </select>
@@ -404,8 +408,8 @@ const TaskCreate = () => {
           <div className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-3">
             {/* Reward Type */}
             <div>
-              <label className="block text-sm font-medium text-gray-900" htmlFor="rewardType">
-                Reward Type
+              <label className={`block text-sm font-medium text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="rewardType">
+                {t('taskCreate.rewardType')}
               </label>
               <div className="mt-1">
                 <select
@@ -417,7 +421,7 @@ const TaskCreate = () => {
                 >
                   {rewardTypes.map((type) => (
                     <option key={type} value={type}>
-                      {type}
+                      {t(`taskCreate.rewardTypes.${type.toLowerCase().replace(' ', '')}`)}
                     </option>
                   ))}
                 </select>
@@ -426,15 +430,15 @@ const TaskCreate = () => {
 
             {/* Reward Value */}
             <div>
-              <label className="block text-sm font-medium text-gray-900" htmlFor="rewardValue">
-                Reward Value
+              <label className={`block text-sm font-medium text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="rewardValue">
+                {t('taskCreate.rewardValue')}
               </label>
               <div className="mt-1">
                 <input
                   className="block w-full rounded-lg border-green-200 bg-green-50 px-4 py-3 placeholder:text-green-600 focus:border-green-500 focus:ring-green-500 text-gray-900"
                   id="rewardValue"
                   name="rewardValue"
-                  placeholder="e.g., 100"
+                  placeholder={t('taskCreate.rewardValuePlaceholder')}
                   type="number"
                   min="1"
                   value={formData.rewardValue}
@@ -449,15 +453,15 @@ const TaskCreate = () => {
 
             {/* Penalty Value */}
             <div>
-              <label className="block text-sm font-medium text-gray-900" htmlFor="penaltyValue">
-                Penalty Value
+              <label className={`block text-sm font-medium text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="penaltyValue">
+                {t('taskCreate.penaltyValue')}
               </label>
               <div className="mt-1">
                 <input
                   className="block w-full rounded-lg border-green-200 bg-green-50 px-4 py-3 placeholder:text-green-600 focus:border-green-500 focus:ring-green-500 text-gray-900"
                   id="penaltyValue"
                   name="penaltyValue"
-                  placeholder="e.g., 10"
+                  placeholder={t('taskCreate.penaltyValuePlaceholder')}
                   type="number"
                   min="0"
                   value={formData.penaltyValue}
@@ -471,8 +475,8 @@ const TaskCreate = () => {
           <div className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2">
             {/* Priority */}
             <div>
-              <label className="block text-sm font-medium text-gray-900" htmlFor="priority">
-                Priority
+              <label className={`block text-sm font-medium text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="priority">
+                {t('taskCreate.priority')}
               </label>
               <div className="mt-1">
                 <select
@@ -484,7 +488,7 @@ const TaskCreate = () => {
                 >
                   {priorityOptions.map((option) => (
                     <option key={option.value} value={option.value}>
-                      {option.label}
+                      {t(`taskCreate.priorityOptions.${option.label.toLowerCase()}`)}
                     </option>
                   ))}
                 </select>
@@ -493,8 +497,8 @@ const TaskCreate = () => {
 
             {/* Due Date */}
             <div>
-              <label className="block text-sm font-medium text-gray-900" htmlFor="dueDate">
-                Due Date (Optional)
+              <label className={`block text-sm font-medium text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="dueDate">
+                {t('taskCreate.dueDate')} ({t('common.optional')})
               </label>
               <div className="mt-1">
                 <input
@@ -513,15 +517,15 @@ const TaskCreate = () => {
           <div className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2">
             {/* Estimated Duration */}
             <div>
-              <label className="block text-sm font-medium text-gray-900" htmlFor="estimatedDurationMinutes">
-                Estimated Duration (minutes)
+              <label className={`block text-sm font-medium text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="estimatedDurationMinutes">
+                {t('taskCreate.estimatedDuration')}
               </label>
               <div className="mt-1">
                 <input
                   className="block w-full rounded-lg border-green-200 bg-green-50 px-4 py-3 placeholder:text-green-600 focus:border-green-500 focus:ring-green-500 text-gray-900"
                   id="estimatedDurationMinutes"
                   name="estimatedDurationMinutes"
-                  placeholder="e.g., 30"
+                  placeholder={t('taskCreate.estimatedDurationPlaceholder')}
                   type="number"
                   min="1"
                   value={formData.estimatedDurationMinutes}
@@ -532,15 +536,15 @@ const TaskCreate = () => {
 
             {/* Custom Title */}
             <div>
-              <label className="block text-sm font-medium text-gray-900" htmlFor="customTitle">
-                Custom Title (Optional)
+              <label className={`block text-sm font-medium text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="customTitle">
+                {t('taskCreate.customTitle')} ({t('common.optional')})
               </label>
               <div className="mt-1">
                 <input
                   className="block w-full rounded-lg border-green-200 bg-green-50 px-4 py-3 placeholder:text-green-600 focus:border-green-500 focus:ring-green-500 text-gray-900"
                   id="customTitle"
                   name="customTitle"
-                  placeholder="Custom title for this task instance"
+                  placeholder={t('taskCreate.customTitlePlaceholder')}
                   type="text"
                   value={formData.customTitle}
                   onChange={handleChange}
@@ -551,9 +555,9 @@ const TaskCreate = () => {
 
           {/* Task Options */}
           <div className="space-y-4">
-            <h3 className="text-lg font-medium text-gray-900">Task Options</h3>
+            <h3 className={`text-lg font-medium text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`}>{t('taskCreate.taskOptions')}</h3>
             
-            <div className="flex items-center">
+            <div className={`flex items-center ${isRTL ? '' : ''}`}>
               <input
                 id="requiresApproval"
                 name="requiresApproval"
@@ -562,12 +566,12 @@ const TaskCreate = () => {
                 onChange={handleChange}
                 className="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded"
               />
-              <label htmlFor="requiresApproval" className="ml-2 block text-sm text-gray-900">
-                Requires approval before completion
+              <label htmlFor="requiresApproval" className={`block text-sm text-gray-900 ${isRTL ? 'mr-2' : 'ml-2'}`}>
+                {t('taskCreate.requiresApproval')}
               </label>
             </div>
 
-            <div className="flex items-center">
+            <div className={`flex items-center ${isRTL ? '' : ''}`}>
               <input
                 id="requiresFileUpload"
                 name="requiresFileUpload"
@@ -576,12 +580,12 @@ const TaskCreate = () => {
                 onChange={handleChange}
                 className="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded"
               />
-              <label htmlFor="requiresFileUpload" className="ml-2 block text-sm text-gray-900">
-                Requires file upload (photo, video, audio)
+              <label htmlFor="requiresFileUpload" className={`block text-sm text-gray-900 ${isRTL ? 'mr-2' : 'ml-2'}`}>
+                {t('taskCreate.requiresFileUpload')}
               </label>
             </div>
 
-            <div className="flex items-center">
+            <div className={`flex items-center ${isRTL ? '' : ''}`}>
               <input
                 id="useHijriCalendar"
                 name="useHijriCalendar"
@@ -590,8 +594,8 @@ const TaskCreate = () => {
                 onChange={handleChange}
                 className="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded"
               />
-              <label htmlFor="useHijriCalendar" className="ml-2 block text-sm text-gray-900">
-                Use Hijri calendar for due dates
+              <label htmlFor="useHijriCalendar" className={`block text-sm text-gray-900 ${isRTL ? 'mr-2' : 'ml-2'}`}>
+                {t('taskCreate.useHijriCalendar')}
               </label>
             </div>
           </div>
@@ -599,12 +603,12 @@ const TaskCreate = () => {
           {/* File Type Selection - Only show when file upload is required */}
           {formData.requiresFileUpload && (
             <div>
-              <label className="block text-sm font-medium text-gray-900 mb-2">
-                Allowed File Types
+              <label className={`block text-sm font-medium text-gray-900 mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>
+                {t('taskCreate.allowedFileTypes')}
               </label>
               <div className="space-y-2">
                 {fileTypeOptions.map((option) => (
-                  <div key={option.value} className="flex items-center">
+                  <div key={option.value} className={`flex items-center ${isRTL ? '' : ''}`}>
                     <input
                       id={`fileType-${option.value}`}
                       type="checkbox"
@@ -624,8 +628,8 @@ const TaskCreate = () => {
                       }}
                       className="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded"
                     />
-                    <label htmlFor={`fileType-${option.value}`} className="ml-2 block text-sm text-gray-900">
-                      {option.label}
+                    <label htmlFor={`fileType-${option.value}`} className={`block text-sm text-gray-900 ${isRTL ? 'mr-2' : 'ml-2'}`}>
+                      {t(`taskCreate.fileTypes.${option.label.toLowerCase().replace(' ', '')}`)}
                     </label>
                   </div>
                 ))}
@@ -634,13 +638,13 @@ const TaskCreate = () => {
           )}
 
           {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-end gap-3 sm:gap-4 pt-4">
+          <div className={`flex flex-col sm:flex-row items-center justify-end gap-3 sm:gap-4 pt-4 ${isRTL ? 'sm:flex-row-reverse' : ''}`}>
             <button
               type="button"
               onClick={handleCancel}
               className="w-full sm:w-auto rounded-lg bg-gray-100 px-6 py-3 text-sm font-bold text-gray-700 hover:bg-gray-200 transition-colors"
             >
-              Cancel
+              {t('common.cancel')}
             </button>
             <button
               type="submit"
@@ -650,10 +654,10 @@ const TaskCreate = () => {
               {isSubmitting ? (
                 <div className="flex items-center justify-center">
                   <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                  Creating...
+                  {t('taskCreate.creating')}
                 </div>
               ) : (
-                "Create Task"
+                t('taskCreate.createTask')
               )}
             </button>
           </div>

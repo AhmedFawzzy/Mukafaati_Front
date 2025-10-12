@@ -108,6 +108,78 @@
     "tasksCompleted": "tasks completed",
     "pending": "pending"
   },
+  "taskCreate": {
+    "backToTasks": "Back to Tasks",
+    "createNewTask": "Create a New Task",
+    "createNewTaskDescription": "Set up a new task for your child to complete and earn rewards.",
+    "assignToChild": "Assign to Child",
+    "selectChild": "Select a child",
+    "child": "Child",
+    "taskName": "Task Name",
+    "taskNamePlaceholder": "e.g., Quran Memorization",
+    "description": "Description",
+    "descriptionPlaceholder": "Describe what needs to be done...",
+    "instructions": "Instructions",
+    "instructionsPlaceholder": "Step-by-step instructions...",
+    "selectTemplate": "Select Template",
+    "chooseTemplateOrCreate": "Choose a template or create new",
+    "repetition": "Repetition",
+    "repetitionOptions": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "onetime": "One-time"
+    },
+    "rewardType": "Reward Type",
+    "rewardTypes": {
+      "points": "Points",
+      "coins": "Coins",
+      "virtualmoney": "Virtual Money"
+    },
+    "rewardValue": "Reward Value",
+    "rewardValuePlaceholder": "e.g., 100",
+    "penaltyValue": "Penalty Value",
+    "penaltyValuePlaceholder": "e.g., 10",
+    "priority": "Priority",
+    "priorityOptions": {
+      "normal": "Normal",
+      "high": "High",
+      "urgent": "Urgent"
+    },
+    "dueDate": "Due Date",
+    "estimatedDuration": "Estimated Duration (minutes)",
+    "estimatedDurationPlaceholder": "e.g., 30",
+    "customTitle": "Custom Title",
+    "customTitlePlaceholder": "Custom title for this task instance",
+    "taskOptions": "Task Options",
+    "requiresApproval": "Requires approval before completion",
+    "requiresFileUpload": "Requires file upload (photo, video, audio)",
+    "useHijriCalendar": "Use Hijri calendar for due dates",
+    "allowedFileTypes": "Allowed File Types",
+    "fileTypes": {
+      "audio": "Audio",
+      "image": "Image",
+      "video": "Video",
+      "document": "Document",
+      "audiorecording": "Audio Recording"
+    },
+    "createTask": "Create Task",
+    "creating": "Creating...",
+    "errors": {
+      "taskNameRequired": "Task name is required",
+      "selectChild": "Please select a child to assign this task to",
+      "validRewardValue": "Please enter a valid reward value"
+    },
+    "success": {
+      "title": "Task Created Successfully! ✅",
+      "description": "\"{{taskName}}\" has been added to the task list."
+    },
+    "error": {
+      "title": "Error Creating Task",
+      "loadingChildren": "Error Loading Children",
+      "loadingChildrenDescription": "Could not load children list. Please try again."
+    }
+  },
   "tasks": {
     "title": "Tasks",
     "createTask": "Create Task",
@@ -280,5 +352,313 @@
     "notFound": "The requested resource was not found.",
     "validationError": "Please check your input and try again.",
     "unknownError": "An unknown error occurred. Please try again."
+  },
+  "categoryCreate": {
+    "createNewCategory": "Create New Category",
+    "categoryName": "Category Name",
+    "categoryNamePlaceholder": "e.g., Household Chores",
+    "description": "Description",
+    "descriptionPlaceholder": "Brief description of this category",
+    "icon": "Icon",
+    "icons": {
+      "category": "Category",
+      "home": "Home",
+      "school": "School",
+      "favorite": "Favorite",
+      "work": "Work",
+      "sports": "Sports",
+      "music": "Music",
+      "book": "Book",
+      "star": "Star",
+      "check_circle": "Check Circle"
+    },
+    "color": "Color",
+    "colors": {
+      "blue": "Blue",
+      "green": "Green",
+      "yellow": "Yellow",
+      "red": "Red",
+      "purple": "Purple",
+      "orange": "Orange",
+      "cyan": "Cyan",
+      "lime": "Lime"
+    },
+    "setAsDefault": "Set as Default Category",
+    "createCategory": "Create Category",
+    "creating": "Creating...",
+    "errors": {
+      "validationError": "Validation Error",
+      "nameRequired": "Category name is required."
+    },
+    "success": {
+      "title": "Category Created Successfully! ✅",
+      "description": "\"{{categoryName}}\" category has been created."
+    },
+    "error": {
+      "title": "Error Creating Category"
+    }
+  },
+  "taskApproval": {
+    "taskApproval": "Task Approval",
+    "untitledTask": "Untitled Task",
+    "reward": "Reward",
+    "penalty": "Penalty",
+    "approvalStatus": "Approval Status",
+    "status": {
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "needsRevision": "Needs Revision",
+      "unknown": "Unknown"
+    },
+    "statusDescriptions": {
+      "approved": "Task is completed successfully and approved.",
+      "rejected": "Task is not completed properly and rejected.",
+      "needsRevision": "Task needs some improvements before approval."
+    },
+    "comments": "Comments",
+    "commentsPlaceholder": "Add any feedback or comments for the child...",
+    "submitApproval": "Submit Approval",
+    "submitting": "Submitting...",
+    "errors": {
+      "validationError": "Validation Error",
+      "selectStatus": "Please select an approval status."
+    },
+    "success": {
+      "title": "Approval Submitted",
+      "description": "Task has been {{status}}."
+    },
+    "error": {
+      "title": "Error"
+    }
+  },
+  "taskCreationChoice": {
+    "createNewTask": "Create New Task",
+    "createCustomTask": "Create Custom Task",
+    "createCustomTaskDescription": "Create a new task from scratch with your own specifications.",
+    "useTemplate": "Use Template",
+    "useTemplateDescription": "Create a task using one of your saved templates.",
+    "loadingTemplates": "Loading templates...",
+    "selectTemplate": "Select a template",
+    "chooseTemplate": "Choose a template...",
+    "useSelectedTemplate": "Use Selected Template",
+    "noTemplatesAvailable": "No templates available",
+    "createFirstTemplate": "Create your first template",
+    "error": {
+      "loadingTemplates": "Error Loading Templates",
+      "loadingTemplatesDescription": "Could not load templates. Please try again.",
+      "noTemplateSelected": "No Template Selected",
+      "selectTemplateToContinue": "Please select a template to continue."
+    }
+  },
+  "taskCreateFromTemplate": {
+    "title": "Create Task from Template",
+    "subtitle": "Create a new task using the \"{{templateName}}\" template.",
+    "templateDetails": "Template Details",
+    "name": "Name",
+    "category": "Category",
+    "noCategory": "No Category",
+    "rewardPoints": "Reward Points",
+    "penaltyPoints": "Penalty Points",
+    "description": "Description",
+    "instructions": "Instructions",
+    "assignToChild": "Assign to Child",
+    "selectChild": "Select a child...",
+    "child": "Child",
+    "dueDate": "Due Date",
+    "taskTitle": "Task Title",
+    "titlePlaceholder": "Enter a custom title for this task",
+    "titleHelp": "You can customize the task title or keep the template's default name.",
+    "useHijriCalendar": "Use Hijri Calendar",
+    "hijriCalendarHelp": "Use Islamic calendar for due date calculations",
+    "cancel": "Cancel",
+    "createTask": "Create Task",
+    "creating": "Creating...",
+    "backToTasks": "Back to Tasks",
+    "loading": "Loading template and children...",
+    "templateNotFound": {
+      "title": "Template Not Found",
+      "description": "The template you're trying to use could not be found or is no longer available."
+    },
+    "success": {
+      "title": "Task Created Successfully! ✅",
+      "description": "\"{{title}}\" has been created from template."
+    },
+    "errors": {
+      "validationError": "Validation Error",
+      "selectChild": "Please select a child to assign the task to.",
+      "enterTitle": "Please enter a task title.",
+      "loadingData": "Error Loading Data",
+      "creatingTask": "Error Creating Task"
+    }
+  },
+  "taskTemplateCreate": {
+    "title": "Create Task Template",
+    "subtitle": "Define reusable task structures for easy assignment.",
+    "category": "Category",
+    "name": "Name",
+    "namePlaceholder": "e.g., Clean Room",
+    "description": "Description",
+    "descriptionPlaceholder": "e.g., A brief overview of what needs to be done.",
+    "instructions": "Instructions",
+    "instructionsPlaceholder": "e.g., 1. Make the bed. 2. Put away all toys. 3. Vacuum the floor.",
+    "estimatedDuration": "Est. Duration (min)",
+    "durationPlaceholder": "e.g., 30",
+    "rewardPoints": "Reward Points",
+    "rewardPointsPlaceholder": "e.g., 10",
+    "penaltyPoints": "Penalty Points",
+    "penaltyPointsPlaceholder": "e.g., 5",
+    "requiresApproval": "Requires Parent Approval",
+    "requiresFileUpload": "Requires File Upload",
+    "allowedFileTypes": "Allowed File Types",
+    "defaultPriority": "Default Priority",
+    "cancel": "Cancel",
+    "createTemplate": "Create Template",
+    "creating": "Creating...",
+    "addNewCategory": "Add new category",
+    "loadingCategories": "Loading categories...",
+    "noCategoriesAvailable": "No categories available",
+    "fileTypes": {
+      "any": "Any",
+      "image": "Image (PNG, JPG)",
+      "document": "Document (PDF, DOCX)"
+    },
+    "success": {
+      "title": "Template Created Successfully! ✅",
+      "description": "\"{{templateName}}\" template has been created and is ready to use."
+    },
+    "errors": {
+      "validationError": "Validation Error",
+      "nameRequired": "Template name is required.",
+      "selectCategory": "Please select a category.",
+      "validRewardPoints": "Please enter a valid reward points value.",
+      "validPenaltyPoints": "Please enter a valid penalty points value.",
+      "loadingCategories": "Error Loading Categories",
+      "loadingCategoriesDescription": "Could not load categories. Please try again.",
+      "creatingTemplate": "Error Creating Template"
+    }
+  },
+  "addChild": {
+    "title": "Child Profile",
+    "subtitle": "Add a new child to your family and set up their profile.",
+    "backToChildren": "Back to Children",
+    "personalInformation": "Personal Information",
+    "profileImage": "Profile Image",
+    "childName": "Child's Name",
+    "age": "Age",
+    "gender": {
+      "label": "Gender",
+      "male": "Male",
+      "female": "Female"
+    },
+    "capabilities": {
+      "label": "Capabilities",
+      "canReadWrite": "Can read and write",
+      "learningToRead": "Learning to read",
+      "needsAssistance": "Needs assistance with tasks"
+    },
+    "accountInformation": "Account Information",
+    "accountDescription": "Create login credentials for your child so they can access their own account.",
+    "emailAddress": "Email Address",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "schoolLocation": "School & Location",
+    "educationType": {
+      "label": "Education Type",
+      "publicSchool": "Public School",
+      "privateSchool": "Private School",
+      "homeschool": "Homeschool",
+      "onlineSchool": "Online School",
+      "other": "Other"
+    },
+    "grade": "Grade",
+    "schoolName": "School Name",
+    "country": "Country",
+    "city": "City",
+    "dailySchedule": "Daily Schedule Preferences",
+    "preferredSchedule": "Preferred Schedule",
+    "preferredTime": "Preferred Time",
+    "schedule": {
+      "beforeSchool": "Before School",
+      "afterSchool": "After School",
+      "weekends": "Weekends",
+      "flexible": "Flexible"
+    },
+    "additionalInformation": "Additional Information",
+    "interestsHobbies": "Interests & Hobbies",
+    "allergiesMedical": "Allergies & Medical Information",
+    "emergencyContact": "Emergency Contact",
+    "emergencyContactName": "Emergency Contact Name",
+    "emergencyContactPhone": "Emergency Contact Phone",
+    "cancel": "Cancel",
+    "addChild": "Add Child",
+    "adding": "Adding...",
+    "grades": {
+      "preK": "Pre-K",
+      "kindergarten": "Kindergarten",
+      "firstGrade": "1st Grade",
+      "secondGrade": "2nd Grade",
+      "thirdGrade": "3rd Grade",
+      "fourthGrade": "4th Grade",
+      "fifthGrade": "5th Grade",
+      "sixthGrade": "6th Grade",
+      "seventhGrade": "7th Grade",
+      "eighthGrade": "8th Grade",
+      "ninthGrade": "9th Grade",
+      "tenthGrade": "10th Grade",
+      "eleventhGrade": "11th Grade",
+      "twelfthGrade": "12th Grade"
+    },
+    "placeholders": {
+      "childName": "Enter child's name",
+      "age": "Enter age",
+      "email": "Enter child's email address",
+      "password": "Enter password",
+      "confirmPassword": "Confirm password",
+      "schoolName": "Enter school name (optional)",
+      "country": "Enter country",
+      "city": "Enter city",
+      "interests": "Enter child's interests and hobbies (optional)",
+      "allergies": "Enter any allergies or medical information (optional)",
+      "emergencyContact": "Enter emergency contact name",
+      "emergencyPhone": "Enter emergency contact phone"
+    },
+    "success": {
+      "title": "Child Added Successfully! 🎉",
+      "description": "{{childName}} has been added to your family with their own account."
+    },
+    "error": {
+      "title": "Error adding child"
+    },
+    "errors": {
+      "nameRequired": "Child's name is required",
+      "ageRequired": "Age is required",
+      "ageRange": "Age must be between 1 and 18",
+      "cityRequired": "City is required",
+      "emergencyContactRequired": "Emergency contact is required",
+      "emergencyPhoneRequired": "Emergency phone is required",
+      "validPhoneNumber": "Please enter a valid phone number",
+      "emailRequired": "Email is required",
+      "validEmail": "Please enter a valid email address",
+      "passwordRequired": "Password is required",
+      "passwordLength": "Password must be at least 6 characters long",
+      "confirmPasswordRequired": "Please confirm your password",
+      "passwordsDoNotMatch": "Passwords do not match"
+    }
+  },
+  "editChild": {
+    "title": "Edit Child Profile",
+    "subtitle": "Update your child's information and preferences.",
+    "backToChildren": "Back to Children",
+    "loading": "Loading child information...",
+    "cancel": "Cancel",
+    "updating": "Updating...",
+    "updateChild": "Update Child",
+    "success": {
+      "title": "Child Updated Successfully! ✅",
+      "description": "{{childName}}'s profile has been updated successfully."
+    },
+    "error": {
+      "title": "Error updating child"
+    }
   }
 }

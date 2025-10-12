@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/AuthContext";
-import { apiService, CreateTaskTemplateDto, TaskPriority, TaskCategoryListDto, handleApiError } from "@/services/api";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { apiService, CreateTaskTemplateDto, TaskPriority, TaskCategoryListDto, FileType, handleApiError } from "@/services/api";
 import { useToast } from "@/hooks/use-toast";
 import CategoryCreateModal from "@/components/modals/CategoryCreateModal";
 
@@ -23,6 +25,8 @@ const TaskTemplateCreate = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { t } = useTranslation();
+  const { isRTL } = useLanguage();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [categories, setCategories] = useState<TaskCategoryListDto[]>([]);
   const [isLoadingCategories, setIsLoadingCategories] = useState(true);
@@ -60,8 +64,8 @@ const TaskTemplateCreate = () => {
       } catch (error) {
         console.error('Error loading categories:', error);
         toast({
-          title: "Error Loading Categories",
-          description: "Could not load categories. Please try again.",
+          title: t('taskTemplateCreate.error.loadingCategories'),
+          description: t('taskTemplateCreate.error.loadingCategoriesDescription'),
           variant: "destructive",
         });
       } finally {
@@ -73,15 +77,15 @@ const TaskTemplateCreate = () => {
   }, [toast]);
 
   const priorityOptions = [
-    { value: TaskPriority.Normal, label: "Normal" },
-    { value: TaskPriority.High, label: "High" },
-    { value: TaskPriority.Urgent, label: "Urgent" },
+    { value: TaskPriority.Normal, label: t('taskCreate.priorityOptions.normal') },
+    { value: TaskPriority.High, label: t('taskCreate.priorityOptions.high') },
+    { value: TaskPriority.Urgent, label: t('taskCreate.priorityOptions.urgent') },
   ];
 
   const fileTypeOptions = [
-    { value: "Any", label: "Any" },
-    { value: "image/*", label: "Image (PNG, JPG)" },
-    { value: "application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document", label: "Document (PDF, DOCX)" },
+    { value: "Any", label: t('taskTemplateCreate.fileTypes.any') },
+    { value: FileType.Image.toString(), label: t('taskTemplateCreate.fileTypes.image') },
+    { value: FileType.Document.toString(), label: t('taskTemplateCreate.fileTypes.document') },
   ];
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -104,8 +108,8 @@ const TaskTemplateCreate = () => {
   const validateForm = (): boolean => {
     if (!formData.name.trim()) {
       toast({
-        title: "Validation Error",
-        description: "Template name is required.",
+        title: t('taskTemplateCreate.errors.validationError'),
+        description: t('taskTemplateCreate.errors.nameRequired'),
         variant: "destructive",
       });
       return false;
@@ -113,8 +117,8 @@ const TaskTemplateCreate = () => {
 
     if (!formData.categoryId) {
       toast({
-        title: "Validation Error",
-        description: "Please select a category.",
+        title: t('taskTemplateCreate.errors.validationError'),
+        description: t('taskTemplateCreate.errors.selectCategory'),
         variant: "destructive",
       });
       return false;
@@ -122,8 +126,8 @@ const TaskTemplateCreate = () => {
 
     if (!formData.defaultRewardPoints || parseInt(formData.defaultRewardPoints) < 0) {
       toast({
-        title: "Validation Error",
-        description: "Please enter a valid reward points value.",
+        title: t('taskTemplateCreate.errors.validationError'),
+        description: t('taskTemplateCreate.errors.validRewardPoints'),
         variant: "destructive",
       });
       return false;
@@ -131,8 +135,8 @@ const TaskTemplateCreate = () => {
 
     if (!formData.defaultPenaltyPoints || parseInt(formData.defaultPenaltyPoints) < 0) {
       toast({
-        title: "Validation Error",
-        description: "Please enter a valid penalty points value.",
+        title: t('taskTemplateCreate.errors.validationError'),
+        description: t('taskTemplateCreate.errors.validPenaltyPoints'),
         variant: "destructive",
       });
       return false;
@@ -161,15 +165,17 @@ const TaskTemplateCreate = () => {
         defaultPenaltyPoints: parseInt(formData.defaultPenaltyPoints),
         requiresApproval: formData.requiresApproval,
         requiresFileUpload: formData.requiresFileUpload,
-        allowedFileTypes: formData.requiresFileUpload ? formData.allowedFileTypes : null,
+        allowedFileTypes: formData.requiresFileUpload && formData.allowedFileTypes !== "Any" 
+          ? [parseInt(formData.allowedFileTypes) as FileType] 
+          : null,
         defaultPriority: formData.defaultPriority,
       };
 
       await apiService.createTaskTemplate(templateData);
 
       toast({
-        title: "Template Created Successfully! ✅",
-        description: `"${formData.name}" template has been created and is ready to use.`,
+        title: t('taskTemplateCreate.success.title'),
+        description: t('taskTemplateCreate.success.description', { templateName: formData.name }),
       });
 
       // Reset form
@@ -192,7 +198,7 @@ const TaskTemplateCreate = () => {
     } catch (error) {
       console.error('Error creating task template:', error);
       toast({
-        title: "Error Creating Template",
+        title: t('taskTemplateCreate.error.creatingTemplate'),
         description: handleApiError(error),
         variant: "destructive",
       });
@@ -228,17 +234,17 @@ const TaskTemplateCreate = () => {
   return (
     <div className="max-w-6xl mx-auto">
       <header className="mb-8">
-        <h2 className="text-4xl font-bold text-gray-900">Create Task Template</h2>
-        <p className="text-gray-600 mt-2">Define reusable task structures for easy assignment.</p>
+        <h2 className={`text-4xl font-bold text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`}>{t('taskTemplateCreate.title')}</h2>
+        <p className={`text-gray-600 mt-2 ${isRTL ? 'text-right' : 'text-left'}`}>{t('taskTemplateCreate.subtitle')}</p>
       </header>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="categoryId">
-              Category
+            <label className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="categoryId">
+              {t('taskTemplateCreate.category')}
             </label>
-            <div className="flex gap-2">
+            <div className={`flex gap-2 ${isRTL ? '' : ''}`}>
               <select
                 id="categoryId"
                 name="categoryId"
@@ -249,9 +255,9 @@ const TaskTemplateCreate = () => {
                 disabled={isLoadingCategories}
               >
                 {isLoadingCategories ? (
-                  <option value="">Loading categories...</option>
+                  <option value="">{t('taskTemplateCreate.loadingCategories')}</option>
                 ) : categories.length === 0 ? (
-                  <option value="">No categories available</option>
+                  <option value="">{t('taskTemplateCreate.noCategoriesAvailable')}</option>
                 ) : (
                   categories.map((category) => (
                     <option key={category.id} value={category.id}>
@@ -264,15 +270,15 @@ const TaskTemplateCreate = () => {
                 type="button"
                 onClick={() => setIsCategoryModalOpen(true)}
                 className="px-3 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors flex items-center justify-center"
-                title="Add new category"
+                title={t('taskTemplateCreate.addNewCategory')}
               >
                 <span className="material-symbols-outlined text-sm">add</span>
               </button>
             </div>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="name">
-              Name
+            <label className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="name">
+              {t('taskTemplateCreate.name')}
             </label>
             <input
               type="text"
@@ -280,7 +286,7 @@ const TaskTemplateCreate = () => {
               name="name"
               value={formData.name}
               onChange={handleInputChange}
-              placeholder="e.g., Clean Room"
+              placeholder={t('taskTemplateCreate.namePlaceholder')}
               className="w-full bg-white border border-gray-300 text-gray-900 rounded-lg focus:ring-primary focus:border-primary block p-3"
               required
             />
@@ -288,30 +294,30 @@ const TaskTemplateCreate = () => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="description">
-            Description
+          <label className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="description">
+            {t('taskTemplateCreate.description')}
           </label>
           <textarea
             id="description"
             name="description"
             value={formData.description}
             onChange={handleInputChange}
-            placeholder="e.g., A brief overview of what needs to be done."
+            placeholder={t('taskTemplateCreate.descriptionPlaceholder')}
             rows={3}
             className="w-full bg-white border border-gray-300 text-gray-900 rounded-lg focus:ring-primary focus:border-primary block p-3"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="instructions">
-            Instructions
+          <label className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="instructions">
+            {t('taskTemplateCreate.instructions')}
           </label>
           <textarea
             id="instructions"
             name="instructions"
             value={formData.instructions}
             onChange={handleInputChange}
-            placeholder="e.g., 1. Make the bed. 2. Put away all toys. 3. Vacuum the floor."
+            placeholder={t('taskTemplateCreate.instructionsPlaceholder')}
             rows={4}
             className="w-full bg-white border border-gray-300 text-gray-900 rounded-lg focus:ring-primary focus:border-primary block p-3"
           />
@@ -319,8 +325,8 @@ const TaskTemplateCreate = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="estimatedDurationMinutes">
-              Est. Duration (min)
+            <label className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="estimatedDurationMinutes">
+              {t('taskTemplateCreate.estimatedDuration')}
             </label>
             <input
               type="number"
@@ -328,14 +334,14 @@ const TaskTemplateCreate = () => {
               name="estimatedDurationMinutes"
               value={formData.estimatedDurationMinutes}
               onChange={handleInputChange}
-              placeholder="e.g., 30"
+              placeholder={t('taskTemplateCreate.durationPlaceholder')}
               min="0"
               className="w-full bg-white border border-gray-300 text-gray-900 rounded-lg focus:ring-primary focus:border-primary block p-3"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="defaultRewardPoints">
-              Reward Points
+            <label className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="defaultRewardPoints">
+              {t('taskTemplateCreate.rewardPoints')}
             </label>
             <input
               type="number"
@@ -343,15 +349,15 @@ const TaskTemplateCreate = () => {
               name="defaultRewardPoints"
               value={formData.defaultRewardPoints}
               onChange={handleInputChange}
-              placeholder="e.g., 10"
+              placeholder={t('taskTemplateCreate.rewardPointsPlaceholder')}
               min="0"
               className="w-full bg-white border border-gray-300 text-gray-900 rounded-lg focus:ring-primary focus:border-primary block p-3"
               required
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="defaultPenaltyPoints">
-              Penalty Points
+            <label className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="defaultPenaltyPoints">
+              {t('taskTemplateCreate.penaltyPoints')}
             </label>
             <input
               type="number"
@@ -359,7 +365,7 @@ const TaskTemplateCreate = () => {
               name="defaultPenaltyPoints"
               value={formData.defaultPenaltyPoints}
               onChange={handleInputChange}
-              placeholder="e.g., 5"
+              placeholder={t('taskTemplateCreate.penaltyPointsPlaceholder')}
               min="0"
               className="w-full bg-white border border-gray-300 text-gray-900 rounded-lg focus:ring-primary focus:border-primary block p-3"
               required
@@ -368,8 +374,8 @@ const TaskTemplateCreate = () => {
         </div>
 
         <div className="border-t border-gray-200 pt-6 space-y-4">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-gray-700">Requires Parent Approval</span>
+          <div className={`flex items-center justify-between ${isRTL ? '' : ''}`}>
+            <span className={`text-sm font-medium text-gray-700 ${isRTL ? 'text-right' : 'text-left'}`}>{t('taskTemplateCreate.requiresApproval')}</span>
             <label className="relative inline-flex items-center cursor-pointer">
               <input
                 type="checkbox"
@@ -381,8 +387,8 @@ const TaskTemplateCreate = () => {
               <div className="w-11 h-6 bg-gray-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-primary/50 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
             </label>
           </div>
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-gray-700">Requires File Upload</span>
+          <div className={`flex items-center justify-between ${isRTL ? '' : ''}`}>
+            <span className={`text-sm font-medium text-gray-700 ${isRTL ? 'text-right' : 'text-left'}`}>{t('taskTemplateCreate.requiresFileUpload')}</span>
             <label className="relative inline-flex items-center cursor-pointer">
               <input
                 type="checkbox"
@@ -398,8 +404,8 @@ const TaskTemplateCreate = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="allowedFileTypes">
-              Allowed File Types
+            <label className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="allowedFileTypes">
+              {t('taskTemplateCreate.allowedFileTypes')}
             </label>
             <select
               id="allowedFileTypes"
@@ -417,8 +423,8 @@ const TaskTemplateCreate = () => {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="defaultPriority">
-              Default Priority
+            <label className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="defaultPriority">
+              {t('taskTemplateCreate.defaultPriority')}
             </label>
             <select
               id="defaultPriority"
@@ -436,20 +442,20 @@ const TaskTemplateCreate = () => {
           </div>
         </div>
 
-        <div className="flex justify-end space-x-4 pt-4">
+        <div className={`flex justify-end space-x-4 pt-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
           <button
             type="button"
             onClick={handleCancel}
             className="px-6 py-3 rounded-lg text-sm font-bold bg-gray-200 text-gray-800 hover:bg-gray-300 transition-colors"
           >
-            Cancel
+            {t('taskTemplateCreate.cancel')}
           </button>
           <button
             type="submit"
             disabled={isSubmitting}
             className="px-6 py-3 rounded-lg text-sm font-bold bg-primary text-white hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
-            {isSubmitting ? "Creating..." : "Create Template"}
+            {isSubmitting ? t('taskTemplateCreate.creating') : t('taskTemplateCreate.createTemplate')}
           </button>
         </div>
       </form>

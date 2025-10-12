@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { useToast } from "@/hooks/use-toast";
 import { apiService, ChildDto, handleApiError } from "@/services/api";
 import ImageUpload from "@/components/ui/ImageUpload";
@@ -80,6 +82,8 @@ const EditChild = () => {
   const { id } = useParams<{ id: string }>();
   const { user } = useAuth();
   const { toast } = useToast();
+  const { t } = useTranslation();
+  const { isRTL } = useLanguage();
   
   const [formData, setFormData] = useState<ChildFormData>({
     name: "",
@@ -105,46 +109,46 @@ const EditChild = () => {
   const [currentImageUrl, setCurrentImageUrl] = useState<string | null>(null);
 
   const genderOptions = [
-    "Male",
-    "Female"
+    { value: "Male", label: t('addChild.gender.male') },
+    { value: "Female", label: t('addChild.gender.female') }
   ];
 
   const capabilitiesOptions = [
-    "Can read and write",
-    "Learning to read", 
-    "Needs assistance with tasks"
+    { value: "Can read and write", label: t('addChild.capabilities.canReadWrite') },
+    { value: "Learning to read", label: t('addChild.capabilities.learningToRead') },
+    { value: "Needs assistance with tasks", label: t('addChild.capabilities.needsAssistance') }
   ];
 
   const educationTypeOptions = [
-    "Public School",
-    "Private School", 
-    "Homeschool",
-    "Online School",
-    "Other"
+    { value: "Public School", label: t('addChild.educationType.publicSchool') },
+    { value: "Private School", label: t('addChild.educationType.privateSchool') },
+    { value: "Homeschool", label: t('addChild.educationType.homeschool') },
+    { value: "Online School", label: t('addChild.educationType.onlineSchool') },
+    { value: "Other", label: t('addChild.educationType.other') }
   ];
 
   const gradeOptions = [
-    "Pre-K",
-    "Kindergarten",
-    "1st Grade",
-    "2nd Grade", 
-    "3rd Grade",
-    "4th Grade",
-    "5th Grade",
-    "6th Grade",
-    "7th Grade",
-    "8th Grade",
-    "9th Grade",
-    "10th Grade",
-    "11th Grade",
-    "12th Grade"
+    { value: "Pre-K", label: t('addChild.grades.preK') },
+    { value: "Kindergarten", label: t('addChild.grades.kindergarten') },
+    { value: "1st Grade", label: t('addChild.grades.firstGrade') },
+    { value: "2nd Grade", label: t('addChild.grades.secondGrade') },
+    { value: "3rd Grade", label: t('addChild.grades.thirdGrade') },
+    { value: "4th Grade", label: t('addChild.grades.fourthGrade') },
+    { value: "5th Grade", label: t('addChild.grades.fifthGrade') },
+    { value: "6th Grade", label: t('addChild.grades.sixthGrade') },
+    { value: "7th Grade", label: t('addChild.grades.seventhGrade') },
+    { value: "8th Grade", label: t('addChild.grades.eighthGrade') },
+    { value: "9th Grade", label: t('addChild.grades.ninthGrade') },
+    { value: "10th Grade", label: t('addChild.grades.tenthGrade') },
+    { value: "11th Grade", label: t('addChild.grades.eleventhGrade') },
+    { value: "12th Grade", label: t('addChild.grades.twelfthGrade') }
   ];
 
   const scheduleOptions = [
-    "Before School",
-    "After School", 
-    "Weekends",
-    "Flexible"
+    { value: "Before School", label: t('addChild.schedule.beforeSchool') },
+    { value: "After School", label: t('addChild.schedule.afterSchool') },
+    { value: "Weekends", label: t('addChild.schedule.weekends') },
+    { value: "Flexible", label: t('addChild.schedule.flexible') }
   ];
 
   // Load child data on component mount
@@ -229,17 +233,17 @@ const EditChild = () => {
     const newErrors: { [key: string]: string } = {};
     
     if (!formData.name.trim()) {
-      newErrors.name = "Child's name is required";
+      newErrors.name = t('addChild.errors.nameRequired');
     }
     
     if (!formData.age.trim()) {
-      newErrors.age = "Age is required";
+      newErrors.age = t('addChild.errors.ageRequired');
     } else if (parseInt(formData.age) < 1 || parseInt(formData.age) > 18) {
-      newErrors.age = "Age must be between 1 and 18";
+      newErrors.age = t('addChild.errors.ageRange');
     }
     
     if (!formData.city.trim()) {
-      newErrors.city = "City is required";
+      newErrors.city = t('addChild.errors.cityRequired');
     }
 
     setErrors(newErrors);
@@ -260,15 +264,15 @@ const EditChild = () => {
       await new Promise(resolve => setTimeout(resolve, 1500));
       
       toast({
-        title: "Profile Updated Successfully! 🎉",
-        description: `${formData.name}'s profile has been updated.`,
+        title: t('editChild.success.title'),
+        description: t('editChild.success.description', { childName: formData.name }),
       });
       
       navigate("/children");
     } catch (error) {
       const errorMessage = handleApiError(error);
       toast({
-        title: "Error updating profile",
+        title: t('editChild.error.title'),
         description: errorMessage,
         variant: "destructive",
       });
@@ -288,7 +292,7 @@ const EditChild = () => {
         <div className="flex items-center justify-center py-12">
           <div className="flex flex-col items-center space-y-4">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
-            <p className="text-gray-600">Loading child profile...</p>
+            <p className="text-gray-600">{t('editChild.loading')}</p>
           </div>
         </div>
       </div>
@@ -301,18 +305,18 @@ const EditChild = () => {
       <div className="mb-6">
         <button
           onClick={() => navigate("/children")}
-          className="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
+          className={`flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors ${isRTL ? 'flex-row-reverse' : ''}`}
         >
           <span className="material-symbols-outlined">arrow_back</span>
-          <span>Back to Children</span>
+          <span>{t('editChild.backToChildren')}</span>
         </button>
       </div>
 
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-800">Edit Child Profile</h1>
-        <p className="text-gray-500 mt-2 text-sm sm:text-base">
-          Manage and update your child's profile information.
+        <h1 className={`text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-800 ${isRTL ? 'text-right' : 'text-left'}`}>{t('editChild.title')}</h1>
+        <p className={`text-gray-500 mt-2 text-sm sm:text-base ${isRTL ? 'text-right' : 'text-left'}`}>
+          {t('editChild.subtitle')}
         </p>
       </div>
 
@@ -320,12 +324,12 @@ const EditChild = () => {
       <form onSubmit={handleSubmit} className="space-y-8">
         {/* Personal Information Section */}
         <div className="bg-white p-6 sm:p-8 rounded-lg border border-gray-200">
-          <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6">Personal Information</h2>
+          <h2 className={`text-xl sm:text-2xl font-semibold text-gray-800 mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>{t('addChild.personalInformation')}</h2>
           
           {/* Profile Image Upload */}
           <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Profile Image
+            <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>
+              {t('addChild.profileImage')}
             </label>
             <ImageUpload
               value={profileImage}
@@ -338,8 +342,8 @@ const EditChild = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="name">
-                Child's Name
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="name">
+                {t('addChild.childName')}
               </label>
               <input
                 className={`w-full h-12 px-4 rounded-lg border transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500 ${
@@ -350,15 +354,15 @@ const EditChild = () => {
                 type="text"
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="Enter child's name"
+                placeholder={t('addChild.placeholders.childName')}
               />
               {errors.name && (
-                <p className="mt-1 text-sm text-red-600">{errors.name}</p>
+                <p className={`mt-1 text-sm text-red-600 ${isRTL ? 'text-right' : 'text-left'}`}>{errors.name}</p>
               )}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="age">
-                Age
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="age">
+                {t('addChild.age')}
               </label>
               <input
                 className={`w-full h-12 px-4 rounded-lg border transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500 ${
@@ -371,15 +375,15 @@ const EditChild = () => {
                 max="18"
                 value={formData.age}
                 onChange={handleChange}
-                placeholder="Enter age"
+                placeholder={t('addChild.placeholders.age')}
               />
               {errors.age && (
-                <p className="mt-1 text-sm text-red-600">{errors.age}</p>
+                <p className={`mt-1 text-sm text-red-600 ${isRTL ? 'text-right' : 'text-left'}`}>{errors.age}</p>
               )}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="gender">
-                Gender
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="gender">
+                {t('addChild.gender.label')}
               </label>
               <select
                 className="w-full h-12 px-4 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -389,13 +393,13 @@ const EditChild = () => {
                 onChange={handleChange}
               >
                 {genderOptions.map(option => (
-                  <option key={option} value={option}>{option}</option>
+                  <option key={option.value} value={option.value}>{option.label}</option>
                 ))}
               </select>
             </div>
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="capabilities">
-                Capabilities
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="capabilities">
+                {t('addChild.capabilities.label')}
               </label>
               <select
                 className="w-full h-12 px-4 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -405,7 +409,7 @@ const EditChild = () => {
                 onChange={handleChange}
               >
                 {capabilitiesOptions.map(option => (
-                  <option key={option} value={option}>{option}</option>
+                  <option key={option.value} value={option.value}>{option.label}</option>
                 ))}
               </select>
             </div>
@@ -414,11 +418,11 @@ const EditChild = () => {
 
         {/* School & Location Section */}
         <div className="bg-white p-6 sm:p-8 rounded-lg border border-gray-200">
-          <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6">School & Location</h2>
+          <h2 className={`text-xl sm:text-2xl font-semibold text-gray-800 mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>{t('addChild.schoolLocation')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="educationType">
-                Education Type
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="educationType">
+                {t('addChild.educationType.label')}
               </label>
               <select
                 className="w-full h-12 px-4 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -428,13 +432,13 @@ const EditChild = () => {
                 onChange={handleChange}
               >
                 {educationTypeOptions.map(option => (
-                  <option key={option} value={option}>{option}</option>
+                  <option key={option.value} value={option.value}>{option.label}</option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="grade">
-                Grade
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="grade">
+                {t('addChild.grade.label')}
               </label>
               <select
                 className="w-full h-12 px-4 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -444,13 +448,13 @@ const EditChild = () => {
                 onChange={handleChange}
               >
                 {gradeOptions.map(option => (
-                  <option key={option} value={option}>{option}</option>
+                  <option key={option.value} value={option.value}>{option.label}</option>
                 ))}
               </select>
             </div>
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="schoolName">
-                School Name
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="schoolName">
+                {t('addChild.schoolName')}
               </label>
               <input
                 className="w-full h-12 px-4 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -459,12 +463,12 @@ const EditChild = () => {
                 type="text"
                 value={formData.schoolName}
                 onChange={handleChange}
-                placeholder="Enter school name (optional)"
+                placeholder={t('addChild.placeholders.schoolName')}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="country">
-                Country
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="country">
+                {t('addChild.country')}
               </label>
               <input
                 className="w-full h-12 px-4 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -473,12 +477,12 @@ const EditChild = () => {
                 type="text"
                 value={formData.country}
                 onChange={handleChange}
-                placeholder="Enter country"
+                placeholder={t('addChild.placeholders.country')}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="city">
-                City
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="city">
+                {t('addChild.city')}
               </label>
               <input
                 className={`w-full h-12 px-4 rounded-lg border transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500 ${
@@ -489,10 +493,10 @@ const EditChild = () => {
                 type="text"
                 value={formData.city}
                 onChange={handleChange}
-                placeholder="Enter city"
+                placeholder={t('addChild.placeholders.city')}
               />
               {errors.city && (
-                <p className="mt-1 text-sm text-red-600">{errors.city}</p>
+                <p className={`mt-1 text-sm text-red-600 ${isRTL ? 'text-right' : 'text-left'}`}>{errors.city}</p>
               )}
             </div>
           </div>
@@ -500,10 +504,10 @@ const EditChild = () => {
 
         {/* Daily Schedule Section */}
         <div className="bg-white p-6 sm:p-8 rounded-lg border border-gray-200">
-          <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6">Daily Schedule Preferences</h2>
+          <h2 className={`text-xl sm:text-2xl font-semibold text-gray-800 mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>{t('addChild.dailySchedule')}</h2>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="schedule">
-              Preferred Schedule
+            <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="schedule">
+              {t('addChild.preferredTime')}
             </label>
             <select
               className="w-full h-12 px-4 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -513,7 +517,7 @@ const EditChild = () => {
               onChange={handleChange}
             >
               {scheduleOptions.map(option => (
-                <option key={option} value={option}>{option}</option>
+                <option key={option.value} value={option.value}>{option.label}</option>
               ))}
             </select>
           </div>
@@ -521,11 +525,11 @@ const EditChild = () => {
 
         {/* Additional Information Section */}
         <div className="bg-white p-6 sm:p-8 rounded-lg border border-gray-200">
-          <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6">Additional Information</h2>
+          <h2 className={`text-xl sm:text-2xl font-semibold text-gray-800 mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>{t('addChild.additionalInformation')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="interests">
-                Interests & Hobbies
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="interests">
+                {t('addChild.interestsHobbies')}
               </label>
               <textarea
                 className="w-full h-20 px-4 py-3 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500 resize-none"
@@ -533,12 +537,12 @@ const EditChild = () => {
                 name="interests"
                 value={formData.interests}
                 onChange={handleChange}
-                placeholder="Enter child's interests and hobbies (optional)"
+                placeholder={t('addChild.placeholders.interests')}
               />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="allergies">
-                Allergies & Medical Information
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="allergies">
+                {t('addChild.allergiesMedical')}
               </label>
               <textarea
                 className="w-full h-20 px-4 py-3 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500 resize-none"
@@ -546,7 +550,7 @@ const EditChild = () => {
                 name="allergies"
                 value={formData.allergies}
                 onChange={handleChange}
-                placeholder="Enter any allergies or medical information (optional)"
+                placeholder={t('addChild.placeholders.allergies')}
               />
             </div>
           </div>
@@ -554,11 +558,11 @@ const EditChild = () => {
 
         {/* Emergency Contact Section */}
         <div className="bg-white p-6 sm:p-8 rounded-lg border border-gray-200">
-          <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-6">Emergency Contact</h2>
+          <h2 className={`text-xl sm:text-2xl font-semibold text-gray-800 mb-6 ${isRTL ? 'text-right' : 'text-left'}`}>{t('addChild.emergencyContact')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="emergencyContact">
-                Emergency Contact Name
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="emergencyContact">
+                {t('addChild.emergencyContactName')}
               </label>
               <input
                 className="w-full h-12 px-4 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -567,12 +571,12 @@ const EditChild = () => {
                 type="text"
                 value={formData.emergencyContact}
                 onChange={handleChange}
-                placeholder="Enter emergency contact name"
+                placeholder={t('addChild.placeholders.emergencyContactName')}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="emergencyPhone">
-                Emergency Contact Phone
+              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="emergencyPhone">
+                {t('addChild.emergencyContactPhone')}
               </label>
               <input
                 className="w-full h-12 px-4 rounded-lg border-gray-300 transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
@@ -581,20 +585,20 @@ const EditChild = () => {
                 type="tel"
                 value={formData.emergencyPhone}
                 onChange={handleChange}
-                placeholder="Enter emergency contact phone"
+                placeholder={t('addChild.placeholders.emergencyContactPhone')}
               />
             </div>
           </div>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex justify-end gap-4">
+        <div className={`flex gap-4 ${isRTL ? 'justify-start' : 'justify-end'}`}>
           <button
             type="button"
             onClick={handleCancel}
             className="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-gray-200 text-gray-800 text-sm font-bold hover:bg-gray-300 transition"
           >
-            <span className="truncate">Cancel</span>
+            <span className="truncate">{t('editChild.cancel')}</span>
           </button>
           <button
             type="submit"
@@ -602,12 +606,12 @@ const EditChild = () => {
             className="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary-500 text-white text-sm font-bold hover:bg-primary-600 transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isLoading ? (
-              <div className="flex items-center">
+              <div className={`flex items-center ${isRTL ? 'flex-row-reverse' : ''}`}>
                 <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                Updating...
+                {t('editChild.updating')}
               </div>
             ) : (
-              <span className="truncate">Update Profile</span>
+              <span className="truncate">{t('editChild.updateChild')}</span>
             )}
           </button>
         </div>

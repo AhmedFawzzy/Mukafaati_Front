@@ -108,6 +108,78 @@
     "tasksCompleted": "مهام مكتملة",
     "pending": "معلق"
   },
+  "taskCreate": {
+    "backToTasks": "العودة إلى المهام",
+    "createNewTask": "إنشاء مهمة جديدة",
+    "createNewTaskDescription": "قم بإعداد مهمة جديدة لطفلك لإكمالها وكسب المكافآت.",
+    "assignToChild": "تعيين للطفل",
+    "selectChild": "اختر طفلاً",
+    "child": "طفل",
+    "taskName": "اسم المهمة",
+    "taskNamePlaceholder": "مثال: حفظ القرآن",
+    "description": "الوصف",
+    "descriptionPlaceholder": "اوصف ما يجب القيام به...",
+    "instructions": "التعليمات",
+    "instructionsPlaceholder": "تعليمات خطوة بخطوة...",
+    "selectTemplate": "اختر قالب",
+    "chooseTemplateOrCreate": "اختر قالب أو أنشئ جديد",
+    "repetition": "التكرار",
+    "repetitionOptions": {
+      "daily": "يومي",
+      "weekly": "أسبوعي",
+      "monthly": "شهري",
+      "onetime": "مرة واحدة"
+    },
+    "rewardType": "نوع المكافأة",
+    "rewardTypes": {
+      "points": "نقاط",
+      "coins": "عملات",
+      "virtualmoney": "مال افتراضي"
+    },
+    "rewardValue": "قيمة المكافأة",
+    "rewardValuePlaceholder": "مثال: 100",
+    "penaltyValue": "قيمة العقوبة",
+    "penaltyValuePlaceholder": "مثال: 10",
+    "priority": "الأولوية",
+    "priorityOptions": {
+      "normal": "عادي",
+      "high": "عالي",
+      "urgent": "عاجل"
+    },
+    "dueDate": "تاريخ الاستحقاق",
+    "estimatedDuration": "المدة المقدرة (بالدقائق)",
+    "estimatedDurationPlaceholder": "مثال: 30",
+    "customTitle": "عنوان مخصص",
+    "customTitlePlaceholder": "عنوان مخصص لهذه المهمة",
+    "taskOptions": "خيارات المهمة",
+    "requiresApproval": "يتطلب موافقة قبل الإكمال",
+    "requiresFileUpload": "يتطلب رفع ملف (صورة، فيديو، صوت)",
+    "useHijriCalendar": "استخدام التقويم الهجري لتواريخ الاستحقاق",
+    "allowedFileTypes": "أنواع الملفات المسموحة",
+    "fileTypes": {
+      "audio": "صوت",
+      "image": "صورة",
+      "video": "فيديو",
+      "document": "مستند",
+      "audiorecording": "تسجيل صوتي"
+    },
+    "createTask": "إنشاء مهمة",
+    "creating": "جاري الإنشاء...",
+    "errors": {
+      "taskNameRequired": "اسم المهمة مطلوب",
+      "selectChild": "يرجى اختيار طفل لتعيين هذه المهمة إليه",
+      "validRewardValue": "يرجى إدخال قيمة مكافأة صحيحة"
+    },
+    "success": {
+      "title": "تم إنشاء المهمة بنجاح! ✅",
+      "description": "تم إضافة \"{{taskName}}\" إلى قائمة المهام."
+    },
+    "error": {
+      "title": "خطأ في إنشاء المهمة",
+      "loadingChildren": "خطأ في تحميل الأطفال",
+      "loadingChildrenDescription": "لا يمكن تحميل قائمة الأطفال. يرجى المحاولة مرة أخرى."
+    }
+  },
   "tasks": {
     "title": "المهام",
     "createTask": "إنشاء مهمة",
@@ -280,5 +352,313 @@
     "notFound": "المورد المطلوب غير موجود.",
     "validationError": "يرجى التحقق من المدخلات والمحاولة مرة أخرى.",
     "unknownError": "حدث خطأ غير معروف. يرجى المحاولة مرة أخرى."
+  },
+  "categoryCreate": {
+    "createNewCategory": "إنشاء فئة جديدة",
+    "categoryName": "اسم الفئة",
+    "categoryNamePlaceholder": "مثال: أعمال منزلية",
+    "description": "الوصف",
+    "descriptionPlaceholder": "وصف مختصر لهذه الفئة",
+    "icon": "الأيقونة",
+    "icons": {
+      "category": "فئة",
+      "home": "منزل",
+      "school": "مدرسة",
+      "favorite": "مفضل",
+      "work": "عمل",
+      "sports": "رياضة",
+      "music": "موسيقى",
+      "book": "كتاب",
+      "star": "نجمة",
+      "check_circle": "دائرة تحقق"
+    },
+    "color": "اللون",
+    "colors": {
+      "blue": "أزرق",
+      "green": "أخضر",
+      "yellow": "أصفر",
+      "red": "أحمر",
+      "purple": "بنفسجي",
+      "orange": "برتقالي",
+      "cyan": "سماوي",
+      "lime": "ليموني"
+    },
+    "setAsDefault": "تعيين كفئة افتراضية",
+    "createCategory": "إنشاء فئة",
+    "creating": "جاري الإنشاء...",
+    "errors": {
+      "validationError": "خطأ في التحقق",
+      "nameRequired": "اسم الفئة مطلوب."
+    },
+    "success": {
+      "title": "تم إنشاء الفئة بنجاح! ✅",
+      "description": "تم إنشاء فئة \"{{categoryName}}\"."
+    },
+    "error": {
+      "title": "خطأ في إنشاء الفئة"
+    }
+  },
+  "taskApproval": {
+    "taskApproval": "موافقة المهمة",
+    "untitledTask": "مهمة بدون عنوان",
+    "reward": "مكافأة",
+    "penalty": "عقوبة",
+    "approvalStatus": "حالة الموافقة",
+    "status": {
+      "approved": "موافق عليه",
+      "rejected": "مرفوض",
+      "needsRevision": "يحتاج مراجعة",
+      "unknown": "غير معروف"
+    },
+    "statusDescriptions": {
+      "approved": "تم إكمال المهمة بنجاح وتمت الموافقة عليها.",
+      "rejected": "لم يتم إكمال المهمة بشكل صحيح وتم رفضها.",
+      "needsRevision": "المهمة تحتاج بعض التحسينات قبل الموافقة."
+    },
+    "comments": "تعليقات",
+    "commentsPlaceholder": "أضف أي ملاحظات أو تعليقات للطفل...",
+    "submitApproval": "إرسال الموافقة",
+    "submitting": "جاري الإرسال...",
+    "errors": {
+      "validationError": "خطأ في التحقق",
+      "selectStatus": "يرجى اختيار حالة موافقة."
+    },
+    "success": {
+      "title": "تم إرسال الموافقة",
+      "description": "تم {{status}} المهمة."
+    },
+    "error": {
+      "title": "خطأ"
+    }
+  },
+  "taskCreationChoice": {
+    "createNewTask": "إنشاء مهمة جديدة",
+    "createCustomTask": "إنشاء مهمة مخصصة",
+    "createCustomTaskDescription": "إنشاء مهمة جديدة من الصفر مع مواصفاتك الخاصة.",
+    "useTemplate": "استخدام قالب",
+    "useTemplateDescription": "إنشاء مهمة باستخدام أحد القوالب المحفوظة.",
+    "loadingTemplates": "جاري تحميل القوالب...",
+    "selectTemplate": "اختر قالب",
+    "chooseTemplate": "اختر قالب...",
+    "useSelectedTemplate": "استخدام القالب المحدد",
+    "noTemplatesAvailable": "لا توجد قوالب متاحة",
+    "createFirstTemplate": "أنشئ قالبك الأول",
+    "error": {
+      "loadingTemplates": "خطأ في تحميل القوالب",
+      "loadingTemplatesDescription": "لا يمكن تحميل القوالب. يرجى المحاولة مرة أخرى.",
+      "noTemplateSelected": "لم يتم اختيار قالب",
+      "selectTemplateToContinue": "يرجى اختيار قالب للمتابعة."
+    }
+  },
+  "taskCreateFromTemplate": {
+    "title": "إنشاء مهمة من قالب",
+    "subtitle": "إنشاء مهمة جديدة باستخدام قالب \"{{templateName}}\".",
+    "templateDetails": "تفاصيل القالب",
+    "name": "الاسم",
+    "category": "الفئة",
+    "noCategory": "لا توجد فئة",
+    "rewardPoints": "نقاط المكافأة",
+    "penaltyPoints": "نقاط العقوبة",
+    "description": "الوصف",
+    "instructions": "التعليمات",
+    "assignToChild": "تعيين للطفل",
+    "selectChild": "اختر طفل...",
+    "child": "طفل",
+    "dueDate": "تاريخ الاستحقاق",
+    "taskTitle": "عنوان المهمة",
+    "titlePlaceholder": "أدخل عنوان مخصص لهذه المهمة",
+    "titleHelp": "يمكنك تخصيص عنوان المهمة أو الاحتفاظ بالاسم الافتراضي للقالب.",
+    "useHijriCalendar": "استخدام التقويم الهجري",
+    "hijriCalendarHelp": "استخدام التقويم الإسلامي لحسابات تاريخ الاستحقاق",
+    "cancel": "إلغاء",
+    "createTask": "إنشاء المهمة",
+    "creating": "جاري الإنشاء...",
+    "backToTasks": "العودة للمهام",
+    "loading": "جاري تحميل القالب والأطفال...",
+    "templateNotFound": {
+      "title": "القالب غير موجود",
+      "description": "القالب الذي تحاول استخدامه غير موجود أو لم يعد متاحاً."
+    },
+    "success": {
+      "title": "تم إنشاء المهمة بنجاح! ✅",
+      "description": "تم إنشاء \"{{title}}\" من القالب."
+    },
+    "errors": {
+      "validationError": "خطأ في التحقق",
+      "selectChild": "يرجى اختيار طفل لتعيين المهمة إليه.",
+      "enterTitle": "يرجى إدخال عنوان المهمة.",
+      "loadingData": "خطأ في تحميل البيانات",
+      "creatingTask": "خطأ في إنشاء المهمة"
+    }
+  },
+  "taskTemplateCreate": {
+    "title": "إنشاء قالب مهمة",
+    "subtitle": "تحديد هياكل المهام القابلة لإعادة الاستخدام للتعيين السهل.",
+    "category": "الفئة",
+    "name": "الاسم",
+    "namePlaceholder": "مثال: تنظيف الغرفة",
+    "description": "الوصف",
+    "descriptionPlaceholder": "مثال: نظرة عامة مختصرة لما يجب القيام به.",
+    "instructions": "التعليمات",
+    "instructionsPlaceholder": "مثال: 1. ترتيب السرير. 2. وضع جميع الألعاب في مكانها. 3. تنظيف الأرضية بالمكنسة.",
+    "estimatedDuration": "المدة المقدرة (دقيقة)",
+    "durationPlaceholder": "مثال: 30",
+    "rewardPoints": "نقاط المكافأة",
+    "rewardPointsPlaceholder": "مثال: 10",
+    "penaltyPoints": "نقاط العقوبة",
+    "penaltyPointsPlaceholder": "مثال: 5",
+    "requiresApproval": "يتطلب موافقة الوالدين",
+    "requiresFileUpload": "يتطلب رفع ملف",
+    "allowedFileTypes": "أنواع الملفات المسموحة",
+    "defaultPriority": "الأولوية الافتراضية",
+    "cancel": "إلغاء",
+    "createTemplate": "إنشاء قالب",
+    "creating": "جاري الإنشاء...",
+    "addNewCategory": "إضافة فئة جديدة",
+    "loadingCategories": "جاري تحميل الفئات...",
+    "noCategoriesAvailable": "لا توجد فئات متاحة",
+    "fileTypes": {
+      "any": "أي نوع",
+      "image": "صورة (PNG، JPG)",
+      "document": "مستند (PDF، DOCX)"
+    },
+    "success": {
+      "title": "تم إنشاء القالب بنجاح! ✅",
+      "description": "تم إنشاء قالب \"{{templateName}}\" وهو جاهز للاستخدام."
+    },
+    "errors": {
+      "validationError": "خطأ في التحقق",
+      "nameRequired": "اسم القالب مطلوب.",
+      "selectCategory": "يرجى اختيار فئة.",
+      "validRewardPoints": "يرجى إدخال قيمة نقاط مكافأة صحيحة.",
+      "validPenaltyPoints": "يرجى إدخال قيمة نقاط عقوبة صحيحة.",
+      "loadingCategories": "خطأ في تحميل الفئات",
+      "loadingCategoriesDescription": "لا يمكن تحميل الفئات. يرجى المحاولة مرة أخرى.",
+      "creatingTemplate": "خطأ في إنشاء القالب"
+    }
+  },
+  "addChild": {
+    "title": "ملف الطفل الشخصي",
+    "subtitle": "أضف طفلاً جديداً إلى عائلتك وقم بإعداد ملفه الشخصي.",
+    "backToChildren": "العودة إلى الأطفال",
+    "personalInformation": "المعلومات الشخصية",
+    "profileImage": "صورة الملف الشخصي",
+    "childName": "اسم الطفل",
+    "age": "العمر",
+    "gender": {
+      "label": "الجنس",
+      "male": "ذكر",
+      "female": "أنثى"
+    },
+    "capabilities": {
+      "label": "القدرات",
+      "canReadWrite": "يمكنه القراءة والكتابة",
+      "learningToRead": "يتعلم القراءة",
+      "needsAssistance": "يحتاج مساعدة في المهام"
+    },
+    "accountInformation": "معلومات الحساب",
+    "accountDescription": "أنشئ بيانات تسجيل الدخول لطفلك حتى يتمكن من الوصول إلى حسابه الخاص.",
+    "emailAddress": "عنوان البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "schoolLocation": "المدرسة والموقع",
+    "educationType": {
+      "label": "نوع التعليم",
+      "publicSchool": "مدرسة حكومية",
+      "privateSchool": "مدرسة خاصة",
+      "homeschool": "تعليم منزلي",
+      "onlineSchool": "مدرسة عبر الإنترنت",
+      "other": "أخرى"
+    },
+    "grade": "الصف",
+    "schoolName": "اسم المدرسة",
+    "country": "البلد",
+    "city": "المدينة",
+    "dailySchedule": "تفضيلات الجدول اليومي",
+    "preferredSchedule": "الجدول المفضل",
+    "preferredTime": "الوقت المفضل",
+    "schedule": {
+      "beforeSchool": "قبل المدرسة",
+      "afterSchool": "بعد المدرسة",
+      "weekends": "عطلات نهاية الأسبوع",
+      "flexible": "مرن"
+    },
+    "additionalInformation": "معلومات إضافية",
+    "interestsHobbies": "الاهتمامات والهوايات",
+    "allergiesMedical": "الحساسية والمعلومات الطبية",
+    "emergencyContact": "جهة الاتصال في حالات الطوارئ",
+    "emergencyContactName": "اسم جهة الاتصال في حالات الطوارئ",
+    "emergencyContactPhone": "هاتف جهة الاتصال في حالات الطوارئ",
+    "cancel": "إلغاء",
+    "addChild": "إضافة طفل",
+    "adding": "جاري الإضافة...",
+    "grades": {
+      "preK": "ما قبل الروضة",
+      "kindergarten": "الروضة",
+      "firstGrade": "الصف الأول",
+      "secondGrade": "الصف الثاني",
+      "thirdGrade": "الصف الثالث",
+      "fourthGrade": "الصف الرابع",
+      "fifthGrade": "الصف الخامس",
+      "sixthGrade": "الصف السادس",
+      "seventhGrade": "الصف السابع",
+      "eighthGrade": "الصف الثامن",
+      "ninthGrade": "الصف التاسع",
+      "tenthGrade": "الصف العاشر",
+      "eleventhGrade": "الصف الحادي عشر",
+      "twelfthGrade": "الصف الثاني عشر"
+    },
+    "placeholders": {
+      "childName": "أدخل اسم الطفل",
+      "age": "أدخل العمر",
+      "email": "أدخل عنوان البريد الإلكتروني للطفل",
+      "password": "أدخل كلمة المرور",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "schoolName": "أدخل اسم المدرسة (اختياري)",
+      "country": "أدخل البلد",
+      "city": "أدخل المدينة",
+      "interests": "أدخل اهتمامات وهوايات الطفل (اختياري)",
+      "allergies": "أدخل أي حساسية أو معلومات طبية (اختياري)",
+      "emergencyContact": "أدخل اسم جهة الاتصال في حالات الطوارئ",
+      "emergencyPhone": "أدخل هاتف جهة الاتصال في حالات الطوارئ"
+    },
+    "success": {
+      "title": "تم إضافة الطفل بنجاح! 🎉",
+      "description": "تم إضافة {{childName}} إلى عائلتك مع حسابه الخاص."
+    },
+    "error": {
+      "title": "خطأ في إضافة الطفل"
+    },
+    "errors": {
+      "nameRequired": "اسم الطفل مطلوب",
+      "ageRequired": "العمر مطلوب",
+      "ageRange": "يجب أن يكون العمر بين 1 و 18",
+      "cityRequired": "المدينة مطلوبة",
+      "emergencyContactRequired": "جهة الاتصال في حالات الطوارئ مطلوبة",
+      "emergencyPhoneRequired": "هاتف جهة الاتصال في حالات الطوارئ مطلوب",
+      "validPhoneNumber": "يرجى إدخال رقم هاتف صحيح",
+      "emailRequired": "البريد الإلكتروني مطلوب",
+      "validEmail": "يرجى إدخال عنوان بريد إلكتروني صحيح",
+      "passwordRequired": "كلمة المرور مطلوبة",
+      "passwordLength": "يجب أن تكون كلمة المرور 6 أحرف على الأقل",
+      "confirmPasswordRequired": "يرجى تأكيد كلمة المرور",
+      "passwordsDoNotMatch": "كلمات المرور غير متطابقة"
+    }
+  },
+  "editChild": {
+    "title": "تعديل ملف الطفل الشخصي",
+    "subtitle": "تحديث معلومات وتفضيلات طفلك.",
+    "backToChildren": "العودة إلى الأطفال",
+    "loading": "جاري تحميل معلومات الطفل...",
+    "cancel": "إلغاء",
+    "updating": "جاري التحديث...",
+    "updateChild": "تحديث الطفل",
+    "success": {
+      "title": "تم تحديث الطفل بنجاح! ✅",
+      "description": "تم تحديث ملف {{childName}} الشخصي بنجاح."
+    },
+    "error": {
+      "title": "خطأ في تحديث الطفل"
+    }
   }
 }
