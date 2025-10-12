@@ -255,7 +255,27 @@
     "invalidCostDesc": "يرجى إدخال تكلفة صحيحة (أكبر من 0)",
     "imageRequired": "الصورة مطلوبة",
     "imageRequiredDesc": "يرجى اختيار ملف صورة للمكافأة",
-    "creationFailed": "فشل الإنشاء"
+    "creationFailed": "فشل الإنشاء",
+    "addRewardDescription": "إنشاء عنصر مكافأة جديد للمتجر.",
+    "rewardDetails": "تفاصيل المكافأة",
+    "rewardTitlePlaceholder": "أدخل عنوان المكافأة (مثال: سيارة تحكم عن بعد)",
+    "costPlaceholder": "أدخل التكلفة بالنقاط",
+    "selectCategory": "اختر الفئة",
+    "preview": "معاينة",
+    "rewardPreview": "معاينة المكافأة",
+    "uploaded": "تم الرفع",
+    "uploading": "جاري الرفع...",
+    "createReward": "إنشاء مكافأة",
+    "createRewardSuccessDesc": "تم إضافة \"{{title}}\" إلى المتجر.",
+    "invalidFileType": "نوع ملف غير صحيح",
+    "invalidFileTypeDesc": "يرجى اختيار ملف صورة (JPG، PNG، GIF، إلخ)",
+    "fileTooLarge": "الملف كبير جداً",
+    "fileTooLargeDesc": "يرجى اختيار صورة أصغر من 5 ميجابايت",
+    "noFileSelected": "لم يتم اختيار ملف",
+    "noFileSelectedDesc": "يرجى اختيار ملف صورة أولاً",
+    "imageUploadedDesc": "تم رفع صورتك وهي جاهزة للاستخدام.",
+    "uploadFailed": "فشل الرفع",
+    "uploadingImageDesc": "يرجى الانتظار بينما نرفع صورتك."
   },
   "childOrders": {
     "title": "طلبات مكافآت الأطفال",
@@ -313,6 +333,7 @@
     "social": "الاجتماعي",
     "educational": "التعليمي",
     "entertainment": "الترفيه",
+    "featured": "مميز",
     "all": "جميع المكافآت"
   },
   "roles": {

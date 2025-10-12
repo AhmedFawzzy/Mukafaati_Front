@@ -16,12 +16,20 @@ export interface AuthResponse {
   user: UserResponse;
 }
 
+export interface AuthResponseWrapper {
+  isSuccess: boolean;
+  message: string;
+  arabicMessage: string;
+  data: AuthResponse;
+}
+
 export interface UserResponse {
   id: string;
   firstName: string | null;
   lastName: string | null;
   email: string | null;
   role: string | null;
+  arabicRole: string | null;
   isActive: boolean;
   lastLoginAt: string | null;
   profileImageUrl: string | null;
@@ -470,17 +478,24 @@ class ApiService {
 
   // Auth endpoints
   async login(credentials: LoginRequest): Promise<AuthResponse> {
-    const response = await this.request<AuthResponse>('/api/Auth/login', {
-      method: 'POST',
-      body: JSON.stringify(credentials),
-    });
-    
-    if (response.token) {
-      this.token = response.token;
-      localStorage.setItem('authToken', response.token);
+    try {
+      const response = await this.request<AuthResponse>('/api/Auth/login', {
+        method: 'POST',
+        body: JSON.stringify(credentials),
+      });
+      
+      console.log('Login API response:', response);
+      
+      if (response.token) {
+        this.token = response.token;
+        localStorage.setItem('authToken', response.token);
+      }
+      
+      return response;
+    } catch (error) {
+      console.error('Login API error:', error);
+      throw error;
     }
-    
-    return response;
   }
 
   async register(userData: RegisterRequest): Promise<AuthResponse> {

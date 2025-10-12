@@ -125,7 +125,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
             </div>
             <div className={isRTL ? 'text-right' : 'text-left'}>
               <p className="text-sm font-bold text-gray-800">{user?.name || 'User'}</p>
-              <p className="text-xs text-gray-500">{user?.role || 'User'}</p>
+              <p className="text-xs text-gray-500">{isRTL && user?.arabicRole ? user.arabicRole : (user?.role || 'User')}</p>
             </div>
           </div>
           <Button 
@@ -190,7 +190,7 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
             </div>
             <div className={isRTL ? 'text-right' : 'text-left'}>
               <p className="text-sm font-bold text-gray-800">{user?.name || 'User'}</p>
-              <p className="text-xs text-gray-500">{user?.role || 'User'}</p>
+              <p className="text-xs text-gray-500">{isRTL && user?.arabicRole ? user.arabicRole : (user?.role || 'User')}</p>
             </div>
           </div>
           <Button 

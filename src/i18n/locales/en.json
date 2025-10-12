@@ -255,7 +255,27 @@
     "invalidCostDesc": "Please enter a valid cost (greater than 0)",
     "imageRequired": "Image Required",
     "imageRequiredDesc": "Please select an image file for the reward",
-    "creationFailed": "Creation Failed"
+    "creationFailed": "Creation Failed",
+    "addRewardDescription": "Create a new reward item for the store.",
+    "rewardDetails": "Reward Details",
+    "rewardTitlePlaceholder": "Enter reward title (e.g., Remote Control Car)",
+    "costPlaceholder": "Enter cost in points",
+    "selectCategory": "Select category",
+    "preview": "Preview",
+    "rewardPreview": "Reward preview",
+    "uploaded": "Uploaded",
+    "uploading": "Uploading...",
+    "createReward": "Create Reward",
+    "createRewardSuccessDesc": "\"{{title}}\" has been added to the store.",
+    "invalidFileType": "Invalid File Type",
+    "invalidFileTypeDesc": "Please select an image file (JPG, PNG, GIF, etc.)",
+    "fileTooLarge": "File Too Large",
+    "fileTooLargeDesc": "Please select an image smaller than 5MB",
+    "noFileSelected": "No File Selected",
+    "noFileSelectedDesc": "Please select an image file first",
+    "imageUploadedDesc": "Your image has been uploaded and is ready to use.",
+    "uploadFailed": "Upload Failed",
+    "uploadingImageDesc": "Please wait while we upload your image."
   },
   "childOrders": {
     "title": "Child Reward Orders",
@@ -313,6 +333,7 @@
     "social": "Social",
     "educational": "Educational",
     "entertainment": "Entertainment",
+    "featured": "Featured",
     "all": "All Rewards"
   },
   "roles": {

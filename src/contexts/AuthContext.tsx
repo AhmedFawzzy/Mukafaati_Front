@@ -6,6 +6,7 @@ interface User {
   name: string;
   email: string;
   role: string;
+  arabicRole?: string;
   isActive: boolean;
   profileImageUrl?: string;
   childId?: string | null;
@@ -62,6 +63,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
               name: `${userResponse.firstName || ''} ${userResponse.lastName || ''}`.trim() || 'User',
               email: userResponse.email || '',
               role: userResponse.role || 'Parent',
+              arabicRole: userResponse.arabicRole || undefined,
               isActive: userResponse.isActive,
               profileImageUrl: userResponse.profileImageUrl || undefined,
               childId: userResponse.childId || null,
@@ -121,6 +123,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
           name: `${response.user.firstName || ''} ${response.user.lastName || ''}`.trim() || 'User',
           email: response.user.email || '',
           role: response.user.role || 'Parent',
+          arabicRole: response.user.arabicRole || undefined,
           isActive: response.user.isActive,
           profileImageUrl: response.user.profileImageUrl || undefined,
           childId: response.user.childId || null,
@@ -179,6 +182,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
           name: `${response.user.firstName || ''} ${response.user.lastName || ''}`.trim() || 'User',
           email: response.user.email || '',
           role: response.user.role || 'Parent',
+          arabicRole: response.user.arabicRole || undefined,
           isActive: response.user.isActive,
           profileImageUrl: response.user.profileImageUrl || undefined,
           childId: response.user.childId || null,

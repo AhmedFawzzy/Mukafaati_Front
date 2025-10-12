@@ -43,8 +43,8 @@ const AddReward = () => {
       // Validate file type
       if (!file.type.startsWith('image/')) {
         toast({
-          title: "Invalid File Type",
-          description: "Please select an image file (JPG, PNG, GIF, etc.)",
+          title: t('rewards.invalidFileType'),
+          description: t('rewards.invalidFileTypeDesc'),
           variant: "destructive",
         });
         return;
@@ -53,8 +53,8 @@ const AddReward = () => {
       // Validate file size (max 5MB)
       if (file.size > 5 * 1024 * 1024) {
         toast({
-          title: "File Too Large",
-          description: "Please select an image smaller than 5MB",
+          title: t('rewards.fileTooLarge'),
+          description: t('rewards.fileTooLargeDesc'),
           variant: "destructive",
         });
         return;
@@ -71,8 +71,8 @@ const AddReward = () => {
   const handleUploadImage = async () => {
     if (!selectedFile) {
       toast({
-        title: "No File Selected",
-        description: "Please select an image file first",
+        title: t('rewards.noFileSelected'),
+        description: t('rewards.noFileSelectedDesc'),
         variant: "destructive",
       });
       return;
@@ -87,13 +87,13 @@ const AddReward = () => {
       }));
       
       toast({
-        title: "Image Uploaded Successfully! 🎉",
-        description: "Your image has been uploaded and is ready to use.",
+        title: t('rewards.imageUploaded'),
+        description: t('rewards.imageUploadedDesc'),
       });
     } catch (error) {
       console.error('Image upload failed:', error);
       toast({
-        title: "Upload Failed",
+        title: t('rewards.uploadFailed'),
         description: handleApiError(error),
         variant: "destructive",
       });
@@ -108,8 +108,8 @@ const AddReward = () => {
     // Validation
     if (!formData.title.trim()) {
       toast({
-        title: "Title Required",
-        description: "Please enter a reward title",
+        title: t('rewards.titleRequired'),
+        description: t('rewards.titleRequiredDesc'),
         variant: "destructive",
       });
       return;
@@ -117,8 +117,8 @@ const AddReward = () => {
 
     if (formData.cost <= 0) {
       toast({
-        title: "Invalid Cost",
-        description: "Please enter a valid cost (greater than 0)",
+        title: t('rewards.invalidCost'),
+        description: t('rewards.invalidCostDesc'),
         variant: "destructive",
       });
       return;
@@ -126,8 +126,8 @@ const AddReward = () => {
 
     if (!selectedFile && !formData.image) {
       toast({
-        title: "Image Required",
-        description: "Please select an image file for the reward",
+        title: t('rewards.imageRequired'),
+        description: t('rewards.imageRequiredDesc'),
         variant: "destructive",
       });
       return;
@@ -141,8 +141,8 @@ const AddReward = () => {
       // Upload image first if not already uploaded
       if (selectedFile && !formData.image) {
         toast({
-          title: "Uploading Image...",
-          description: "Please wait while we upload your image.",
+          title: t('rewards.uploadingImage'),
+          description: t('rewards.uploadingImageDesc'),
         });
         
         imageUrl = await rewardsApi.uploadImage(selectedFile);
@@ -161,8 +161,8 @@ const AddReward = () => {
       const newReward = await rewardsApi.create(rewardData);
       
       toast({
-        title: "Reward Created Successfully! 🎉",
-        description: `"${newReward.title}" has been added to the store.`,
+        title: t('rewards.createRewardSuccess'),
+        description: t('rewards.createRewardSuccessDesc', { title: newReward.title }),
       });
       
       // Navigate back to rewards page
@@ -170,7 +170,7 @@ const AddReward = () => {
     } catch (error) {
       console.error('Reward creation failed:', error);
       toast({
-        title: "Creation Failed",
+        title: t('rewards.creationFailed'),
         description: handleApiError(error),
         variant: "destructive",
       });
@@ -184,28 +184,28 @@ const AddReward = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto">
+    <div className=" mx-auto">
       {/* Header */}
       <div className="mb-8">
-        <h2 className="text-4xl font-bold text-gray-900">Add New Reward</h2>
-        <p className="mt-2 text-gray-500">Create a new reward item for the store.</p>
+        <h2 className={`text-4xl font-bold text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`}>{t('rewards.addReward')}</h2>
+        <p className={`mt-2 text-gray-500 ${isRTL ? 'text-right' : 'text-left'}`}>{t('rewards.addRewardDescription')}</p>
       </div>
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle className="text-xl font-bold text-gray-900">Reward Details</CardTitle>
+          <CardTitle className={`text-xl font-bold text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`}>{t('rewards.rewardDetails')}</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Title */}
             <div className="space-y-2">
-              <Label htmlFor="title" className="text-sm font-medium text-gray-700">
-                Reward Title *
+              <Label htmlFor="title" className={`text-sm font-medium text-gray-700 ${isRTL ? 'text-right' : 'text-left'}`}>
+                {t('rewards.rewardTitle')} *
               </Label>
               <Input
                 id="title"
                 type="text"
-                placeholder="Enter reward title (e.g., Remote Control Car)"
+                placeholder={t('rewards.rewardTitlePlaceholder')}
                 value={formData.title}
                 onChange={(e) => handleInputChange('title', e.target.value)}
                 className="w-full"
@@ -215,13 +215,13 @@ const AddReward = () => {
 
             {/* Cost */}
             <div className="space-y-2">
-              <Label htmlFor="cost" className="text-sm font-medium text-gray-700">
-                Cost (Points) *
+              <Label htmlFor="cost" className={`text-sm font-medium text-gray-700 ${isRTL ? 'text-right' : 'text-left'}`}>
+                {t('rewards.cost')} *
               </Label>
               <Input
                 id="cost"
                 type="number"
-                placeholder="Enter cost in points"
+                placeholder={t('rewards.costPlaceholder')}
                 value={formData.cost || ''}
                 onChange={(e) => handleInputChange('cost', parseInt(e.target.value) || 0)}
                 className="w-full"
@@ -232,24 +232,24 @@ const AddReward = () => {
 
             {/* Category */}
             <div className="space-y-2">
-              <Label htmlFor="category" className="text-sm font-medium text-gray-700">
-                Category *
+              <Label htmlFor="category" className={`text-sm font-medium text-gray-700 ${isRTL ? 'text-right' : 'text-left'}`}>
+                {t('rewards.category')} *
               </Label>
               <Select value={formData.category} onValueChange={(value) => handleInputChange('category', value)}>
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select category" />
+                  <SelectValue placeholder={t('rewards.selectCategory')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="featured">Featured</SelectItem>
-                  <SelectItem value="all">All Rewards</SelectItem>
+                  <SelectItem value="featured">{t('categories.featured')}</SelectItem>
+                  <SelectItem value="all">{t('categories.all')}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             {/* Image Upload */}
             <div className="space-y-4">
-              <Label className="text-sm font-medium text-gray-700">
-                Reward Image *
+              <Label className={`text-sm font-medium text-gray-700 ${isRTL ? 'text-right' : 'text-left'}`}>
+                {t('rewards.image')} *
               </Label>
               
               {/* File Input */}
@@ -271,28 +271,28 @@ const AddReward = () => {
                       {isUploading ? (
                         <>
                           <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                          Uploading...
+                          {t('rewards.uploading')}
                         </>
                       ) : formData.image ? (
                         <>
                           <span className="material-symbols-outlined mr-2">check</span>
-                          Uploaded
+                          {t('rewards.uploaded')}
                         </>
                       ) : (
                         <>
                           <span className="material-symbols-outlined mr-2">cloud_upload</span>
-                          Upload Now (Optional)
+                          {t('rewards.uploadNow')}
                         </>
                       )}
                     </Button>
                     {formData.image && (
                       <span className="text-sm text-green-600 font-medium">
-                        ✓ Image uploaded successfully
+                        ✓ {t('rewards.imageUploaded')}
                       </span>
                     )}
                     {selectedFile && !formData.image && (
                       <span className="text-sm text-blue-600 font-medium">
-                        ✓ Image selected - will be uploaded when you create the reward
+                        ✓ {t('rewards.imageSelected')}
                       </span>
                     )}
                   </div>
@@ -302,11 +302,11 @@ const AddReward = () => {
               {/* Image Preview */}
               {(previewUrl || formData.image) && (
                 <div className="space-y-2">
-                  <Label className="text-sm font-medium text-gray-700">Preview</Label>
+                  <Label className={`text-sm font-medium text-gray-700 ${isRTL ? 'text-right' : 'text-left'}`}>{t('rewards.preview')}</Label>
                   <div className="relative w-32 h-32 border-2 border-gray-200 rounded-lg overflow-hidden">
                     <img
                       src={formData.image || previewUrl}
-                      alt="Reward preview"
+                      alt={t('rewards.rewardPreview')}
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -315,7 +315,7 @@ const AddReward = () => {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex gap-4 pt-6">
+            <div className={`flex gap-4 pt-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
               <Button
                 type="button"
                 variant="outline"
@@ -323,7 +323,7 @@ const AddReward = () => {
                 className="flex-1"
                 disabled={isSubmitting}
               >
-                Cancel
+                {t('common.cancel')}
               </Button>
               <Button
                 type="submit"
@@ -333,12 +333,12 @@ const AddReward = () => {
                 {isSubmitting ? (
                   <>
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                    {selectedFile && !formData.image ? 'Uploading & Creating...' : 'Creating...'}
+                    {selectedFile && !formData.image ? t('rewards.uploadingCreating') : t('rewards.creating')}
                   </>
                 ) : (
                   <>
                     <span className="material-symbols-outlined mr-2">add</span>
-                    Create Reward
+                    {t('rewards.createReward')}
                   </>
                 )}
               </Button>
