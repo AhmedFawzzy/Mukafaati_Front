@@ -15,6 +15,7 @@ export default {
     extend: {
       fontFamily: {
         'be-vietnam': ['"Be Vietnam Pro"', 'sans-serif'],
+        'arabic': ['"Noto Sans Arabic"', '"Be Vietnam Pro"', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -115,5 +116,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [require("tailwindcss-animate"), require("tailwindcss-rtl")],
 } satisfies Config;

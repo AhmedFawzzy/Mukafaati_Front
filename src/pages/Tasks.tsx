@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { apiService, TaskListDto, TaskStatus, FileType, handleApiError } from "@/services/api";
 import { useToast } from "@/hooks/use-toast";
 import TaskCreationChoiceModal from "@/components/modals/TaskCreationChoiceModal";
@@ -19,6 +21,8 @@ interface Task extends TaskListDto {
 const Tasks = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const { t } = useTranslation();
+  const { isRTL } = useLanguage();
   const { toast } = useToast();
   const [tasks, setTasks] = useState<Task[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -267,7 +271,7 @@ const Tasks = () => {
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-center h-64">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500"></div>
-          <span className="ml-3 text-gray-600">Loading tasks...</span>
+          <span className="ml-3 text-gray-600">{t('common.loading')}</span>
         </div>
       </div>
     );
@@ -280,22 +284,24 @@ const Tasks = () => {
       month: 'long', 
       day: 'numeric' 
     };
-    return today.toLocaleDateString('en-US', options);
+    // Use Arabic locale for Arabic language, English for others
+    const locale = isRTL ? 'ar-SA' : 'en-US';
+    return today.toLocaleDateString(locale, options);
   };
 
   return (
     <div className="max-w-4xl mx-auto">
         {/* Header Section */}
         <div className="mb-6 sm:mb-8">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
+          <div className={`flex flex-col sm:flex-row sm:items-center gap-4 ${isRTL ? 'sm:justify-between' : 'sm:justify-between'}`}>
+            <div className={isRTL ? 'text-right' : 'text-left'}>
               <h2 className="text-xl sm:text-xl lg:text-2xl font-bold text-gray-900">
-                {user?.role === 'Parent' ? `Welcome back, ${user?.name || 'Parent'}!` : `Good Morning, ${user?.name || 'Alex'}!`}
+                {user?.role === 'Parent' ? `${t('dashboard.welcome')}, ${user?.name || t('roles.parent')}!` : `${t('dashboard.welcome')}, ${user?.name || 'Alex'}!`}
               </h2>
               <p className="text-gray-500 mt-1 text-sm sm:text-sm">
                 {user?.role === 'Parent' 
-                  ? 'Monitor and manage your children\'s tasks and progress.' 
-                  : 'Complete your tasks to earn amazing rewards. You can do it!'
+                  ? t('tasks.parentDescription')
+                  : t('tasks.childDescription')
                 }
               </p>
             </div>
@@ -304,9 +310,9 @@ const Tasks = () => {
                 onClick={() => setIsChoiceModalOpen(true)}
                 className="flex items-center gap-2 px-4 py-2 sm:px-4 sm:py-3 bg-primary-500 text-white rounded-lg font-medium hover:bg-primary-600 transition-colors shadow-sm"
               >
-                <span className="material-symbols-outlined text-sm">add</span>
-                <span className="hidden text-base sm:inline">Create New Task</span>
-                <span className="text-base sm:hidden">Create Task</span>
+                <span className={`material-symbols-outlined text-sm ${isRTL ? 'ml-2' : 'mr-2'}`}>add</span>
+                <span className="hidden text-base sm:inline">{t('tasks.createTask')}</span>
+                <span className="text-base sm:hidden">{t('tasks.createTask')}</span>
               </button>
             )}
           </div>
@@ -314,15 +320,15 @@ const Tasks = () => {
 
         {/* Daily Tasks Section */}
         <div className="mb-8 sm:mb-10">
-          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-4 gap-2">
-            <h3 className="text-lg sm:text-lg font-bold text-gray-900">
-              {user?.role === 'Parent' ? 'Daily Tasks (All Children)' : 'Daily Tasks'}
+          <div className={`flex flex-col sm:flex-row sm:justify-between sm:items-center mb-4 gap-2 ${isRTL ? 'sm:flex-row-reverse' : ''}`}>
+            <h3 className={`text-lg sm:text-lg font-bold text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`}>
+              {user?.role === 'Parent' ? t('tasks.dailyTasksParent') : t('tasks.dailyTasks')}
             </h3>
-            <div className="flex items-center gap-2 text-gray-500 text-sm sm:text-sm">
+            <div className={`flex items-center gap-2 text-gray-500 text-sm sm:text-sm ${isRTL ? 'flex-row-reverse' : ''}`}>
               <span className="material-symbols-outlined text-sm sm:text-sm">
                 calendar_today
               </span>
-              <span>Today, {getCurrentDate()}</span>
+              <span>{t('tasks.today')}, {getCurrentDate()}</span>
             </div>
           </div>
 
@@ -347,11 +353,13 @@ const Tasks = () => {
                 <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="material-symbols-outlined text-gray-400 text-2xl">check_circle</span>
                 </div>
-                <h4 className="text-lg font-medium text-gray-900 mb-2">No daily tasks!</h4>
-                <p className="text-gray-500 text-sm">
+                <h4 className={`text-lg font-medium text-gray-900 mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>
+                  {t('tasks.noDailyTasks')}
+                </h4>
+                <p className={`text-gray-500 text-sm ${isRTL ? 'text-right' : 'text-left'}`}>
                   {user?.role === 'Parent' 
-                    ? 'No daily tasks assigned to your children yet.' 
-                    : 'All caught up for today. Great job!'
+                    ? t('tasks.noDailyTasksParent') 
+                    : t('tasks.noDailyTasksChild')
                   }
                 </p>
               </div>
@@ -361,8 +369,8 @@ const Tasks = () => {
 
         {/* Monthly Challenges Section */}
         <div>
-          <h3 className="text-lg sm:text-lg font-bold text-gray-900 mb-4">
-            {user?.role === 'Parent' ? 'Monthly Challenges (All Children)' : 'Monthly Challenges'}
+          <h3 className={`text-lg sm:text-lg font-bold text-gray-900 mb-4 ${isRTL ? 'text-right' : 'text-left'}`}>
+            {user?.role === 'Parent' ? t('tasks.monthlyChallengesParent') : t('tasks.monthlyChallenges')}
           </h3>
           <div className="space-y-3 sm:space-y-4">
             {monthlyTasks.length > 0 ? (
@@ -385,11 +393,13 @@ const Tasks = () => {
                 <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="material-symbols-outlined text-gray-400 text-2xl">emoji_events</span>
                 </div>
-                <h4 className="text-lg font-medium text-gray-900 mb-2">No monthly challenges!</h4>
-                <p className="text-gray-500 text-sm">
+                <h4 className={`text-lg font-medium text-gray-900 mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>
+                  {t('tasks.noMonthlyChallenges')}
+                </h4>
+                <p className={`text-gray-500 text-sm ${isRTL ? 'text-right' : 'text-left'}`}>
                   {user?.role === 'Parent' 
-                    ? 'No monthly challenges assigned to your children yet.' 
-                    : 'No long-term challenges assigned yet.'
+                    ? t('tasks.noMonthlyChallengesParent') 
+                    : t('tasks.noMonthlyChallengesChild')
                   }
                 </p>
               </div>
@@ -400,8 +410,8 @@ const Tasks = () => {
         {/* Approved Tasks Section */}
         {user?.role === 'Parent' && (
           <div className="mt-8 sm:mt-10">
-            <h3 className="text-lg sm:text-lg font-bold text-gray-900 mb-4">
-              Approved Tasks
+            <h3 className={`text-lg sm:text-lg font-bold text-gray-900 mb-4 ${isRTL ? 'text-right' : 'text-left'}`}>
+              {t('tasks.approvedTasks')}
             </h3>
             <div className="space-y-3 sm:space-y-4">
               {approvedTasks.length > 0 ? (
@@ -419,9 +429,11 @@ const Tasks = () => {
                   <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <span className="material-symbols-outlined text-gray-400 text-2xl">check_circle</span>
                   </div>
-                  <h4 className="text-lg font-medium text-gray-900 mb-2">No approved tasks yet!</h4>
-                  <p className="text-gray-500 text-sm">
-                    Approved tasks will appear here once you review and approve completed tasks.
+                  <h4 className={`text-lg font-medium text-gray-900 mb-2 ${isRTL ? 'text-right' : 'text-left'}`}>
+                    {t('tasks.noApprovedTasks')}
+                  </h4>
+                  <p className={`text-gray-500 text-sm ${isRTL ? 'text-right' : 'text-left'}`}>
+                    {t('tasks.noApprovedTasksDescription')}
                   </p>
                 </div>
               )}

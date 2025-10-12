@@ -1,16 +1,26 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/AuthContext";
 import { useBalance } from "@/contexts/BalanceContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { rewardsApi, redemptionApi, RewardDto, handleApiError } from "@/services/api";
+import { LanguageTest } from "@/components/LanguageTest";
 
 const Rewards = () => {
   const navigate = useNavigate();
+  const { t, i18n } = useTranslation();
   const { user } = useAuth();
   const { balance, spendBalance } = useBalance();
+  const { isRTL } = useLanguage();
   const { toast } = useToast();
+  
+  // Debug logging
+  console.log('Rewards component - Current language:', i18n.language);
+  console.log('Rewards component - isRTL:', isRTL);
+  console.log('Rewards component - Translated title:', t('rewards.title'));
   const [rewards, setRewards] = useState<RewardDto[]>([]);
   const [featuredRewards, setFeaturedRewards] = useState<RewardDto[]>([]);
   const [allRewards, setAllRewards] = useState<RewardDto[]>([]);
@@ -211,7 +221,7 @@ const Rewards = () => {
         <div className="flex items-center justify-center min-h-[400px]">
           <div className="flex flex-col items-center space-y-4">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
-            <p className="text-gray-600">Loading rewards...</p>
+            <p className="text-gray-600">{t('common.loading')}</p>
           </div>
         </div>
       </div>
@@ -220,14 +230,16 @@ const Rewards = () => {
 
   return (
     <div className="max-w-7xl mx-auto">
+        {/* Debug Component - Remove after testing */}
+        
         {/* Header Section */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
+        <div className={`flex flex-col sm:flex-row sm:items-center gap-4 ${isRTL ? 'sm:justify-between' : 'sm:justify-between'}`}>
+          <div className={isRTL ? 'text-right' : 'text-left'}>
             <h2 className="text-4xl font-bold tracking-tighter text-primary-900">
-              Reward Store
+              {t('rewards.title')}
             </h2>
             <p className="mt-1 text-base text-gray-600">
-              Browse and redeem your hard-earned rewards!
+              {t('rewards.subtitle')}
             </p>
           </div>
           
@@ -237,15 +249,17 @@ const Rewards = () => {
               onClick={() => navigate('/rewards/add')}
               className="bg-primary-500 hover:bg-primary-600 text-white"
             >
-              <span className="material-symbols-outlined mr-2">add</span>
-              Add Reward
+              <span className={`material-symbols-outlined ${isRTL ? 'ml-2' : 'mr-2'}`}>add</span>
+              {t('rewards.addReward')}
             </Button>
           )}
         </div>
 
         {/* Featured Rewards Section */}
         <section className="mt-12">
-          <h3 className="text-2xl font-bold tracking-tight">Featured Rewards</h3>
+          <h3 className={`text-2xl font-bold tracking-tight ${isRTL ? 'text-right' : 'text-left'}`}>
+            {t('rewards.featuredRewards')}
+          </h3>
           <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {displayFeaturedRewards.map((reward) => (
               <FeaturedRewardCard 
@@ -261,7 +275,9 @@ const Rewards = () => {
 
         {/* All Rewards Section */}
         <section className="mt-12">
-          <h3 className="text-2xl font-bold tracking-tight">All Rewards</h3>
+          <h3 className={`text-2xl font-bold tracking-tight ${isRTL ? 'text-right' : 'text-left'}`}>
+            {t('rewards.allRewards')}
+          </h3>
           <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
             {displayAllRewards.map((reward) => (
               <RewardCard 
@@ -287,6 +303,9 @@ interface RewardCardProps {
 }
 
 const FeaturedRewardCard = ({ reward, onRedeem, canAfford, userRole }: RewardCardProps) => {
+  const { t } = useTranslation();
+  const { isRTL } = useLanguage();
+  
   return (
     <div className="group relative overflow-hidden rounded-2xl bg-white shadow-md transition-all hover:-translate-y-1 hover:shadow-xl">
       <div 
@@ -294,13 +313,15 @@ const FeaturedRewardCard = ({ reward, onRedeem, canAfford, userRole }: RewardCar
         style={{ backgroundImage: `url("${reward.image}")` }}
       />
       <div className="p-4">
-        <h4 className="font-bold">{reward.title}</h4>
-        <p className="text-sm text-gray-600">Cost: {reward.cost} Points</p>
+        <h4 className={`font-bold ${isRTL ? 'text-right' : 'text-left'}`}>{reward.title}</h4>
+        <p className={`text-sm text-gray-600 ${isRTL ? 'text-right' : 'text-left'}`}>
+          {t('rewards.cost')}: {reward.cost} {t('common.points')}
+        </p>
         {userRole === 'Child' && (
           <button 
             onClick={() => onRedeem(reward)}
             disabled={!canAfford}
-            className={`absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full text-white opacity-0 transition-opacity group-hover:opacity-100 ${
+            className={`absolute ${isRTL ? 'bottom-4 left-4' : 'bottom-4 right-4'} flex h-10 w-10 items-center justify-center rounded-full text-white opacity-0 transition-opacity group-hover:opacity-100 ${
               canAfford 
                 ? 'bg-primary-500 hover:bg-primary-600' 
                 : 'bg-gray-400 cursor-not-allowed'
@@ -316,6 +337,9 @@ const FeaturedRewardCard = ({ reward, onRedeem, canAfford, userRole }: RewardCar
 
 // Regular Reward Card Component  
 const RewardCard = ({ reward, onRedeem, canAfford, userRole }: RewardCardProps) => {
+  const { t } = useTranslation();
+  const { isRTL } = useLanguage();
+  
   return (
     <div className="group relative">
       <div className="aspect-square w-full overflow-hidden rounded-2xl bg-white shadow-md transition-shadow group-hover:shadow-xl">
@@ -325,8 +349,10 @@ const RewardCard = ({ reward, onRedeem, canAfford, userRole }: RewardCardProps) 
         />
       </div>
       <div className="mt-2">
-        <h4 className="font-semibold">{reward.title}</h4>
-        <p className="text-sm text-gray-600">{reward.cost} Points</p>
+        <h4 className={`font-semibold ${isRTL ? 'text-right' : 'text-left'}`}>{reward.title}</h4>
+        <p className={`text-sm text-gray-600 ${isRTL ? 'text-right' : 'text-left'}`}>
+          {reward.cost} {t('common.points')}
+        </p>
       </div>
       {userRole === 'Child' && (
         <button 
@@ -338,7 +364,7 @@ const RewardCard = ({ reward, onRedeem, canAfford, userRole }: RewardCardProps) 
               : 'bg-gray-400 cursor-not-allowed'
           }`}
         >
-          Redeem
+          {t('rewards.redeem')}
         </button>
       )}
     </div>

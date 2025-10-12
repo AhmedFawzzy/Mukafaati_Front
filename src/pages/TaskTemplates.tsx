@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { apiService, TaskTemplateListDto, TaskPriority, handleApiError } from "@/services/api";
 import { useToast } from "@/hooks/use-toast";
 
@@ -8,6 +10,8 @@ const TaskTemplates = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { t } = useTranslation();
+  const { isRTL } = useLanguage();
   const [templates, setTemplates] = useState<TaskTemplateListDto[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -30,7 +34,7 @@ const TaskTemplates = () => {
       } catch (error) {
         console.error('Error loading templates:', error);
         toast({
-          title: "Error Loading Templates",
+          title: t('templates.errors.loading'),
           description: handleApiError(error),
           variant: "destructive",
         });
@@ -53,16 +57,18 @@ const TaskTemplates = () => {
 
   const getPriorityLabel = (priority: number): string => {
     switch (priority) {
-      case 0: return 'Normal';
-      case 1: return 'High';
-      case 2: return 'Urgent';
-      default: return 'Unknown';
+      case 0: return t('tasks.priority.normal');
+      case 1: return t('tasks.priority.high');
+      case 2: return t('tasks.priority.urgent');
+      default: return t('tasks.priority.unknown');
     }
   };
 
   const formatDate = (dateString: string): string => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
+    // Use Arabic locale for Arabic language, English for others
+    const locale = isRTL ? 'ar-SA' : 'en-US';
+    return date.toLocaleDateString(locale, {
       year: 'numeric',
       month: 'short',
       day: 'numeric'
@@ -94,7 +100,7 @@ const TaskTemplates = () => {
       <div className="max-w-6xl mx-auto">
         <div className="flex items-center justify-center h-64">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500"></div>
-          <span className="ml-3 text-gray-600">Loading templates...</span>
+          <span className="ml-3 text-gray-600">{t('templates.loading')}</span>
         </div>
       </div>
     );
@@ -107,10 +113,10 @@ const TaskTemplates = () => {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 className="text-xl sm:text-xl lg:text-2xl font-bold text-gray-900">
-              Task Templates
+              {t('templates.title')}
             </h2>
             <p className="text-gray-500 mt-1 text-sm sm:text-sm">
-              Create and manage reusable task templates for quick assignment.
+              {t('templates.subtitle')}
             </p>
           </div>
           <button
@@ -118,8 +124,8 @@ const TaskTemplates = () => {
             className="flex items-center gap-2 px-4 py-2 sm:px-4 sm:py-3 bg-primary-500 text-white rounded-lg font-medium hover:bg-primary-600 transition-colors shadow-sm"
           >
             <span className="material-symbols-outlined text-sm">add</span>
-            <span className="hidden text-base sm:inline">Create Template</span>
-            <span className="text-base sm:hidden">Create</span>
+            <span className="hidden text-base sm:inline">{t('templates.createTemplate')}</span>
+            <span className="text-base sm:hidden">{t('templates.create')}</span>
           </button>
         </div>
       </div>
@@ -137,10 +143,10 @@ const TaskTemplates = () => {
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1">
                     <h3 className="text-lg font-semibold text-gray-900 mb-1">
-                      {template.name || 'Untitled Template'}
+                      {template.name || t('templates.untitled')}
                     </h3>
                     <p className="text-sm text-gray-500">
-                      {template.categoryName || 'No Category'}
+                      {template.categoryName || t('templates.noCategory')}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -160,17 +166,17 @@ const TaskTemplates = () => {
                 {/* Template Details */}
                 <div className="space-y-2 mb-4">
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-500">Reward Points:</span>
+                    <span className="text-gray-500">{t('templates.rewardPoints')}:</span>
                     <span className="font-medium text-green-600">+{template.defaultRewardPoints}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-500">Penalty Points:</span>
+                    <span className="text-gray-500">{t('templates.penaltyPoints')}:</span>
                     <span className="font-medium text-red-600">-{template.defaultPenaltyPoints}</span>
                   </div>
                   {template.estimatedDurationMinutes && (
                     <div className="flex justify-between text-sm">
-                      <span className="text-gray-500">Duration:</span>
-                      <span className="font-medium">{template.estimatedDurationMinutes} min</span>
+                      <span className="text-gray-500">{t('templates.duration')}:</span>
+                      <span className="font-medium">{template.estimatedDurationMinutes} {t('templates.minutes')}</span>
                     </div>
                   )}
                 </div>
@@ -180,13 +186,13 @@ const TaskTemplates = () => {
                   {template.requiresApproval && (
                     <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-blue-100 text-blue-800">
                       <span className="material-symbols-outlined text-xs mr-1">verified</span>
-                      Approval Required
+                      {t('templates.approvalRequired')}
                     </span>
                   )}
                   {template.requiresFileUpload && (
                     <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-purple-100 text-purple-800">
                       <span className="material-symbols-outlined text-xs mr-1">attach_file</span>
-                      File Upload
+                      {t('templates.fileUpload')}
                     </span>
                   )}
                 </div>
@@ -194,14 +200,14 @@ const TaskTemplates = () => {
                 {/* Template Actions */}
                 <div className="flex items-center justify-between pt-4 border-t border-gray-100">
                   <div className="text-xs text-gray-500">
-                    Created {formatDate(template.createdAt)}
+                    {t('templates.created')} {formatDate(template.createdAt)}
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => handleUseTemplate(template.id)}
                       className="px-3 py-1.5 text-xs font-medium text-primary-600 hover:text-primary-700 hover:bg-primary-50 rounded-md transition-colors"
                     >
-                      Use Template
+                      {t('templates.useTemplate')}
                     </button>
                     <button
                       onClick={() => handleEditTemplate(template.id)}
@@ -226,16 +232,16 @@ const TaskTemplates = () => {
           <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <span className="material-symbols-outlined text-gray-400 text-2xl">content_copy</span>
           </div>
-          <h3 className="text-lg font-medium text-gray-900 mb-2">No templates yet</h3>
+          <h3 className="text-lg font-medium text-gray-900 mb-2">{t('templates.empty.title')}</h3>
           <p className="text-gray-500 text-sm mb-6">
-            Create your first task template to get started with reusable task structures.
+            {t('templates.empty.description')}
           </p>
           <button
             onClick={handleCreateTemplate}
             className="inline-flex items-center gap-2 px-4 py-2 bg-primary-500 text-white rounded-lg font-medium hover:bg-primary-600 transition-colors"
           >
             <span className="material-symbols-outlined text-sm">add</span>
-            Create Your First Template
+            {t('templates.empty.createFirst')}
           </button>
         </div>
       )}

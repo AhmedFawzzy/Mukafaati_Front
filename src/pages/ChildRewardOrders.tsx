@@ -1,11 +1,15 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { rewardsApi, ParentChildrenRewardOrdersDto, ChildRewardOrderDto, RewardRedemptionDto, RewardPurchaseDto, RewardDto, handleApiError } from "@/services/api";
 
 const ChildRewardOrders = () => {
   const { user } = useAuth();
+  const { t } = useTranslation();
+  const { isRTL } = useLanguage();
   const [ordersData, setOrdersData] = useState<ParentChildrenRewardOrdersDto | null>(null);
   const [rewardsData, setRewardsData] = useState<RewardDto[]>([]);
   const [loading, setLoading] = useState(true);
@@ -41,7 +45,9 @@ const ChildRewardOrders = () => {
   }, []);
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    // Use Arabic locale for Arabic language, English for others
+    const locale = isRTL ? 'ar-SA' : 'en-US';
+    return new Date(dateString).toLocaleDateString(locale, {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -85,7 +91,7 @@ const ChildRewardOrders = () => {
         <div className="flex items-center justify-center min-h-[400px]">
           <div className="flex flex-col items-center space-y-4">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
-            <p className="text-gray-600">Loading child reward orders...</p>
+            <p className="text-gray-600">{t('childOrders.loading')}</p>
           </div>
         </div>
       </div>
@@ -98,13 +104,13 @@ const ChildRewardOrders = () => {
         <div className="flex items-center justify-center min-h-[400px]">
           <div className="flex flex-col items-center space-y-4">
             <div className="text-red-500 text-6xl">⚠️</div>
-            <h3 className="text-xl font-semibold text-gray-900">Error Loading Orders</h3>
+            <h3 className="text-xl font-semibold text-gray-900">{t('childOrders.error.title')}</h3>
             <p className="text-gray-600 text-center max-w-md">{error}</p>
             <button 
               onClick={() => window.location.reload()} 
               className="px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600"
             >
-              Try Again
+              {t('childOrders.error.tryAgain')}
             </button>
           </div>
         </div>
@@ -118,8 +124,8 @@ const ChildRewardOrders = () => {
         <div className="flex items-center justify-center min-h-[400px]">
           <div className="flex flex-col items-center space-y-4">
             <div className="text-gray-400 text-6xl">📦</div>
-            <h3 className="text-xl font-semibold text-gray-900">No Orders Found</h3>
-            <p className="text-gray-600">No child reward orders available at this time.</p>
+            <h3 className="text-xl font-semibold text-gray-900">{t('childOrders.empty.title')}</h3>
+            <p className="text-gray-600">{t('childOrders.empty.description')}</p>
           </div>
         </div>
       </div>
@@ -130,36 +136,48 @@ const ChildRewardOrders = () => {
     <div className="max-w-7xl mx-auto">
       {/* Header Section */}
       <div className="mb-8">
-        <h2 className="text-4xl font-bold text-gray-900">Child Reward Orders</h2>
-        <p className="mt-2 text-gray-500">Monitor your children's reward redemptions and purchases.</p>
+        <h2 className="text-4xl font-bold text-gray-900">
+          {t('childOrders.title')}
+        </h2>
+        <p className="mt-2 text-gray-500">
+          {t('childOrders.subtitle')}
+        </p>
       </div>
 
       {/* Summary Cards */}
       <div className="mb-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <Card className="bg-primary-500 text-white shadow-lg border-0">
           <CardContent className="p-6">
-            <p className="text-lg font-medium">Total Children</p>
+            <p className="text-lg font-medium">
+              {t('childOrders.summary.totalChildren')}
+            </p>
             <p className="text-3xl font-bold tracking-tight">{ordersData.totalChildren}</p>
           </CardContent>
         </Card>
 
         <Card className="shadow-md">
           <CardContent className="p-4 flex flex-col items-center justify-center">
-            <p className="text-sm font-medium text-gray-500">Total Redemptions</p>
+            <p className="text-sm font-medium text-gray-500">
+              {t('childOrders.summary.totalRedemptions')}
+            </p>
             <p className="text-2xl font-bold text-blue-600">{ordersData.totalRedemptions}</p>
           </CardContent>
         </Card>
 
         <Card className="shadow-md">
           <CardContent className="p-4 flex flex-col items-center justify-center">
-            <p className="text-sm font-medium text-gray-500">Total Points Spent</p>
+            <p className="text-sm font-medium text-gray-500">
+              {t('childOrders.summary.totalPointsSpent')}
+            </p>
             <p className="text-2xl font-bold text-orange-600">{formatPoints(ordersData.totalPointsSpent)}</p>
           </CardContent>
         </Card>
 
         <Card className="shadow-md">
           <CardContent className="p-4 flex flex-col items-center justify-center">
-            <p className="text-sm font-medium text-gray-500">Pending Orders</p>
+            <p className="text-sm font-medium text-gray-500">
+              {t('childOrders.summary.pendingOrders')}
+            </p>
             <p className="text-2xl font-bold text-yellow-600">{ordersData.totalPendingRedemptions}</p>
           </CardContent>
         </Card>
@@ -176,7 +194,7 @@ const ChildRewardOrders = () => {
                     {child.childProfileImage ? (
                       <img 
                         src={child.childProfileImage} 
-                        alt={child.childName || 'Child'} 
+                        alt={child.childName || t('childOrders.child')} 
                         className="h-12 w-12 rounded-full object-cover"
                       />
                     ) : (
@@ -185,18 +203,18 @@ const ChildRewardOrders = () => {
                   </div>
                   <div>
                     <CardTitle className="text-xl font-bold text-gray-900">
-                      {child.childName || 'Unnamed Child'}
+                      {child.childName || t('childOrders.unnamedChild')}
                     </CardTitle>
                     <div className="flex gap-4 mt-2">
                       <Badge variant="outline" className="text-blue-600 border-blue-200">
-                        {child.totalRedemptions} Redemptions
+                        {child.totalRedemptions} {t('childOrders.redemptions')}
                       </Badge>
                       <Badge variant="outline" className="text-orange-600 border-orange-200">
-                        {formatPoints(child.totalPointsSpent)} Spent
+                        {formatPoints(child.totalPointsSpent)} {t('childOrders.spent')}
                       </Badge>
                       {child.pendingRedemptions > 0 && (
                         <Badge variant="outline" className="text-yellow-600 border-yellow-200">
-                          {child.pendingRedemptions} Pending
+                          {child.pendingRedemptions} {t('childOrders.pending')}
                         </Badge>
                       )}
                     </div>
@@ -207,7 +225,9 @@ const ChildRewardOrders = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {/* Recent Redemptions */}
                   <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-4">Recent Redemptions</h4>
+                    <h4 className="text-lg font-semibold text-gray-900 mb-4">
+                      {t('childOrders.recentRedemptions')}
+                    </h4>
                     {child.recentRedemptions && child.recentRedemptions.length > 0 ? (
                       <div className="space-y-3">
                         {child.recentRedemptions.slice(0, 5).map((redemption: RewardRedemptionDto) => {
@@ -219,7 +239,7 @@ const ChildRewardOrders = () => {
                                 {reward?.image ? (
                                   <img 
                                     src={reward.image} 
-                                    alt={reward.title || 'Reward'} 
+                                    alt={reward.title || t('childOrders.reward')} 
                                     className="h-12 w-12 rounded-lg object-cover"
                                   />
                                 ) : (
@@ -232,11 +252,15 @@ const ChildRewardOrders = () => {
                               {/* Reward Details */}
                               <div className="flex-1 min-w-0">
                                 <p className="font-medium text-gray-900 truncate">
-                                  {reward?.title || `Reward #${redemption.rewardId.slice(0, 8)}`}
+                                  {reward?.title || `${t('childOrders.reward')} #${redemption.rewardId.slice(0, 8)}`}
                                 </p>
-                                <p className="text-sm text-gray-500">{formatDate(redemption.redeemedAt)}</p>
+                                <p className="text-sm text-gray-500">
+                                  {formatDate(redemption.redeemedAt)}
+                                </p>
                                 {reward && (
-                                  <p className="text-xs text-gray-400 mt-1">Category: {reward.category}</p>
+                                  <p className="text-xs text-gray-400 mt-1">
+                                    {t('childOrders.category')}: {reward.category}
+                                  </p>
                                 )}
                               </div>
                               
@@ -252,13 +276,17 @@ const ChildRewardOrders = () => {
                         })}
                       </div>
                     ) : (
-                      <p className="text-gray-500 text-center py-4">No recent redemptions</p>
+                      <p className="text-gray-500 text-center py-4">
+                        {t('childOrders.noRecentRedemptions')}
+                      </p>
                     )}
                   </div>
 
                   {/* Recent Purchases */}
                   <div>
-                    <h4 className="text-lg font-semibold text-gray-900 mb-4">Recent Purchases</h4>
+                    <h4 className="text-lg font-semibold text-gray-900 mb-4">
+                      {t('childOrders.recentPurchases')}
+                    </h4>
                     {child.recentPurchases && child.recentPurchases.length > 0 ? (
                       <div className="space-y-3">
                         {child.recentPurchases.slice(0, 5).map((purchase: RewardPurchaseDto) => {
@@ -270,7 +298,7 @@ const ChildRewardOrders = () => {
                                 {reward?.image ? (
                                   <img 
                                     src={reward.image} 
-                                    alt={reward.title || 'Reward'} 
+                                    alt={reward.title || t('childOrders.reward')} 
                                     className="h-12 w-12 rounded-lg object-cover"
                                   />
                                 ) : (
@@ -283,11 +311,15 @@ const ChildRewardOrders = () => {
                               {/* Reward Details */}
                               <div className="flex-1 min-w-0">
                                 <p className="font-medium text-gray-900 truncate">
-                                  {reward?.title || `Item #${purchase.rewardItemId.slice(0, 8)}`}
+                                  {reward?.title || `${t('childOrders.item')} #${purchase.rewardItemId.slice(0, 8)}`}
                                 </p>
-                                <p className="text-sm text-gray-500">{formatDate(purchase.purchaseDate)}</p>
+                                <p className="text-sm text-gray-500">
+                                  {formatDate(purchase.purchaseDate)}
+                                </p>
                                 {reward && (
-                                  <p className="text-xs text-gray-400 mt-1">Category: {reward.category}</p>
+                                  <p className="text-xs text-gray-400 mt-1">
+                                    {t('childOrders.category')}: {reward.category}
+                                  </p>
                                 )}
                               </div>
                               
@@ -303,7 +335,9 @@ const ChildRewardOrders = () => {
                         })}
                       </div>
                     ) : (
-                      <p className="text-gray-500 text-center py-4">No recent purchases</p>
+                      <p className="text-gray-500 text-center py-4">
+                        {t('childOrders.noRecentPurchases')}
+                      </p>
                     )}
                   </div>
                 </div>
@@ -314,8 +348,12 @@ const ChildRewardOrders = () => {
           <Card className="shadow-md">
             <CardContent className="p-8 text-center">
               <div className="text-gray-400 text-6xl mb-4">👶</div>
-              <h3 className="text-xl font-semibold text-gray-900 mb-2">No Children Found</h3>
-              <p className="text-gray-600">You don't have any children with reward orders yet.</p>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                {t('childOrders.noChildren.title')}
+              </h3>
+              <p className="text-gray-600">
+                {t('childOrders.noChildren.description')}
+              </p>
             </CardContent>
           </Card>
         )}

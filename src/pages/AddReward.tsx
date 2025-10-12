@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -11,7 +13,9 @@ import { rewardsApi, CreateRewardDto, handleApiError } from "@/services/api";
 
 const AddReward = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { user } = useAuth();
+  const { isRTL } = useLanguage();
   const { toast } = useToast();
   
   const [formData, setFormData] = useState<CreateRewardDto>({

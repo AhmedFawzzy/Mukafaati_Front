@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { useLocation } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 import { useBalance } from "@/contexts/BalanceContext";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 interface HeaderProps {
   onMenuClick: () => void;
@@ -8,10 +10,11 @@ interface HeaderProps {
 
 const Header = ({ onMenuClick }: HeaderProps) => {
   const location = useLocation();
+  const { user } = useAuth();
   const { balance } = useBalance();
   
-  // Show balance on rewards page and wallet page
-  const showBalance = location.pathname === '/rewards' || location.pathname === '/wallet';
+  // Show balance only for Child role users on rewards page and wallet page
+  const showBalance = user?.role === 'Child' && (location.pathname === '/rewards' || location.pathname === '/wallet');
   
   console.log('Header: Current path:', location.pathname);
   console.log('Header: Show balance:', showBalance);
@@ -42,13 +45,16 @@ const Header = ({ onMenuClick }: HeaderProps) => {
 
       {/* Right side items */}
       <div className="flex items-center gap-4">
-        {/* Balance Display (only on rewards page) */}
+        {/* Balance Display (only for Child role users on rewards and wallet pages) */}
         {showBalance && (
           <div className="flex items-center gap-3 rounded-full bg-primary-100 px-4 py-2">
             <span className="material-symbols-outlined text-primary-600">local_activity</span>
             <p className="text-sm sm:text-lg font-bold text-primary-800">Your Balance: {balance} Points</p>
           </div>
         )}
+
+        {/* Language Switcher */}
+        <LanguageSwitcher />
 
         {/* Notifications */}
         <Button 

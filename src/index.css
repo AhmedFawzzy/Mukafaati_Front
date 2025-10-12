@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -8,6 +9,15 @@
 /* My Reward Design System - Islamic Family Task Management App */
 
 @layer base {
+  /* RTL Support */
+  [dir="rtl"] {
+    font-family: 'Noto Sans Arabic', 'Be Vietnam Pro', sans-serif;
+  }
+  
+  [dir="ltr"] {
+    font-family: 'Be Vietnam Pro', sans-serif;
+  }
+
   :root {
     /* Tailwind Primary Green Color Palette */
     --primary-50: #f0fdf4;
