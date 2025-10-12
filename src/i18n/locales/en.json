@@ -125,7 +125,14 @@
     "noMonthlyChallengesParent": "No monthly challenges assigned to your children yet.",
     "noMonthlyChallengesChild": "No long-term challenges assigned yet.",
     "noApprovedTasks": "No approved tasks yet!",
-    "noApprovedTasksDescription": "Approved tasks will appear here once you review and approve completed tasks."
+    "noApprovedTasksDescription": "Approved tasks will appear here once you review and approve completed tasks.",
+    "deadline": {
+      "overdue": "Overdue",
+      "dueToday": "Due today",
+      "dueTomorrow": "Due tomorrow",
+      "dueInDays": "Due in {days} days",
+      "noDeadline": "No deadline"
+    }
   },
   "rewards": {
     "title": "Reward Store",

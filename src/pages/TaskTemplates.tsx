@@ -143,7 +143,7 @@ const TaskTemplates = () => {
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1">
                     <h3 className="text-lg font-semibold text-gray-900 mb-1">
-                      {template.name || t('templates.untitled')}
+                      {isRTL && template.arabicName ? template.arabicName : (template.name || t('templates.untitled'))}
                     </h3>
                     <p className="text-sm text-gray-500">
                       {template.categoryName || t('templates.noCategory')}
@@ -157,9 +157,9 @@ const TaskTemplates = () => {
                 </div>
 
                 {/* Template Description */}
-                {template.description && (
+                {(template.description || template.arabicDescription) && (
                   <p className="text-sm text-gray-600 mb-4 line-clamp-2">
-                    {template.description}
+                    {isRTL && template.arabicDescription ? template.arabicDescription : template.description}
                   </p>
                 )}
 

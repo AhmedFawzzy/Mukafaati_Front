@@ -125,7 +125,14 @@
     "noMonthlyChallengesParent": "لم يتم تعيين تحديات شهرية لأطفالك بعد.",
     "noMonthlyChallengesChild": "لم يتم تعيين تحديات طويلة المدى بعد.",
     "noApprovedTasks": "لا توجد مهام معتمدة بعد!",
-    "noApprovedTasksDescription": "ستظهر المهام المعتمدة هنا بمجرد مراجعة واعتماد المهام المكتملة."
+    "noApprovedTasksDescription": "ستظهر المهام المعتمدة هنا بمجرد مراجعة واعتماد المهام المكتملة.",
+    "deadline": {
+      "overdue": "متأخر",
+      "dueToday": "مستحق اليوم",
+      "dueTomorrow": "مستحق غداً",
+      "dueInDays": "مستحق خلال {days} أيام",
+      "noDeadline": "لا يوجد موعد نهائي"
+    }
   },
   "rewards": {
     "title": "متجر المكافآت",

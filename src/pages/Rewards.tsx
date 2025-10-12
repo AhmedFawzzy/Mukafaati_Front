@@ -78,36 +78,48 @@ const Rewards = () => {
     {
       id: "1",
       title: "Remote Control Car",
+      arabicTitle: "سيارة تحكم عن بعد",
       cost: 50,
+      moneyPrice: 25,
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDhXFU-i9KSch4SOSTfk2axmHJhkHe3qAZqaiPsdc11LyJZVy28--z2YzC1iPhFhbG4LbY-hUIqExnRO9BBiQx5W0cfDc9Hmzq5YG8ccTat57UEilIUaZRbs-1hIEPyTDQ2RgNEpvqxXPQScaejaeBcCfSE24XxTdwPXOv8mpqt04r-ooB_y-wi4gDPYdrQXYm0i3ViCXERBiMpMGMK8TkR_2b8qp4ue4g3goj6xk-E3bLz9KaiRP7ZyTfLNWgMLSbE_k0RuPBAIgo",
       category: "featured",
+      arabicCategory: "مميز",
       createdAt: new Date().toISOString(),
       isActive: true
     },
     {
       id: "2", 
       title: "Family Board Game Night",
+      arabicTitle: "ليلة ألعاب العائلة",
       cost: 75,
+      moneyPrice: 37.5,
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAG8zjCsi_ROXg3qk-KI_yL6MiGO540swgi4nJ40rFsxjYoanQ8vyICpQwUH5eXRIyFWklNjVZivJCQM-UYPx2Hfh8uLBuZs38ZjgHTPVrb_EholGqfymR3a1TKB4xoGNrSKSJPsGUjAqhgOhtxs-X0dRxAhtyYcXe-uDT9xK9o1PL_hkRY1fe1bVWj79s5rFIgIBJfF26k1Naa0GypI6GHoOZIYmBbrbmy3v19TDV7HN47iy4POPq-AbrualAnW6kkWgiZBnuUcLk",
       category: "featured",
+      arabicCategory: "مميز",
       createdAt: new Date().toISOString(),
       isActive: true
     },
     {
       id: "3",
       title: "Ice Cream Treat",
+      arabicTitle: "مثلجات لذيذة",
       cost: 25,
+      moneyPrice: 12.5,
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBHX9qsW2rf1NQ6p0e3lS9LdmdX198nxHkqX4v7MPo2KzQxNEF-ozV8Kz_137_Li_SOIn1im-bVHkqcupmga9rlWcozTvD6AoQpJtHgPTzCSCtIA9aZ-27hJn8DZpaAIWoP4_pFLz6E2lUvz0CNK4nX5NrUcsyCTDWCPHz3ElPwbBbC0d0xjTPs5v9GvzhLEjtuW7fgHCamTZk_mp3Z1BGaStQFE60HerM8ZaraDfdWCb80c_ydpMoJkZcMiPtwGufputIfmVZBanQ",
       category: "featured",
+      arabicCategory: "مميز",
       createdAt: new Date().toISOString(),
       isActive: true
     },
     {
       id: "4",
       title: "Movie Night Out",
+      arabicTitle: "ليلة سينما",
       cost: 100,
+      moneyPrice: 50,
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDu0g_f-dnb6xdqMXpgmjTYoNfGyvZQ767gKLzq7cuG7nCXuN-FymB5J6IgFTQR4zkKiWZCFvkkjANVwD6AxdcPDC8m3T-fJeJ9NTrz1exS0GIrVyI9xlj9S4lAf_JyjN0PfUZcs26D-0E1KOewIkH6NxyOghSifcvTPLgq6cdaQwslOc-abxVNIMX8UfkrC190Q_wuh74M6PXmIwAula8L98v4Bc7-fbEXqeuqS9q7FAdFGwjVQR3QEz9CYyyL8MolIfk4nyYcN4g",
       category: "featured",
+      arabicCategory: "مميز",
       createdAt: new Date().toISOString(),
       isActive: true
     }
@@ -120,54 +132,72 @@ const Rewards = () => {
     {
       id: "5",
       title: "Building Blocks Set",
+      arabicTitle: "مجموعة مكعبات البناء",
       cost: 60,
+      moneyPrice: 30,
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDdsVutcRcXHB9P9Ni5Sajrqte86qFitQ3DcYJO9neuHZ8dXr86M3ITAhaATM1HVx2ng-7LzcIOzav7rjWmJkUIGVdjrj0NAZ7k6NL5SmSidR5m_6JagnqpQ0sBH2XHpcCnZRCicDXmcwqcSAoa8CEXqfMUGBS_5SguY65X65-vlrTVzYT9xYi88IKhU493p6fqTkYz07ay1lK9ap7wpqK-5l7C1Nyh1HEKhAEKt7OESaHNK-CCtwg15vi2YLjcdZr9B4qP4vecT14",
       category: "all",
+      arabicCategory: "جميع المكافآت",
       createdAt: new Date().toISOString(),
       isActive: true
     },
     {
       id: "6",
       title: "Art Supplies Kit", 
+      arabicTitle: "أدوات الرسم",
       cost: 40,
+      moneyPrice: 20,
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDYz175xcu1bpKWfTzoI-JXgLz-Otvx4-eEkToPQ9DS7_e5Iss80alLeYekSkb_JHi8xV17BO6U2IwuikA0YkSzRc2UA83Dt7F6ncyiWAyk1hai452fiuXZnqa4ooFTlCB-e2YguUUsesJ9xbwbsqTEmyw2V0QSih2X8AARewsZuZwo6E57pkKrKpspf2vDXmac2J8b1ufSML29XeesrWqDTkue4ErkpeQpSMEX9zIfvdSCReu3J6XuUjRupJ9HEq39n_Xzay7sxjY",
       category: "all",
+      arabicCategory: "جميع المكافآت",
       createdAt: new Date().toISOString(),
       isActive: true
     },
     {
       id: "7",
       title: "New Book",
+      arabicTitle: "كتاب جديد",
       cost: 30,
+      moneyPrice: 15,
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuC6iX69NVTuzoN1vTqL2Og6nKM9fFnMzVcVHz9Bj6Zr_SIty-DMNK8alaX65m2KAUciQwrubfMCE-nbFgB6X6EzhiU_jfUIawaX4rrdDVQOsOCxdwrjtvnyoMFUoQh8JZYyhYZb-2MVFYB-l5tr3spvsHt1uRdBliKL018uDyhIdr2j0o89CoTCvHkAw0TDAqBMDsT89E2-2y3-oFLCdk-JkE0afi8j7FrB076wQ2tbiT6Hi2n-ZWPNvViiyp6SfqwCK6UxVcGmeGk",
       category: "all",
+      arabicCategory: "جميع المكافآت",
       createdAt: new Date().toISOString(),
       isActive: true
     },
     {
       id: "8",
       title: "Pizza Night",
+      arabicTitle: "ليلة البيتزا",
       cost: 80,
+      moneyPrice: 40,
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBtIdyzKdgz6XkP1gNH9DFUlZ6LoCLjixiyuPVi_2KAKbYm3vatlWocUN5YjoJAgGL7NPbq6jAErQP__YcdWAaa4f3lifmY5t8Dr9JkMIq5gniPzGX85nOus-QY9UBFc1E--eC2BGiIRo8bVx0u401JtYwMiaalbQqIxYVKysbRIlwL-5aTsdgi-rwluSaeBu6dak1dNdmYMfAs_CLIUvWj2qqOAAdjcr3spDbdP2vPQMbJziIxXXYhNmqhaKuv-9BGaK6wPVaUE14",
       category: "all",
+      arabicCategory: "جميع المكافآت",
       createdAt: new Date().toISOString(),
       isActive: true
     },
     {
       id: "9",
       title: "Park Outing",
+      arabicTitle: "نزهة في الحديقة",
       cost: 50,
+      moneyPrice: 25,
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAO3LGmPYYyoKP2PfKnAclvcxYpTGxjsM2ZQDhwtqmbttCsUm5BLtCygu-fOL6qREHPPHGXSHkRXvcejC8OzguY0eVjNpowI8PZpPeBzHbEkM8RJLEuyTjcgEvY3DgGKNrkmcqYAY7ZmpUIfn2d1VB65CeJHoVE3czPZX725GmWE0Z97MktAK_hAnsFOtsscGCnPyE2vF7ajYIhbpycwyvIOG3NiQzNAnOYAj3ABjUNBDGP28nqffqxV38GXijM3d4QedcsTlDfCd0",
       category: "all",
+      arabicCategory: "جميع المكافآت",
       createdAt: new Date().toISOString(),
       isActive: true
     },
     {
       id: "10",
       title: "Video Game Time",
+      arabicTitle: "وقت ألعاب الفيديو",
       cost: 90,
+      moneyPrice: 45,
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDb3cpnyHkLgpZoCJYx0v_3Ylw0GNbWs3dPYYvcPsljSJp2UExou34pG2OWyHXAkAwep5z85uRrnb_C2YjwQqR4u7hl7jB-puCYSdVCX1Z67v1qQBzgN6yOejuo66g1PP3EBhl12hMNs0MnsCQupmyYlH9lzjc1VzYr62kenghN6_hTpfjvlA9MmzgxWXT43YJnVuqU6YO0hgwG4NKeNCNjJJ6-ljEMz94ay2VYjmC5t1V0cCSVGBL8ElqCKT5K2YWaWRfevJH-Yak",
       category: "all",
+      arabicCategory: "جميع المكافآت",
       createdAt: new Date().toISOString(),
       isActive: true
     }
@@ -313,7 +343,9 @@ const FeaturedRewardCard = ({ reward, onRedeem, canAfford, userRole }: RewardCar
         style={{ backgroundImage: `url("${reward.image}")` }}
       />
       <div className="p-4">
-        <h4 className={`font-bold ${isRTL ? 'text-right' : 'text-left'}`}>{reward.title}</h4>
+        <h4 className={`font-bold ${isRTL ? 'text-right' : 'text-left'}`}>
+          {isRTL && reward.arabicTitle ? reward.arabicTitle : reward.title}
+        </h4>
         <p className={`text-sm text-gray-600 ${isRTL ? 'text-right' : 'text-left'}`}>
           {t('rewards.cost')}: {reward.cost} {t('common.points')}
         </p>
@@ -349,7 +381,9 @@ const RewardCard = ({ reward, onRedeem, canAfford, userRole }: RewardCardProps) 
         />
       </div>
       <div className="mt-2">
-        <h4 className={`font-semibold ${isRTL ? 'text-right' : 'text-left'}`}>{reward.title}</h4>
+        <h4 className={`font-semibold ${isRTL ? 'text-right' : 'text-left'}`}>
+          {isRTL && reward.arabicTitle ? reward.arabicTitle : reward.title}
+        </h4>
         <p className={`text-sm text-gray-600 ${isRTL ? 'text-right' : 'text-left'}`}>
           {reward.cost} {t('common.points')}
         </p>

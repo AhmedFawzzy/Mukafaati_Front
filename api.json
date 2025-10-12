@@ -1897,6 +1897,11 @@
                     "minLength": 0,
                     "type": "string"
                   },
+                  "ArabicTitle": {
+                    "maxLength": 100,
+                    "minLength": 0,
+                    "type": "string"
+                  },
                   "Cost": {
                     "maximum": 10000,
                     "minimum": 1,
@@ -1910,11 +1915,18 @@
                   "Category": {
                     "pattern": "^(featured|all)$",
                     "type": "string"
+                  },
+                  "ArabicCategory": {
+                    "pattern": "^(featured|all)$",
+                    "type": "string"
                   }
                 }
               },
               "encoding": {
                 "Title": {
+                  "style": "form"
+                },
+                "ArabicTitle": {
                   "style": "form"
                 },
                 "Cost": {
@@ -1924,6 +1936,9 @@
                   "style": "form"
                 },
                 "Category": {
+                  "style": "form"
+                },
+                "ArabicCategory": {
                   "style": "form"
                 }
               }
@@ -2028,6 +2043,11 @@
                     "minLength": 0,
                     "type": "string"
                   },
+                  "ArabicTitle": {
+                    "maxLength": 100,
+                    "minLength": 0,
+                    "type": "string"
+                  },
                   "Cost": {
                     "maximum": 10000,
                     "minimum": 1,
@@ -2042,6 +2062,10 @@
                     "pattern": "^(featured|all)$",
                     "type": "string"
                   },
+                  "ArabicCategory": {
+                    "pattern": "^(featured|all)$",
+                    "type": "string"
+                  },
                   "IsActive": {
                     "type": "boolean"
                   }
@@ -2051,6 +2075,9 @@
                 "Title": {
                   "style": "form"
                 },
+                "ArabicTitle": {
+                  "style": "form"
+                },
                 "Cost": {
                   "style": "form"
                 },
@@ -2058,6 +2085,9 @@
                   "style": "form"
                 },
                 "Category": {
+                  "style": "form"
+                },
+                "ArabicCategory": {
                   "style": "form"
                 },
                 "IsActive": {
@@ -2145,6 +2175,438 @@
           },
           "401": {
             "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Rewards/admin/money": {
+      "post": {
+        "tags": [
+          "Rewards"
+        ],
+        "summary": "Create a new reward with money price (Admin only)",
+        "requestBody": {
+          "description": "Reward creation details with money price",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRewardAdminDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRewardAdminDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRewardAdminDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Reward created successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardDtoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardDtoApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardDtoApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request data",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Invalid request data",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Admin only",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Rewards/admin/money/with-file": {
+      "post": {
+        "tags": [
+          "Rewards"
+        ],
+        "summary": "Create a new reward with money price and file upload (Admin only)",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "Category",
+                  "ImageFile",
+                  "MoneyPrice",
+                  "Title"
+                ],
+                "type": "object",
+                "properties": {
+                  "Title": {
+                    "maxLength": 100,
+                    "minLength": 0,
+                    "type": "string"
+                  },
+                  "ArabicTitle": {
+                    "maxLength": 100,
+                    "minLength": 0,
+                    "type": "string"
+                  },
+                  "MoneyPrice": {
+                    "maximum": 100000,
+                    "minimum": 0.01,
+                    "type": "number",
+                    "format": "double"
+                  },
+                  "ImageFile": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "Category": {
+                    "pattern": "^(featured|all)$",
+                    "type": "string"
+                  },
+                  "ArabicCategory": {
+                    "pattern": "^(featured|all)$",
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "Title": {
+                  "style": "form"
+                },
+                "ArabicTitle": {
+                  "style": "form"
+                },
+                "MoneyPrice": {
+                  "style": "form"
+                },
+                "ImageFile": {
+                  "style": "form"
+                },
+                "Category": {
+                  "style": "form"
+                },
+                "ArabicCategory": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Reward created successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardDtoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardDtoApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardDtoApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request data",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Invalid request data",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Admin only",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Rewards/admin/money/{id}": {
+      "put": {
+        "tags": [
+          "Rewards"
+        ],
+        "summary": "Update a reward with money price (Admin only)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Reward ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Reward update details with money price",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRewardAdminDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRewardAdminDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRewardAdminDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Reward updated successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardDtoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardDtoApiResponse"
+                },
+                "example": {
+                  "isSuccess": true,
+                  "message": "Operation completed successfully",
+                  "data": { }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RewardDtoApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request data",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Invalid request data",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Reward not found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Resource not found",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - Admin only",
             "content": {
               "text/plain": {
                 "schema": {
@@ -2425,6 +2887,11 @@
                     "minLength": 0,
                     "type": "string"
                   },
+                  "ArabicTitle": {
+                    "maxLength": 100,
+                    "minLength": 0,
+                    "type": "string"
+                  },
                   "Cost": {
                     "maximum": 10000,
                     "minimum": 1,
@@ -2438,11 +2905,18 @@
                   "Category": {
                     "pattern": "^(featured|all)$",
                     "type": "string"
+                  },
+                  "ArabicCategory": {
+                    "pattern": "^(featured|all)$",
+                    "type": "string"
                   }
                 }
               },
               "encoding": {
                 "Title": {
+                  "style": "form"
+                },
+                "ArabicTitle": {
                   "style": "form"
                 },
                 "Cost": {
@@ -2452,6 +2926,9 @@
                   "style": "form"
                 },
                 "Category": {
+                  "style": "form"
+                },
+                "ArabicCategory": {
                   "style": "form"
                 }
               }
@@ -11334,6 +11811,246 @@
         }
       }
     },
+    "/api/Transactions": {
+      "get": {
+        "tags": [
+          "Transactions"
+        ],
+        "summary": "Get all transactions with optional filtering (Admin endpoint)",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "description": "Filter by type (\"earned\" or \"spent\")",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "childId",
+            "in": "query",
+            "description": "Filter by specific child",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "parentId",
+            "in": "query",
+            "description": "Filter by parent",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "searchTerm",
+            "in": "query",
+            "description": "Search by child name or parent name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "relatedTo",
+            "in": "query",
+            "description": "Filter by relation (\"task\", \"reward\", or \"all\")",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "description": "Filter transactions from this date",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "description": "Filter transactions to this date",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number for pagination",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Transactions retrieved successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionDtoPaginatedResponseApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionDtoPaginatedResponseApiResponse"
+                },
+                "example": {
+                  "isSuccess": true,
+                  "message": "Operation completed successfully",
+                  "data": { }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionDtoPaginatedResponseApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameters",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Invalid request data",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Transactions"
+        ],
+        "summary": "Create a new transaction",
+        "requestBody": {
+          "description": "Transaction creation details",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTransactionDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTransactionDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTransactionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Transaction created successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionDtoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionDtoApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionDtoApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request data",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Invalid request data",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Child not found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Resource not found",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/Transactions/children/{childId}": {
       "get": {
         "tags": [
@@ -11452,49 +12169,278 @@
         }
       }
     },
-    "/api/Transactions": {
-      "post": {
+    "/api/Users": {
+      "get": {
         "tags": [
-          "Transactions"
+          "Users"
         ],
-        "summary": "Create a new transaction",
+        "summary": "Get all users in the system with filtering and search",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "description": "Filter by role (Parent, Child, Admin)",
+            "schema": {
+              "$ref": "#/components/schemas/UserRole"
+            }
+          },
+          {
+            "name": "isActive",
+            "in": "query",
+            "description": "Filter by active status",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "searchTerm",
+            "in": "query",
+            "description": "Search by name or email",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "createdFrom",
+            "in": "query",
+            "description": "Filter users created from this date",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "createdTo",
+            "in": "query",
+            "description": "Filter users created to this date",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "updatedFrom",
+            "in": "query",
+            "description": "Filter users updated from this date",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "updatedTo",
+            "in": "query",
+            "description": "Filter users updated to this date",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number for pagination",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Number of items per page",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Users retrieved successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoPaginatedResponseApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoPaginatedResponseApiResponse"
+                },
+                "example": {
+                  "isSuccess": true,
+                  "message": "Operation completed successfully",
+                  "data": { }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoPaginatedResponseApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameters",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Invalid request data",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Users/{id}": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get a specific user by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "User ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User retrieved successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                },
+                "example": {
+                  "isSuccess": true,
+                  "message": "Operation completed successfully",
+                  "data": { }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Resource not found",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Update a user's profile information",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "User ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
         "requestBody": {
-          "description": "Transaction creation details",
+          "description": "Update user details",
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateTransactionDto"
+                "$ref": "#/components/schemas/UpdateUserDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateTransactionDto"
+                "$ref": "#/components/schemas/UpdateUserDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateTransactionDto"
+                "$ref": "#/components/schemas/UpdateUserDto"
               }
             }
           }
         },
         "responses": {
-          "201": {
-            "description": "Transaction created successfully",
+          "200": {
+            "description": "User updated successfully",
             "content": {
               "text/plain": {
                 "schema": {
-                  "$ref": "#/components/schemas/TransactionDtoApiResponse"
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
                 }
               },
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TransactionDtoApiResponse"
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                },
+                "example": {
+                  "isSuccess": true,
+                  "message": "Operation completed successfully",
+                  "data": { }
                 }
               },
               "text/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TransactionDtoApiResponse"
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
                 }
               }
             }
@@ -11525,7 +12471,565 @@
             }
           },
           "404": {
-            "description": "Child not found",
+            "description": "User not found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Resource not found",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Delete a user (soft delete)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "User ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User deleted successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": true,
+                  "message": "Operation completed successfully",
+                  "data": { }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Resource not found",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Users/{id}/role": {
+      "put": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Update a user's role",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "User ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Role update details",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserRoleDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserRoleDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User role updated successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                },
+                "example": {
+                  "isSuccess": true,
+                  "message": "Operation completed successfully",
+                  "data": { }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid role or update failed",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Invalid request data",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Resource not found",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Users/{id}/activate": {
+      "post": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Activate a user account",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "User ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User activated successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                },
+                "example": {
+                  "isSuccess": true,
+                  "message": "Operation completed successfully",
+                  "data": { }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Resource not found",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Users/{id}/deactivate": {
+      "post": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Deactivate a user account",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "User ID",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User deactivated successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                },
+                "example": {
+                  "isSuccess": true,
+                  "message": "Operation completed successfully",
+                  "data": { }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Resource not found",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Users/statistics": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get user statistics (total counts by role)",
+        "responses": {
+          "200": {
+            "description": "Statistics retrieved successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserStatisticsDtoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserStatisticsDtoApiResponse"
+                },
+                "example": {
+                  "isSuccess": true,
+                  "message": "Operation completed successfully",
+                  "data": { }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserStatisticsDtoApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Users/admin": {
+      "post": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Create a new admin user",
+        "requestBody": {
+          "description": "Admin creation details",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAdminDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAdminDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAdminDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Admin created successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or user already exists",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Invalid request data",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Users/{id}/points-to-money-ratio": {
+      "put": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Update parent's points-to-money ratio",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "User ID (must be a parent)",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Ratio update details",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePointsToMoneyRatioDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePointsToMoneyRatioDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePointsToMoneyRatioDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ratio updated successfully",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                },
+                "example": {
+                  "isSuccess": true,
+                  "message": "Operation completed successfully",
+                  "data": { }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDtoApiResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request data or user is not a parent",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                },
+                "example": {
+                  "isSuccess": false,
+                  "message": "Invalid request data",
+                  "data": null
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjectApiResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "User not found",
             "content": {
               "text/plain": {
                 "schema": {
@@ -11555,14 +13059,39 @@
   },
   "components": {
     "schemas": {
+      "Address": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "nullable": true
+          },
+          "city": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "street": {
+            "type": "string",
+            "nullable": true
+          },
+          "postalCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "ApprovalStatus": {
         "enum": [
-          1,
-          2,
-          3
+          "Approved",
+          "Rejected",
+          "NeedsRevision"
         ],
-        "type": "integer",
-        "format": "int32"
+        "type": "string"
       },
       "AuthResponse": {
         "type": "object",
@@ -12314,6 +13843,73 @@
         },
         "additionalProperties": false
       },
+      "CreateAdminDto": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "DTO for creating admin user"
+      },
+      "CreateRewardAdminDto": {
+        "required": [
+          "category",
+          "image",
+          "moneyPrice",
+          "title"
+        ],
+        "type": "object",
+        "properties": {
+          "title": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          },
+          "arabicTitle": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string",
+            "nullable": true
+          },
+          "moneyPrice": {
+            "maximum": 100000,
+            "minimum": 0.01,
+            "type": "number",
+            "format": "double"
+          },
+          "image": {
+            "minLength": 1,
+            "type": "string",
+            "format": "uri"
+          },
+          "category": {
+            "minLength": 1,
+            "pattern": "^(featured|all)$",
+            "type": "string"
+          },
+          "arabicCategory": {
+            "pattern": "^(featured|all)$",
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "CreateRewardDto": {
         "required": [
           "category",
@@ -12327,6 +13923,12 @@
             "maxLength": 100,
             "minLength": 0,
             "type": "string"
+          },
+          "arabicTitle": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string",
+            "nullable": true
           },
           "cost": {
             "maximum": 10000,
@@ -12343,6 +13945,11 @@
             "minLength": 1,
             "pattern": "^(featured|all)$",
             "type": "string"
+          },
+          "arabicCategory": {
+            "pattern": "^(featured|all)$",
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -12360,6 +13967,10 @@
           "comments": {
             "type": "string",
             "nullable": true
+          },
+          "arabicComments": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -12371,7 +13982,15 @@
             "type": "string",
             "nullable": true
           },
+          "arabicName": {
+            "type": "string",
+            "nullable": true
+          },
           "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicDescription": {
             "type": "string",
             "nullable": true
           },
@@ -12392,6 +14011,11 @@
       "CreateTaskDto": {
         "type": "object",
         "properties": {
+          "categoryId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
           "assignedToUserId": {
             "type": "string",
             "format": "uuid"
@@ -12400,11 +14024,23 @@
             "type": "string",
             "nullable": true
           },
+          "arabicTitle": {
+            "type": "string",
+            "nullable": true
+          },
           "description": {
             "type": "string",
             "nullable": true
           },
+          "arabicDescription": {
+            "type": "string",
+            "nullable": true
+          },
           "instructions": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicInstructions": {
             "type": "string",
             "nullable": true
           },
@@ -12453,6 +14089,10 @@
           "customTitle": {
             "type": "string",
             "nullable": true
+          },
+          "customArabicTitle": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -12465,6 +14105,10 @@
             "format": "uuid"
           },
           "customTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "customArabicTitle": {
             "type": "string",
             "nullable": true
           },
@@ -12512,21 +14156,44 @@
         "additionalProperties": false
       },
       "CreateTaskTemplateDto": {
+        "required": [
+          "categoryId",
+          "name"
+        ],
         "type": "object",
         "properties": {
           "categoryId": {
-            "type": "string",
-            "nullable": true
+            "minLength": 1,
+            "type": "string"
           },
           "name": {
+            "maxLength": 200,
+            "minLength": 0,
+            "type": "string"
+          },
+          "arabicName": {
+            "maxLength": 200,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "description": {
+            "maxLength": 1000,
+            "minLength": 0,
+            "type": "string",
+            "nullable": true
+          },
+          "arabicDescription": {
+            "maxLength": 1000,
+            "minLength": 0,
             "type": "string",
             "nullable": true
           },
           "instructions": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicInstructions": {
             "type": "string",
             "nullable": true
           },
@@ -12662,6 +14329,7 @@
           "amount",
           "childId",
           "description",
+          "moneyEquivalent",
           "type"
         ],
         "type": "object",
@@ -12675,9 +14343,21 @@
             "minLength": 0,
             "type": "string"
           },
+          "arabicDescription": {
+            "maxLength": 200,
+            "minLength": 0,
+            "type": "string",
+            "nullable": true
+          },
           "amount": {
             "type": "integer",
             "format": "int32"
+          },
+          "moneyEquivalent": {
+            "maximum": 1000000,
+            "minimum": 0.01,
+            "type": "number",
+            "format": "double"
           },
           "type": {
             "minLength": 1,
@@ -12819,30 +14499,27 @@
       },
       "EducationType": {
         "enum": [
-          1,
-          2,
-          3,
-          4,
-          5
+          "Public",
+          "Private",
+          "International",
+          "Islamic",
+          "Homeschool"
         ],
-        "type": "integer",
-        "format": "int32"
+        "type": "string"
       },
       "FileType": {
         "enum": [
-          1,
-          2
+          "Audio",
+          "Image"
         ],
-        "type": "integer",
-        "format": "int32"
+        "type": "string"
       },
       "Gender": {
         "enum": [
-          1,
-          2
+          "Male",
+          "Female"
         ],
-        "type": "integer",
-        "format": "int32"
+        "type": "string"
       },
       "LoginRequest": {
         "type": "object",
@@ -13299,14 +14976,13 @@
       },
       "RecurrencePattern": {
         "enum": [
-          0,
-          1,
-          2,
-          3,
-          4
+          "None",
+          "Daily",
+          "Weekly",
+          "Monthly",
+          "Custom"
         ],
-        "type": "integer",
-        "format": "int32"
+        "type": "string"
       },
       "RedeemRewardDto": {
         "required": [
@@ -13336,11 +15012,19 @@
             "type": "string",
             "nullable": true
           },
+          "arabicMessage": {
+            "type": "string",
+            "nullable": true
+          },
           "newBalance": {
             "type": "integer",
             "format": "int32"
           },
           "error": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicError": {
             "type": "string",
             "nullable": true
           }
@@ -13414,15 +15098,28 @@
             "type": "string",
             "nullable": true
           },
+          "arabicTitle": {
+            "type": "string",
+            "nullable": true
+          },
           "cost": {
             "type": "integer",
             "format": "int32"
+          },
+          "moneyPrice": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
           },
           "image": {
             "type": "string",
             "nullable": true
           },
           "category": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicCategory": {
             "type": "string",
             "nullable": true
           },
@@ -13538,6 +15235,10 @@
             "type": "string",
             "nullable": true
           },
+          "arabicRewardItemName": {
+            "type": "string",
+            "nullable": true
+          },
           "rewardItemImage": {
             "type": "string",
             "nullable": true
@@ -13590,6 +15291,10 @@
             "nullable": true
           },
           "rewardTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicRewardTitle": {
             "type": "string",
             "nullable": true
           },
@@ -13685,6 +15390,10 @@
           "templateName": {
             "type": "string",
             "nullable": true
+          },
+          "arabicTemplateName": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -13728,6 +15437,10 @@
             "type": "string",
             "nullable": true
           },
+          "arabicComments": {
+            "type": "string",
+            "nullable": true
+          },
           "reviewedAt": {
             "type": "string",
             "format": "date-time"
@@ -13759,7 +15472,15 @@
             "type": "string",
             "nullable": true
           },
+          "arabicName": {
+            "type": "string",
+            "nullable": true
+          },
           "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicDescription": {
             "type": "string",
             "nullable": true
           },
@@ -13801,7 +15522,15 @@
             "type": "string",
             "nullable": true
           },
+          "arabicName": {
+            "type": "string",
+            "nullable": true
+          },
           "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicDescription": {
             "type": "string",
             "nullable": true
           },
@@ -13942,6 +15671,10 @@
             "format": "date-time",
             "nullable": true
           },
+          "categoryId": {
+            "type": "string",
+            "format": "uuid"
+          },
           "assignedToUserId": {
             "type": "string",
             "format": "uuid"
@@ -13954,11 +15687,23 @@
             "type": "string",
             "nullable": true
           },
+          "arabicTitle": {
+            "type": "string",
+            "nullable": true
+          },
           "description": {
             "type": "string",
             "nullable": true
           },
+          "arabicDescription": {
+            "type": "string",
+            "nullable": true
+          },
           "instructions": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicInstructions": {
             "type": "string",
             "nullable": true
           },
@@ -14032,6 +15777,18 @@
           "originalTemplateId": {
             "type": "string",
             "format": "uuid",
+            "nullable": true
+          },
+          "categoryName": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoryIcon": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoryColor": {
+            "type": "string",
             "nullable": true
           },
           "assignedToName": {
@@ -14112,6 +15869,10 @@
             "type": "string",
             "nullable": true
           },
+          "arabicTitle": {
+            "type": "string",
+            "nullable": true
+          },
           "description": {
             "type": "string",
             "nullable": true
@@ -14161,6 +15922,18 @@
           "approvedAt": {
             "type": "string",
             "format": "date-time",
+            "nullable": true
+          },
+          "categoryName": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoryIcon": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoryColor": {
+            "type": "string",
             "nullable": true
           },
           "assignedToName": {
@@ -14272,25 +16045,23 @@
       },
       "TaskPriority": {
         "enum": [
-          0,
-          1,
-          2
+          "Normal",
+          "High",
+          "Urgent"
         ],
-        "type": "integer",
-        "format": "int32"
+        "type": "string"
       },
       "TaskStatus": {
         "enum": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
+          "Pending",
+          "InProgress",
+          "Completed",
+          "Approved",
+          "Rejected",
+          "Overdue",
+          "Cancelled"
         ],
-        "type": "integer",
-        "format": "int32"
+        "type": "string"
       },
       "TaskStatusUpdateDto": {
         "type": "object",
@@ -14419,11 +16190,23 @@
             "type": "string",
             "nullable": true
           },
+          "arabicName": {
+            "type": "string",
+            "nullable": true
+          },
           "description": {
             "type": "string",
             "nullable": true
           },
+          "arabicDescription": {
+            "type": "string",
+            "nullable": true
+          },
           "instructions": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicInstructions": {
             "type": "string",
             "nullable": true
           },
@@ -14468,6 +16251,14 @@
             "type": "boolean"
           },
           "categoryName": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoryIcon": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoryColor": {
             "type": "string",
             "nullable": true
           },
@@ -14523,6 +16314,10 @@
             "type": "string",
             "nullable": true
           },
+          "arabicName": {
+            "type": "string",
+            "nullable": true
+          },
           "description": {
             "type": "string",
             "nullable": true
@@ -14556,6 +16351,14 @@
             "type": "boolean"
           },
           "categoryName": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoryIcon": {
+            "type": "string",
+            "nullable": true
+          },
+          "categoryColor": {
             "type": "string",
             "nullable": true
           },
@@ -14755,11 +16558,54 @@
             "type": "string",
             "nullable": true
           },
+          "arabicDescription": {
+            "type": "string",
+            "nullable": true
+          },
           "amount": {
             "type": "integer",
             "format": "int32"
           },
+          "moneyEquivalent": {
+            "type": "number",
+            "format": "double"
+          },
           "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "childId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "childName": {
+            "type": "string",
+            "nullable": true
+          },
+          "parentId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "parentName": {
+            "type": "string",
+            "nullable": true
+          },
+          "taskId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "taskTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "rewardId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "rewardTitle": {
             "type": "string",
             "nullable": true
           }
@@ -14864,6 +16710,12 @@
             "minLength": 0,
             "type": "string"
           },
+          "arabicDescription": {
+            "maxLength": 200,
+            "minLength": 0,
+            "type": "string",
+            "nullable": true
+          },
           "taskId": {
             "type": "string",
             "format": "uuid",
@@ -14877,10 +16729,76 @@
         },
         "additionalProperties": false
       },
+      "UpdatePointsToMoneyRatioDto": {
+        "required": [
+          "pointsToMoneyRatio"
+        ],
+        "type": "object",
+        "properties": {
+          "pointsToMoneyRatio": {
+            "maximum": 100,
+            "minimum": 0.01,
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false,
+        "description": "DTO for updating parent's points-to-money ratio"
+      },
+      "UpdateRewardAdminDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string",
+            "nullable": true
+          },
+          "arabicTitle": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string",
+            "nullable": true
+          },
+          "moneyPrice": {
+            "maximum": 100000,
+            "minimum": 0.01,
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "image": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true
+          },
+          "category": {
+            "pattern": "^(featured|all)$",
+            "type": "string",
+            "nullable": true
+          },
+          "arabicCategory": {
+            "pattern": "^(featured|all)$",
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "UpdateRewardDto": {
         "type": "object",
         "properties": {
           "title": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string",
+            "nullable": true
+          },
+          "arabicTitle": {
             "maxLength": 100,
             "minLength": 0,
             "type": "string",
@@ -14903,6 +16821,11 @@
             "type": "string",
             "nullable": true
           },
+          "arabicCategory": {
+            "pattern": "^(featured|all)$",
+            "type": "string",
+            "nullable": true
+          },
           "isActive": {
             "type": "boolean",
             "nullable": true
@@ -14919,6 +16842,10 @@
           "comments": {
             "type": "string",
             "nullable": true
+          },
+          "arabicComments": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -14930,7 +16857,15 @@
             "type": "string",
             "nullable": true
           },
+          "arabicName": {
+            "type": "string",
+            "nullable": true
+          },
           "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicDescription": {
             "type": "string",
             "nullable": true
           },
@@ -14952,11 +16887,23 @@
             "type": "string",
             "nullable": true
           },
+          "arabicTitle": {
+            "type": "string",
+            "nullable": true
+          },
           "description": {
             "type": "string",
             "nullable": true
           },
+          "arabicDescription": {
+            "type": "string",
+            "nullable": true
+          },
           "instructions": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicInstructions": {
             "type": "string",
             "nullable": true
           },
@@ -15047,11 +16994,23 @@
             "type": "string",
             "nullable": true
           },
+          "arabicName": {
+            "type": "string",
+            "nullable": true
+          },
           "description": {
             "type": "string",
             "nullable": true
           },
+          "arabicDescription": {
+            "type": "string",
+            "nullable": true
+          },
           "instructions": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicInstructions": {
             "type": "string",
             "nullable": true
           },
@@ -15086,6 +17045,193 @@
           },
           "isActive": {
             "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateUserDto": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicFirstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicLastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "phoneNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "profileImageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateUserRoleDto": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "$ref": "#/components/schemas/UserRole"
+          }
+        },
+        "additionalProperties": false,
+        "description": "DTO for updating user role"
+      },
+      "UserDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicFirstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicLastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "phoneNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "role": {
+            "$ref": "#/components/schemas/UserRole"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "lastLoginAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "profileImageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "childId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "roleNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserDtoApiResponse": {
+        "required": [
+          "isSuccess",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "type": "boolean",
+            "description": "Indicates whether the operation was successful"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable message describing the result"
+          },
+          "data": {
+            "$ref": "#/components/schemas/UserDto"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserDtoPaginatedResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserDto"
+            },
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserDtoPaginatedResponseApiResponse": {
+        "required": [
+          "isSuccess",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "type": "boolean",
+            "description": "Indicates whether the operation was successful"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable message describing the result"
+          },
+          "data": {
+            "$ref": "#/components/schemas/UserDtoPaginatedResponse"
           }
         },
         "additionalProperties": false
@@ -15157,14 +17303,78 @@
       },
       "UserRole": {
         "enum": [
-          1,
-          2,
-          3,
-          4,
-          5
+          "Parent",
+          "Child",
+          "Watcher",
+          "Teacher",
+          "Reviewer",
+          "Admin"
         ],
-        "type": "integer",
-        "format": "int32"
+        "type": "string"
+      },
+      "UserStatisticsDto": {
+        "type": "object",
+        "properties": {
+          "totalUsers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalParents": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalChildren": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalAdmins": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "activeUsers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "inactiveUsers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "usersCreatedToday": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "usersCreatedThisWeek": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "usersCreatedThisMonth": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "description": "DTO for user statistics"
+      },
+      "UserStatisticsDtoApiResponse": {
+        "required": [
+          "isSuccess",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "isSuccess": {
+            "type": "boolean",
+            "description": "Indicates whether the operation was successful"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable message describing the result"
+          },
+          "data": {
+            "$ref": "#/components/schemas/UserStatisticsDto"
+          }
+        },
+        "additionalProperties": false
       },
       "Wallet": {
         "type": "object",

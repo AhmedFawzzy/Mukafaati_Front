@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/contexts/AuthContext";
@@ -95,11 +95,6 @@ const Tasks = () => {
     }
   };
 
-  // Load tasks when component mounts
-  useEffect(() => {
-    loadTasks();
-  }, [user?.id, user?.role, user?.childId, toast]);
-
   // Helper functions for UI properties
   const getTaskIcon = (title: string): string => {
     const lowerTitle = title.toLowerCase();
@@ -164,20 +159,45 @@ const Tasks = () => {
     return 'monthly'; // Default to monthly for longer-term tasks
   };
 
-  const formatDeadline = (dueDate: string | null): string => {
-    if (!dueDate) return 'No deadline';
-    
-    const due = new Date(dueDate);
-    const now = new Date();
-    const diffDays = Math.ceil((due.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
-    
-    if (diffDays < 0) return 'Overdue';
-    if (diffDays === 0) return 'Due today';
-    if (diffDays === 1) return 'Due tomorrow';
-    if (diffDays <= 7) return `Due in ${diffDays} days`;
-    
-    return due.toLocaleDateString();
-  };
+  const formatDeadline = useMemo(() => {
+    return (dueDate: string | null): string => {
+      if (!dueDate) return t('tasks.deadline.noDeadline');
+      
+      const due = new Date(dueDate);
+      const now = new Date();
+      const diffDays = Math.ceil((due.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+      
+      if (diffDays < 0) return t('tasks.deadline.overdue');
+      if (diffDays === 0) return t('tasks.deadline.dueToday');
+      if (diffDays === 1) return t('tasks.deadline.dueTomorrow');
+      if (diffDays <= 7) {
+        // Use string interpolation for dynamic day count
+        if (isRTL) {
+          return `مستحق خلال ${diffDays} أيام`;
+        } else {
+          return `Due in ${diffDays} days`;
+        }
+      }
+      
+      return due.toLocaleDateString();
+    };
+  }, [t, isRTL]);
+
+  // Load tasks when component mounts
+  useEffect(() => {
+    loadTasks();
+  }, [user?.id, user?.role, user?.childId, toast]);
+
+  // Update task deadlines when language changes
+  useEffect(() => {
+    if (tasks.length > 0) {
+      const updatedTasks = tasks.map(task => ({
+        ...task,
+        deadline: formatDeadline(task.dueDate),
+      }));
+      setTasks(updatedTasks);
+    }
+  }, [formatDeadline, tasks.length]);
 
   // Helper function to parse allowed file types
   const parseAllowedFileTypes = (allowedFileTypes: FileType[] | null | undefined): FileType[] => {
@@ -524,6 +544,7 @@ interface TaskCardProps {
 }
 
 const TaskCard = ({ task, onToggle, onRecord, onPhoto, onViewAudio, onViewImage, onTaskClick, userRole, parseAllowedFileTypes }: TaskCardProps) => {
+  const { isRTL } = useLanguage();
   const isClickable = userRole === 'Parent' && 
                      task.status === TaskStatus.Completed && 
                      task.requiresApproval;
@@ -547,7 +568,7 @@ const TaskCard = ({ task, onToggle, onRecord, onPhoto, onViewAudio, onViewImage,
       {/* Task Content */}
       <div className="flex-1 min-w-0">
         <p className={`text-gray-800 font-medium text-sm sm:text-base lg:text-lg ${task.status === TaskStatus.Completed ? 'line-through text-gray-500' : ''}`}>
-          {task.title}
+          {isRTL && task.arabicTitle ? task.arabicTitle : task.title}
         </p>
         <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
         <p className="text-gray-500 text-xs sm:text-sm">
@@ -653,6 +674,8 @@ interface ApprovedTaskCardProps {
 }
 
 const ApprovedTaskCard = ({ task, onViewAudio, onViewImage, parseAllowedFileTypes }: ApprovedTaskCardProps) => {
+  const { isRTL } = useLanguage();
+  
   return (
     <div className="flex items-center gap-3 sm:gap-4 bg-white p-3 sm:p-4 rounded-xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow">
       {/* Task Icon */}
@@ -665,7 +688,7 @@ const ApprovedTaskCard = ({ task, onViewAudio, onViewImage, parseAllowedFileType
       {/* Task Content */}
       <div className="flex-1 min-w-0">
         <p className="text-gray-800 font-medium text-sm sm:text-base lg:text-lg line-through text-gray-500">
-          {task.title}
+          {isRTL && task.arabicTitle ? task.arabicTitle : task.title}
         </p>
         <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
           <p className="text-gray-500 text-xs sm:text-sm">

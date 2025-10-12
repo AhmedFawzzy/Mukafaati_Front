@@ -224,6 +224,7 @@ export interface TaskListDto {
   updatedAt?: string | null;
   assignedToUserId: string;
   title?: string | null;
+  arabicTitle?: string | null;
   description?: string | null;
   rewardPoints: number;
   penaltyPoints: number;
@@ -339,7 +340,11 @@ export interface TaskTemplateListDto {
   updatedAt?: string | null;
   categoryId: string;
   name?: string | null;
+  arabicName?: string | null;
   description?: string | null;
+  arabicDescription?: string | null;
+  instructions?: string | null;
+  arabicInstructions?: string | null;
   estimatedDurationMinutes?: number | null;
   defaultRewardPoints: number;
   defaultPenaltyPoints: number;
@@ -349,6 +354,8 @@ export interface TaskTemplateListDto {
   isSystemTemplate: boolean;
   isActive: boolean;
   categoryName?: string | null;
+  categoryIcon?: string | null;
+  categoryColor?: string | null;
   createdByName?: string | null;
 }
 
@@ -1032,9 +1039,12 @@ export class ApiError extends Error {
 export interface RewardDto {
   id: string;
   title: string;
+  arabicTitle?: string;
   cost: number;
+  moneyPrice?: number;
   image: string;
   category: string;
+  arabicCategory?: string;
   createdAt: string;
   updatedAt?: string;
   isActive: boolean;
