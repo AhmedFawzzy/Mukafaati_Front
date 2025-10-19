@@ -71,18 +71,6 @@ const Tasks = () => {
       
       setTasks(transformedTasks);
       
-      // Debug logging to help with categorization
-      console.log('Tasks loaded:', {
-        total: transformedTasks.length,
-        daily: transformedTasks.filter(t => t.category === 'daily').length,
-        monthly: transformedTasks.filter(t => t.category === 'monthly').length,
-        tasks: transformedTasks.map(t => ({
-          title: t.title,
-          category: t.category,
-          dueDate: t.dueDate,
-          deadline: t.deadline
-        }))
-      });
     } catch (error) {
       console.error('Error loading tasks:', error);
       toast({
@@ -220,6 +208,29 @@ const Tasks = () => {
 
   const handlePhoto = (taskId: string) => {
     navigate(`/tasks/${taskId}/submit`);
+  };
+
+  const handleStartTask = async (taskId: string) => {
+    try {
+      await apiService.startTask(taskId);
+      
+      // Show success message
+      toast({
+        title: t('tasks.startSuccess'),
+        description: t('tasks.startSuccessDescription'),
+        variant: "default",
+      });
+      
+      // Reload tasks to get updated status
+      loadTasks();
+    } catch (error) {
+      console.error('Error starting task:', error);
+      toast({
+        title: t('tasks.startError'),
+        description: handleApiError(error),
+        variant: "destructive",
+      });
+    }
   };
 
   const handleViewAudio = (taskId: string) => {
@@ -361,6 +372,7 @@ const Tasks = () => {
                 onToggle={handleTaskToggle}
                 onRecord={handleRecord}
                 onPhoto={handlePhoto}
+                onStart={handleStartTask}
                 onViewAudio={handleViewAudio}
                 onViewImage={handleViewImage}
                 onTaskClick={handleTaskClick}
@@ -401,6 +413,7 @@ const Tasks = () => {
                 onToggle={handleTaskToggle}
                 onRecord={handleRecord}
                 onPhoto={handlePhoto}
+                onStart={handleStartTask}
                 onViewAudio={handleViewAudio}
                 onViewImage={handleViewImage}
                 onTaskClick={handleTaskClick}
@@ -536,6 +549,7 @@ interface TaskCardProps {
   onToggle: (taskId: string) => void;
   onRecord: (taskId: string) => void;
   onPhoto: (taskId: string) => void;
+  onStart: (taskId: string) => void;
   onViewAudio: (taskId: string) => void;
   onViewImage: (taskId: string) => void;
   onTaskClick: (task: Task) => void;
@@ -543,11 +557,12 @@ interface TaskCardProps {
   parseAllowedFileTypes: (allowedFileTypes: FileType[] | null | undefined) => FileType[];
 }
 
-const TaskCard = ({ task, onToggle, onRecord, onPhoto, onViewAudio, onViewImage, onTaskClick, userRole, parseAllowedFileTypes }: TaskCardProps) => {
+const TaskCard = ({ task, onToggle, onRecord, onPhoto, onStart, onViewAudio, onViewImage, onTaskClick, userRole, parseAllowedFileTypes }: TaskCardProps) => {
   const { isRTL } = useLanguage();
   const isClickable = userRole === 'Parent' && 
                      task.status === TaskStatus.Completed && 
                      task.requiresApproval;
+
 
   return (
     <div 
@@ -584,8 +599,22 @@ const TaskCard = ({ task, onToggle, onRecord, onPhoto, onViewAudio, onViewImage,
 
       {/* Action Buttons */}
       <div className="flex items-center gap-2 sm:gap-4">
-        {/* For children, show submit task button */}
-        {userRole === 'Child' && task.status !== TaskStatus.Completed && (
+        {/* For children, show start button for pending tasks (TaskStatus.Pending = 0) */}
+        {userRole === 'Child' && task.status === TaskStatus.Pending && (
+          <button 
+            onClick={(e) => {
+              e.stopPropagation();
+              onStart(task.id);
+            }}
+            className="flex items-center gap-1 sm:gap-2 px-3 sm:px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-medium"
+          >
+            <span className="material-symbols-outlined text-lg sm:text-xl">play_arrow</span>
+            <span className="text-sm font-medium">Start</span>
+          </button>
+        )}
+
+        {/* For children, show submit task button for in-progress tasks */}
+        {userRole === 'Child' && task.status === TaskStatus.InProgress && (
           <button 
             onClick={(e) => {
               e.stopPropagation();

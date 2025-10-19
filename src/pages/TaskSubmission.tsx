@@ -51,7 +51,7 @@ const TaskSubmission = () => {
     if (selectedFile) {
       // Validate that it's an audio file
       const fileType = getFileTypeFromMimeType(selectedFile.type);
-      if (fileType !== FileType.Audio && fileType !== FileType.Record) {
+      if (fileType !== FileType.Audio) {
         setErrors(prev => ({
           ...prev,
           audioFile: "Please select an audio file"
@@ -85,7 +85,6 @@ const TaskSubmission = () => {
   const getFileTypeFromMimeType = (mimeType: string): FileType => {
     if (mimeType.startsWith('image/')) return FileType.Image;
     if (mimeType.startsWith('audio/')) return FileType.Audio;
-    if (mimeType.startsWith('video/')) return FileType.Video;
     if (mimeType.includes('pdf') || mimeType.includes('document') || mimeType.includes('text')) return FileType.Document;
     return FileType.Document; // Default to Document for unknown types
   };
@@ -102,9 +101,7 @@ const TaskSubmission = () => {
     switch (fileType) {
       case FileType.Audio: return "Audio";
       case FileType.Image: return "Image";
-      case FileType.Video: return "Video";
       case FileType.Document: return "Document";
-      case FileType.Record: return "Audio Recording";
       default: return "Unknown";
     }
   };
@@ -115,14 +112,10 @@ const TaskSubmission = () => {
     allowedFileTypes.forEach(type => {
       switch (type) {
         case FileType.Audio:
-        case FileType.Record:
           acceptTypes.push('audio/*');
           break;
         case FileType.Image:
           acceptTypes.push('image/*');
-          break;
-        case FileType.Video:
-          acceptTypes.push('video/*');
           break;
         case FileType.Document:
           acceptTypes.push('.pdf', '.doc', '.docx', '.txt');

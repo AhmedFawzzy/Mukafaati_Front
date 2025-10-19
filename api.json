@@ -13087,11 +13087,12 @@
       },
       "ApprovalStatus": {
         "enum": [
-          "Approved",
-          "Rejected",
-          "NeedsRevision"
+          1,
+          2,
+          3
         ],
-        "type": "string"
+        "type": "integer",
+        "format": "int32"
       },
       "AuthResponse": {
         "type": "object",
@@ -14499,27 +14500,30 @@
       },
       "EducationType": {
         "enum": [
-          "Public",
-          "Private",
-          "International",
-          "Islamic",
-          "Homeschool"
+          1,
+          2,
+          3,
+          4,
+          5
         ],
-        "type": "string"
+        "type": "integer",
+        "format": "int32"
       },
       "FileType": {
         "enum": [
-          "Audio",
-          "Image"
+          1,
+          2
         ],
-        "type": "string"
+        "type": "integer",
+        "format": "int32"
       },
       "Gender": {
         "enum": [
-          "Male",
-          "Female"
+          1,
+          2
         ],
-        "type": "string"
+        "type": "integer",
+        "format": "int32"
       },
       "LoginRequest": {
         "type": "object",
@@ -14976,13 +14980,14 @@
       },
       "RecurrencePattern": {
         "enum": [
-          "None",
-          "Daily",
-          "Weekly",
-          "Monthly",
-          "Custom"
+          0,
+          1,
+          2,
+          3,
+          4
         ],
-        "type": "string"
+        "type": "integer",
+        "format": "int32"
       },
       "RedeemRewardDto": {
         "required": [
@@ -15877,6 +15882,18 @@
             "type": "string",
             "nullable": true
           },
+          "arabicDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "instructions": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicInstructions": {
+            "type": "string",
+            "nullable": true
+          },
           "rewardPoints": {
             "type": "integer",
             "format": "int32"
@@ -16045,23 +16062,25 @@
       },
       "TaskPriority": {
         "enum": [
-          "Normal",
-          "High",
-          "Urgent"
+          0,
+          1,
+          2
         ],
-        "type": "string"
+        "type": "integer",
+        "format": "int32"
       },
       "TaskStatus": {
         "enum": [
-          "Pending",
-          "InProgress",
-          "Completed",
-          "Approved",
-          "Rejected",
-          "Overdue",
-          "Cancelled"
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
         ],
-        "type": "string"
+        "type": "integer",
+        "format": "int32"
       },
       "TaskStatusUpdateDto": {
         "type": "object",
@@ -16319,6 +16338,18 @@
             "nullable": true
           },
           "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicDescription": {
+            "type": "string",
+            "nullable": true
+          },
+          "instructions": {
+            "type": "string",
+            "nullable": true
+          },
+          "arabicInstructions": {
             "type": "string",
             "nullable": true
           },
@@ -17259,6 +17290,10 @@
             "type": "string",
             "nullable": true
           },
+          "arabicRole": {
+            "type": "string",
+            "nullable": true
+          },
           "isActive": {
             "type": "boolean"
           },
@@ -17303,14 +17338,15 @@
       },
       "UserRole": {
         "enum": [
-          "Parent",
-          "Child",
-          "Watcher",
-          "Teacher",
-          "Reviewer",
-          "Admin"
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
         ],
-        "type": "string"
+        "type": "integer",
+        "format": "int32"
       },
       "UserStatisticsDto": {
         "type": "object",

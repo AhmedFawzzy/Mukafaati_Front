@@ -183,6 +183,7 @@ export interface CreateTaskDto {
   useHijriCalendar: boolean;
   templateId?: string | null;
   customTitle?: string | null;
+  categoryId?: string | null;
 }
 
 export interface CreateTaskFromTemplateDto {
@@ -279,9 +280,7 @@ export interface CreateTaskSubmissionDto {
 export enum FileType {
   Audio = 1,
   Image = 2,
-  Video = 3,
-  Document = 4,
-  Record = 5  // Audio recording
+  Document = 3
 }
 
 export interface TaskApprovalDto {
@@ -384,7 +383,9 @@ export interface TaskCategoryDto {
   createdAt: string;
   updatedAt?: string | null;
   name?: string | null;
+  arabicName?: string | null;
   description?: string | null;
+  arabicDescription?: string | null;
   icon?: string | null;
   color?: string | null;
   isDefault: boolean;
@@ -718,6 +719,12 @@ class ApiService {
     return this.request<TaskDto>(`/api/Tasks/${id}`);
   }
 
+  async startTask(id: string): Promise<TaskDto> {
+    return this.request<TaskDto>(`/api/Tasks/${id}/start`, {
+      method: 'POST',
+    });
+  }
+
   async completeTask(id: string): Promise<TaskDto> {
     return this.request<TaskDto>(`/api/Tasks/${id}/complete`, {
       method: 'POST',
@@ -968,12 +975,8 @@ class ApiService {
     });
   }
 
-  async getTaskCategories(): Promise<TaskCategoryListDto[]> {
-    return this.request<TaskCategoryListDto[]>('/api/TaskTemplates/categories');
-  }
-
-  async getTaskCategory(id: string): Promise<TaskCategoryDto> {
-    return this.request<TaskCategoryDto>(`/api/TaskTemplates/categories/${id}`);
+  async getTaskCategories(): Promise<TaskCategoryDto[]> {
+    return this.request<TaskCategoryDto[]>('/api/TaskTemplates/categories');
   }
 
   async updateTaskCategory(id: string, categoryData: UpdateTaskCategoryDto): Promise<TaskCategoryDto> {
