@@ -205,4 +205,107 @@
   .custom-checkbox:focus {
     @apply ring-2 ring-offset-2 ring-green-500;
   }
+
+  /* Tiptap Rich Text Editor Styles */
+  .ProseMirror {
+    @apply text-gray-900;
+  }
+
+  .ProseMirror:focus {
+    outline: none;
+  }
+
+  .ProseMirror p {
+    @apply mb-3;
+  }
+
+  .ProseMirror p:last-child {
+    @apply mb-0;
+  }
+
+  .ProseMirror h1 {
+    @apply text-2xl font-bold mb-4 mt-6;
+  }
+
+  .ProseMirror h2 {
+    @apply text-xl font-bold mb-3 mt-5;
+  }
+
+  .ProseMirror h3 {
+    @apply text-lg font-bold mb-2 mt-4;
+  }
+
+  .ProseMirror ul {
+    @apply list-disc pl-6 mb-3;
+  }
+
+  .ProseMirror ol {
+    @apply list-decimal pl-6 mb-3;
+  }
+
+  .ProseMirror li {
+    @apply mb-1;
+  }
+
+  .ProseMirror blockquote {
+    @apply border-l-4 border-blue-500 pl-4 py-2 my-4 italic bg-blue-50;
+  }
+
+  .ProseMirror code {
+    @apply bg-gray-100 text-gray-800 px-1 py-0.5 rounded text-sm font-mono;
+  }
+
+  .ProseMirror pre {
+    @apply bg-gray-900 text-gray-100 p-4 rounded-lg mb-4 overflow-x-auto;
+  }
+
+  .ProseMirror pre code {
+    @apply bg-transparent text-gray-100 p-0;
+  }
+
+  .ProseMirror hr {
+    @apply my-6 border-t-2 border-gray-300;
+  }
+
+  .ProseMirror strong {
+    @apply font-bold;
+  }
+
+  .ProseMirror em {
+    @apply italic;
+  }
+
+  .ProseMirror u {
+    @apply underline;
+  }
+
+  .ProseMirror s {
+    @apply line-through;
+  }
+
+  /* Placeholder styling */
+  .ProseMirror p.is-editor-empty:first-child::before {
+    @apply text-gray-400;
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+  }
+
+  /* Text alignment */
+  .ProseMirror [style*="text-align: left"] {
+    text-align: left;
+  }
+
+  .ProseMirror [style*="text-align: center"] {
+    text-align: center;
+  }
+
+  .ProseMirror [style*="text-align: right"] {
+    text-align: right;
+  }
+
+  .ProseMirror [style*="text-align: justify"] {
+    text-align: justify;
+  }
 }

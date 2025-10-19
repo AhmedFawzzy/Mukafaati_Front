@@ -173,8 +173,10 @@ const Tasks = () => {
 
   // Load tasks when component mounts
   useEffect(() => {
-    loadTasks();
-  }, [user?.id, user?.role, user?.childId, toast]);
+    if (user?.id) {
+      loadTasks();
+    }
+  }, [user?.id, user?.role, user?.childId]);
 
   // Update task deadlines when language changes
   useEffect(() => {
@@ -272,13 +274,8 @@ const Tasks = () => {
   };
 
   const handleTaskClick = (task: Task) => {
-    // Only allow parents to open approval modal for completed tasks that require approval
-    if (user?.role === 'Parent' && 
-        task.status === TaskStatus.Completed && 
-        task.requiresApproval) {
-      setSelectedTaskForApproval(task);
-      setIsApprovalModalOpen(true);
-    }
+    // Navigate to task details page
+    navigate(`/tasks/${task.id}`);
   };
 
   const handleApprovalModalClose = () => {
@@ -559,19 +556,13 @@ interface TaskCardProps {
 
 const TaskCard = ({ task, onToggle, onRecord, onPhoto, onStart, onViewAudio, onViewImage, onTaskClick, userRole, parseAllowedFileTypes }: TaskCardProps) => {
   const { isRTL } = useLanguage();
-  const isClickable = userRole === 'Parent' && 
-                     task.status === TaskStatus.Completed && 
-                     task.requiresApproval;
+  const isClickable = true; // All task cards are now clickable
 
 
   return (
     <div 
-      className={`flex items-center gap-3 sm:gap-4 bg-white p-3 sm:p-4 rounded-xl border border-gray-200 shadow-sm transition-shadow ${
-        isClickable 
-          ? 'hover:shadow-md cursor-pointer hover:bg-blue-50' 
-          : 'hover:shadow-md'
-      }`}
-      onClick={() => isClickable && onTaskClick(task)}
+      className={`flex items-center gap-3 sm:gap-4 bg-white p-3 sm:p-4 rounded-xl border border-gray-200 shadow-sm transition-shadow cursor-pointer hover:shadow-md hover:bg-gray-50`}
+      onClick={() => onTaskClick(task)}
     >
       {/* Task Icon */}
       <div className={`${task.iconColor} flex items-center justify-center rounded-lg ${task.bgColor} shrink-0 w-10 h-10 sm:w-12 sm:h-12`}>
@@ -681,12 +672,6 @@ const TaskCard = ({ task, onToggle, onRecord, onPhoto, onStart, onViewAudio, onV
                task.status === TaskStatus.Cancelled ? 'Cancelled' :
                'In Progress'}
             </span>
-            {isClickable && (
-              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                <span className="material-symbols-outlined text-sm mr-1">check_circle</span>
-                Click to Review
-              </span>
-            )}
           </div>
         )}
       </div>

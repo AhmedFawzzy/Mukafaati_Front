@@ -5,6 +5,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { apiService, CreateTaskDto, TaskPriority, ChildListDto, FileType, TaskCategoryDto, handleApiError } from "@/services/api";
+import RichTextEditor from "@/components/ui/RichTextEditor";
 
 interface TaskForm {
   taskName: string;
@@ -393,20 +394,12 @@ const TaskCreate = () => {
                 <label className={`block text-sm font-semibold text-gray-900 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="instructions">
                   {t('taskCreate.instructions')} <span className="text-gray-500 font-normal">({t('common.optional')})</span>
                 </label>
-                <div className="relative">
-                  <textarea
-                    className="block w-full rounded-xl border-2 border-blue-200 bg-white px-4 py-4 placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 text-gray-900 shadow-sm transition-all duration-200 hover:border-blue-300 resize-none"
-                    id="instructions"
-                    name="instructions"
-                    placeholder={t('taskCreate.instructionsPlaceholder')}
-                    rows={3}
-                    value={formData.instructions}
-                    onChange={handleChange}
-                  />
-                  <div className="absolute top-3 right-3">
-                    <span className="material-symbols-outlined text-gray-400 text-sm">list_alt</span>
-                  </div>
-                </div>
+                <RichTextEditor
+                  value={formData.instructions}
+                  onChange={(value) => setFormData(prev => ({ ...prev, instructions: value }))}
+                  placeholder={t('taskCreate.instructionsPlaceholder')}
+                  minHeight="200px"
+                />
               </div>
             </div>
           </div>

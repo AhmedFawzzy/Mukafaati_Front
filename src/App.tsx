@@ -11,6 +11,7 @@ import AuthGuard from "@/components/auth/AuthGuard";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import Index from "./pages/Index";
 import Tasks from "./pages/Tasks";
+import TaskDetails from "./pages/TaskDetails";
 import TaskCreate from "./pages/TaskCreate";
 import TaskCreateFromTemplate from "./pages/TaskCreateFromTemplate";
 import TaskSubmission from "./pages/TaskSubmission";
@@ -49,6 +50,14 @@ const AuthenticatedApp = () => {
           element={
             <ProtectedRoute requiredRoles={['Parent', 'Child', 'Admin']}>
               <Tasks />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/tasks/:taskId" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Child', 'Admin']}>
+              <TaskDetails />
             </ProtectedRoute>
           } 
         />

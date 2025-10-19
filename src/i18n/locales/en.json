@@ -694,5 +694,49 @@
     "error": {
       "title": "Error updating child"
     }
+  },
+  "taskDetails": {
+    "backToTasks": "Back to Tasks",
+    "untitledTask": "Untitled Task",
+    "taskInformation": "Task Information",
+    "description": "Description",
+    "instructions": "Instructions",
+    "assignedTo": "Assigned To",
+    "assignedBy": "Assigned By",
+    "rewardPoints": "Reward Points",
+    "penaltyPoints": "Penalty Points",
+    "estimatedDuration": "Estimated Duration",
+    "minutes": "minutes",
+    "dueDate": "Due Date",
+    "createdAt": "Created At",
+    "completedAt": "Completed At",
+    "approvedAt": "Approved At",
+    "taskSettings": "Task Settings",
+    "requiresApproval": "Requires Approval",
+    "requiresFileUpload": "Requires File Upload",
+    "hijriCalendar": "Hijri Calendar",
+    "submissions": "Submissions",
+    "submissionsDescription": "View all submissions for this task",
+    "latest": "Latest",
+    "viewAudio": "View Audio",
+    "viewImage": "View Image",
+    "approval": "Approval",
+    "approvalStatus": "Approval Status",
+    "approvalComments": "Comments",
+    "startTask": "Start Task",
+    "submitTask": "Submit Task",
+    "reviewTask": "Review Task",
+    "notFound": "Task Not Found",
+    "notFoundDescription": "The task you're looking for doesn't exist or has been deleted.",
+    "unknown": "Unknown",
+    "noDate": "No date set",
+    "overdue": "Overdue",
+    "cancelled": "Cancelled",
+    "audioSubmission": "Audio submission",
+    "imageSubmission": "Image submission",
+    "imageLoadError": "Failed to load image",
+    "error": {
+      "loading": "Error Loading Task"
+    }
   }
 }

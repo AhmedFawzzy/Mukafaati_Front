@@ -57,10 +57,10 @@ const TaskTemplates = () => {
 
   const getPriorityLabel = (priority: number): string => {
     switch (priority) {
-      case 0: return t('tasks.priority.normal');
-      case 1: return t('tasks.priority.high');
-      case 2: return t('tasks.priority.urgent');
-      default: return t('tasks.priority.unknown');
+      case 0: return t('taskCreate.priorityOptions.normal');
+      case 1: return t('taskCreate.priorityOptions.high');
+      case 2: return t('taskCreate.priorityOptions.urgent');
+      default: return t('taskCreate.priorityOptions.normal');
     }
   };
 

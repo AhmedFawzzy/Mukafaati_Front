@@ -6,6 +6,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { apiService, CreateTaskTemplateDto, TaskPriority, TaskCategoryListDto, FileType, handleApiError } from "@/services/api";
 import { useToast } from "@/hooks/use-toast";
 import CategoryCreateModal from "@/components/modals/CategoryCreateModal";
+import RichTextEditor from "@/components/ui/RichTextEditor";
 
 interface TaskTemplateForm {
   categoryId: string;
@@ -309,17 +310,14 @@ const TaskTemplateCreate = () => {
         </div>
 
         <div>
-          <label className={`block text-sm font-medium text-gray-700 mb-1 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="instructions">
+          <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="instructions">
             {t('taskTemplateCreate.instructions')}
           </label>
-          <textarea
-            id="instructions"
-            name="instructions"
+          <RichTextEditor
             value={formData.instructions}
-            onChange={handleInputChange}
+            onChange={(value) => setFormData(prev => ({ ...prev, instructions: value }))}
             placeholder={t('taskTemplateCreate.instructionsPlaceholder')}
-            rows={4}
-            className="w-full bg-white border border-gray-300 text-gray-900 rounded-lg focus:ring-primary focus:border-primary block p-3"
+            minHeight="200px"
           />
         </div>
 

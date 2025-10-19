@@ -694,5 +694,49 @@
     "error": {
       "title": "خطأ في تحديث الطفل"
     }
+  },
+  "taskDetails": {
+    "backToTasks": "العودة إلى المهام",
+    "untitledTask": "مهمة بدون عنوان",
+    "taskInformation": "معلومات المهمة",
+    "description": "الوصف",
+    "instructions": "التعليمات",
+    "assignedTo": "مسند إلى",
+    "assignedBy": "مسند بواسطة",
+    "rewardPoints": "نقاط المكافأة",
+    "penaltyPoints": "نقاط الجزاء",
+    "estimatedDuration": "المدة المقدرة",
+    "minutes": "دقيقة",
+    "dueDate": "تاريخ الاستحقاق",
+    "createdAt": "تاريخ الإنشاء",
+    "completedAt": "تاريخ الإكمال",
+    "approvedAt": "تاريخ الموافقة",
+    "taskSettings": "إعدادات المهمة",
+    "requiresApproval": "يتطلب الموافقة",
+    "requiresFileUpload": "يتطلب رفع ملف",
+    "hijriCalendar": "التقويم الهجري",
+    "submissions": "التسليمات",
+    "submissionsDescription": "عرض جميع التسليمات لهذه المهمة",
+    "latest": "الأحدث",
+    "viewAudio": "عرض الصوت",
+    "viewImage": "عرض الصورة",
+    "approval": "الموافقة",
+    "approvalStatus": "حالة الموافقة",
+    "approvalComments": "التعليقات",
+    "startTask": "بدء المهمة",
+    "submitTask": "تسليم المهمة",
+    "reviewTask": "مراجعة المهمة",
+    "notFound": "المهمة غير موجودة",
+    "notFoundDescription": "المهمة التي تبحث عنها غير موجودة أو تم حذفها.",
+    "unknown": "غير معروف",
+    "noDate": "لم يتم تحديد تاريخ",
+    "overdue": "متأخرة",
+    "cancelled": "ملغاة",
+    "audioSubmission": "تسليم صوتي",
+    "imageSubmission": "تسليم صورة",
+    "imageLoadError": "فشل تحميل الصورة",
+    "error": {
+      "loading": "خطأ في تحميل المهمة"
+    }
   }
 }
