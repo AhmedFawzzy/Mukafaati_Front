@@ -29,9 +29,15 @@ const Login = () => {
     }
 
     try {
-      const success = await login(formData.email, formData.password);
-      if (success) {
-        navigate("/", { replace: true });
+      const loggedInUser = await login(formData.email, formData.password);
+      if (loggedInUser) {
+        // Navigate child users directly to tasks page
+        if (loggedInUser.role === 'Child') {
+          navigate("/tasks", { replace: true });
+        } else {
+          // Navigate parents and other users to dashboard/home
+          navigate("/", { replace: true });
+        }
       } else {
         setError("Invalid email or password");
       }

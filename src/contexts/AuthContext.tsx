@@ -16,7 +16,7 @@ interface AuthContextType {
   user: User | null;
   token: string | null;
   isAuthenticated: boolean;
-  login: (email: string, password: string) => Promise<boolean>;
+  login: (email: string, password: string) => Promise<User | null>;
   register: (name: string, email: string, password: string) => Promise<boolean>;
   logout: () => Promise<void>;
   refreshToken: () => Promise<boolean>;
@@ -106,7 +106,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     localStorage.removeItem('user');
   };
 
-  const login = async (email: string, password: string): Promise<boolean> => {
+  const login = async (email: string, password: string): Promise<User | null> => {
     try {
       setIsLoading(true);
       
@@ -133,10 +133,10 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         setToken(response.token);
         localStorage.setItem('user', JSON.stringify(userData));
         localStorage.setItem('authToken', response.token);
-        return true;
+        return userData;
       }
       
-      return false;
+      return null;
     } catch (error) {
       console.error('Login error:', error);
       // For demo purposes, fallback to mock login
@@ -151,9 +151,9 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         
         setUser(userData);
         localStorage.setItem('user', JSON.stringify(userData));
-        return true;
+        return userData;
       }
-      return false;
+      return null;
     } finally {
       setIsLoading(false);
     }

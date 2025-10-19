@@ -19,7 +19,7 @@ interface Task extends TaskListDto {
 }
 
 const Tasks = () => {
-  const { user } = useAuth();
+  const { user, isLoading: isAuthLoading } = useAuth();
   const navigate = useNavigate();
   const { t } = useTranslation();
   const { isRTL } = useLanguage();
@@ -171,12 +171,16 @@ const Tasks = () => {
     };
   }, [t, isRTL]);
 
-  // Load tasks when component mounts
+  // Load tasks when component mounts and auth is ready
   useEffect(() => {
-    if (user?.id) {
+    // Wait for auth to complete loading before fetching tasks
+    if (!isAuthLoading && user?.id) {
       loadTasks();
+    } else if (!isAuthLoading && !user) {
+      // Auth loaded but no user, stop loading
+      setIsLoading(false);
     }
-  }, [user?.id, user?.role, user?.childId]);
+  }, [isAuthLoading, user?.id, user?.role, user?.childId]);
 
   // Update task deadlines when language changes
   useEffect(() => {
@@ -293,8 +297,8 @@ const Tasks = () => {
   const monthlyTasks = tasks.filter(task => task.category === "monthly" && task.status !== TaskStatus.Approved);
   const approvedTasks = tasks.filter(task => task.status === TaskStatus.Approved);
 
-  // Show loading state
-  if (isLoading) {
+  // Show loading state while auth or tasks are loading
+  if (isAuthLoading || isLoading) {
     return (
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-center h-64">

@@ -12,7 +12,7 @@ const Index = () => {
   // Redirect users based on their role
   useEffect(() => {
     if (user?.role === 'Child') {
-      navigate('/wallet', { replace: true });
+      navigate('/tasks', { replace: true });
     } else if (user?.role === 'Parent') {
       navigate('/tasks', { replace: true });
     }
