@@ -195,20 +195,6 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       return false;
     } catch (error) {
       console.error('Registration error:', error);
-      // For demo purposes, fallback to mock registration
-      if (firstName && lastName && email && password) {
-        const userData: User = {
-          id: '1',
-          name: `${firstName} ${lastName}`,
-          email: email,
-          role: 'Parent',
-          isActive: true,
-        };
-        
-        setUser(userData);
-        localStorage.setItem('user', JSON.stringify(userData));
-        return true;
-      }
       return false;
     } finally {
       setIsLoading(false);

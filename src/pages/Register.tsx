@@ -12,20 +12,96 @@ const Register = () => {
   });
 
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [passwordStrength, setPasswordStrength] = useState<{
+    score: number;
+    feedback: string[];
+  }>({ score: 0, feedback: [] });
   const { register, isLoading } = useAuth();
   const navigate = useNavigate();
+
+  // Password complexity validation
+  const validatePasswordComplexity = (password: string): string[] => {
+    const errors: string[] = [];
+    
+    // Check for uppercase letter
+    if (!/[A-Z]/.test(password)) {
+      errors.push("Must contain at least one uppercase letter");
+    }
+    
+    // Check for lowercase letter
+    if (!/[a-z]/.test(password)) {
+      errors.push("Must contain at least one lowercase letter");
+    }
+    
+    // Check for digit
+    if (!/\d/.test(password)) {
+      errors.push("Must contain at least one number");
+    }
+    
+    // Check for special character
+    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) {
+      errors.push("Must contain at least one special character");
+    }
+    
+    // Check for common passwords
+    const commonPasswords = [
+      'password', '123456', '123456789', 'qwerty', 'abc123', 'password123',
+      'admin', 'letmein', 'welcome', 'monkey', '1234567890', 'password1',
+      'qwerty123', 'dragon', 'master', 'hello', 'freedom', 'whatever',
+      'qazwsx', 'trustno1', '654321', 'jordan23', 'harley', 'password12',
+      'shadow', 'superman', 'qwertyuiop', 'michael', 'football', 'jesus',
+      'ninja', 'mustang', 'password2', 'charlie', 'aa123456', 'donald',
+      'password123', 'qwerty1', 'qwerty12', 'batman', '1234', '12345'
+    ];
+    
+    if (commonPasswords.includes(password.toLowerCase())) {
+      errors.push("Password is too common, please choose a more secure password");
+    }
+    
+    return errors;
+  };
+
+  // Calculate password strength
+  const calculatePasswordStrength = (password: string) => {
+    let score = 0;
+    const feedback: string[] = [];
+    
+    if (password.length >= 6) score += 1;
+    if (password.length >= 8) score += 1;
+    if (password.length >= 12) score += 1;
+    if (/[A-Z]/.test(password)) score += 1;
+    if (/[a-z]/.test(password)) score += 1;
+    if (/\d/.test(password)) score += 1;
+    if (/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) score += 1;
+    
+    // Add feedback for missing requirements
+    if (password.length < 6) feedback.push("At least 6 characters");
+    if (!/[A-Z]/.test(password)) feedback.push("Uppercase letter");
+    if (!/[a-z]/.test(password)) feedback.push("Lowercase letter");
+    if (!/\d/.test(password)) feedback.push("Number");
+    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) feedback.push("Special character");
+    
+    return { score, feedback };
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
+    
     // Clear error when user starts typing
     if (errors[e.target.name]) {
       setErrors({
         ...errors,
         [e.target.name]: "",
       });
+    }
+    
+    // Update password strength in real-time
+    if (e.target.name === 'password') {
+      const strength = calculatePasswordStrength(e.target.value);
+      setPasswordStrength(strength);
     }
   };
 
@@ -50,6 +126,14 @@ const Register = () => {
       newErrors.password = "Password is required";
     } else if (formData.password.length < 6) {
       newErrors.password = "Password must be at least 6 characters";
+    } else if (formData.password.length > 100) {
+      newErrors.password = "Password must be no more than 100 characters";
+    } else {
+      // Check password complexity
+      const passwordErrors = validatePasswordComplexity(formData.password);
+      if (passwordErrors.length > 0) {
+        newErrors.password = passwordErrors.join(". ");
+      }
     }
 
     if (formData.password !== formData.confirmPassword) {
@@ -72,6 +156,7 @@ const Register = () => {
           setErrors({ submit: "Registration failed. Please try again." });
         }
       } catch (error) {
+        console.error('Registration error:', error);
         setErrors({ submit: "An error occurred. Please try again." });
       }
     }
@@ -200,6 +285,61 @@ const Register = () => {
                 onChange={handleChange}
                 required
               />
+              
+              {/* Password Strength Indicator */}
+              {formData.password && (
+                <div className="mt-2">
+                  <div className="flex items-center gap-2">
+                    <div className="flex-1 bg-gray-200 rounded-full h-2">
+                      <div 
+                        className={`h-2 rounded-full transition-all duration-300 ${
+                          passwordStrength.score <= 2 ? 'bg-red-500' :
+                          passwordStrength.score <= 4 ? 'bg-yellow-500' :
+                          passwordStrength.score <= 6 ? 'bg-blue-500' : 'bg-green-500'
+                        }`}
+                        style={{ width: `${(passwordStrength.score / 7) * 100}%` }}
+                      ></div>
+                    </div>
+                    <span className={`text-xs font-medium ${
+                      passwordStrength.score <= 2 ? 'text-red-600' :
+                      passwordStrength.score <= 4 ? 'text-yellow-600' :
+                      passwordStrength.score <= 6 ? 'text-blue-600' : 'text-green-600'
+                    }`}>
+                      {passwordStrength.score <= 2 ? 'Weak' :
+                       passwordStrength.score <= 4 ? 'Fair' :
+                       passwordStrength.score <= 6 ? 'Good' : 'Strong'}
+                    </span>
+                  </div>
+                  
+                  {/* Password Requirements */}
+                  {passwordStrength.feedback.length > 0 && (
+                    <div className="mt-2">
+                      <p className="text-xs text-gray-600 mb-1">Password must include:</p>
+                      <div className="flex flex-wrap gap-2">
+                        {passwordStrength.feedback.map((requirement, index) => (
+                          <span 
+                            key={index}
+                            className="inline-flex items-center px-2 py-1 rounded-full text-xs bg-red-100 text-red-700"
+                          >
+                            {requirement}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  
+                  {/* Success message when all requirements met */}
+                  {passwordStrength.feedback.length === 0 && formData.password.length >= 6 && (
+                    <div className="mt-2">
+                      <p className="text-xs text-green-600 flex items-center">
+                        <span className="material-symbols-outlined text-sm mr-1">check_circle</span>
+                        Password meets all requirements
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+              
               {errors.password && (
                 <p className="mt-1 text-sm text-red-600">{errors.password}</p>
               )}
