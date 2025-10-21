@@ -4,7 +4,8 @@ import { useAuth } from "@/contexts/AuthContext";
 
 const Register = () => {
   const [formData, setFormData] = useState({
-    name: "",
+    firstName: "",
+    lastName: "",
     email: "",
     password: "",
     confirmPassword: "",
@@ -31,8 +32,12 @@ const Register = () => {
   const validateForm = () => {
     const newErrors: { [key: string]: string } = {};
 
-    if (!formData.name.trim()) {
-      newErrors.name = "Name is required";
+    if (!formData.firstName.trim()) {
+      newErrors.firstName = "First name is required";
+    }
+
+    if (!formData.lastName.trim()) {
+      newErrors.lastName = "Last name is required";
     }
 
     if (!formData.email.trim()) {
@@ -60,7 +65,7 @@ const Register = () => {
     
     if (validateForm()) {
       try {
-        const success = await register(formData.name, formData.email, formData.password);
+        const success = await register(formData.firstName, formData.lastName, formData.email, formData.password);
         if (success) {
           navigate("/", { replace: true });
         } else {
@@ -109,25 +114,48 @@ const Register = () => {
 
         {/* Registration Form */}
         <form className="space-y-6" onSubmit={handleSubmit}>
-          {/* Name Field */}
+          {/* First Name Field */}
           <div>
-            <label className="block text-sm font-medium text-gray-700" htmlFor="name">
-              Name
+            <label className="block text-sm font-medium text-gray-700" htmlFor="firstName">
+              First Name
             </label>
             <div className="mt-1">
               <input
-                autoComplete="name"
+                autoComplete="given-name"
                 className="block w-full rounded-lg border-gray-300 bg-gray-50 px-4 py-3 text-gray-900 shadow-sm focus:border-primary-500 focus:ring-primary-500 border"
-                id="name"
-                name="name"
-                placeholder="Enter your name"
+                id="firstName"
+                name="firstName"
+                placeholder="Enter your first name"
                 type="text"
-                value={formData.name}
+                value={formData.firstName}
                 onChange={handleChange}
                 required
               />
-              {errors.name && (
-                <p className="mt-1 text-sm text-red-600">{errors.name}</p>
+              {errors.firstName && (
+                <p className="mt-1 text-sm text-red-600">{errors.firstName}</p>
+              )}
+            </div>
+          </div>
+
+          {/* Last Name Field */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700" htmlFor="lastName">
+              Last Name
+            </label>
+            <div className="mt-1">
+              <input
+                autoComplete="family-name"
+                className="block w-full rounded-lg border-gray-300 bg-gray-50 px-4 py-3 text-gray-900 shadow-sm focus:border-primary-500 focus:ring-primary-500 border"
+                id="lastName"
+                name="lastName"
+                placeholder="Enter your last name"
+                type="text"
+                value={formData.lastName}
+                onChange={handleChange}
+                required
+              />
+              {errors.lastName && (
+                <p className="mt-1 text-sm text-red-600">{errors.lastName}</p>
               )}
             </div>
           </div>

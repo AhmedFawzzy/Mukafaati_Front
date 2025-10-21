@@ -17,7 +17,7 @@ interface AuthContextType {
   token: string | null;
   isAuthenticated: boolean;
   login: (email: string, password: string) => Promise<User | null>;
-  register: (name: string, email: string, password: string) => Promise<boolean>;
+  register: (firstName: string, lastName: string, email: string, password: string) => Promise<boolean>;
   logout: () => Promise<void>;
   refreshToken: () => Promise<boolean>;
   hasRole: (role: string) => boolean;
@@ -159,16 +159,13 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     }
   };
 
-  const register = async (name: string, email: string, password: string): Promise<boolean> => {
+  const register = async (firstName: string, lastName: string, email: string, password: string): Promise<boolean> => {
     try {
       setIsLoading(true);
       
-      const [firstName, ...lastNameParts] = name.split(' ');
-      const lastName = lastNameParts.join(' ') || null;
-      
       const registerRequest: RegisterRequest = {
         firstName: firstName || null,
-        lastName,
+        lastName: lastName || null,
         email,
         password,
         role: UserRole.Parent, // Default to Parent role
@@ -199,10 +196,10 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     } catch (error) {
       console.error('Registration error:', error);
       // For demo purposes, fallback to mock registration
-      if (name && email && password) {
+      if (firstName && lastName && email && password) {
         const userData: User = {
           id: '1',
-          name: name,
+          name: `${firstName} ${lastName}`,
           email: email,
           role: 'Parent',
           isActive: true,
