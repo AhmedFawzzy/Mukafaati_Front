@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Management - My Reward</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#4A4A4A] dark:text-gray-300">
+<div class="relative flex min-h-screen">
+<!-- Sidebar -->
+<aside class="flex-shrink-0 w-64 bg-white dark:bg-background-dark border-r border-gray-200 dark:border-gray-700">
+<div class="flex flex-col h-full">
+<div class="flex items-center justify-center h-20 border-b border-gray-200 dark:border-gray-700">
+<h1 class="text-2xl font-bold text-primary">My Reward</h1>
+</div>
+<div class="flex flex-col flex-1 p-4">
+<div class="flex items-center gap-3 mb-6">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Admin user avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB4VmhyOI8rhRgXnrHdifoS85ET6waeoZ0DqZQMkf34LTzsDwV5RofYaRoV_VBo8YT4cFHnX9hZon5FojKSuqtI3HCsacmkBUsWEi7Mzw6ISBTnuLRRivh8OYjYIRlhp_SaImodnpM1G-kJ-vZqib_Q-c0PXuzC4FV2ZHvz-2z9X2ZfEq1xYeO93A9WVE9VQYXvl6yI4nHN6eAgnswOhrQiKDpZPHTP-oFl-r2hrKCc0tY1X9qsV3aOFuMKbxREslwdMX6gg9di4u8");'></div>
+<div class="flex flex-col">
+<h1 class="text-base font-medium text-gray-800 dark:text-gray-200">Admin</h1>
+<p class="text-sm text-gray-500 dark:text-gray-400">admin@myreward.com</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="#">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-400">dashboard</span>
+<span class="text-sm font-medium text-gray-700 dark:text-gray-300">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="#">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-400">list_alt</span>
+<span class="text-sm font-medium text-gray-700 dark:text-gray-300">Task Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="#">
+<span class="material-symbols-outlined text-gray-600 dark:text-gray-400">emoji_events</span>
+<span class="text-sm font-medium text-gray-700 dark:text-gray-300">Reward Management</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 dark:bg-primary/20 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">group</span>
+<span class="text-sm font-medium">User Management</span>
+</a>
+</nav>
+</div>
+<div class="p-4 mt-auto">
+<button class="flex items-center justify-center w-full min-w-[84px] max-w-[480px] cursor-pointer overflow-hidden rounded-lg h-10 px-4 bg-red-500/10 text-red-500 hover:bg-red-500/20 text-sm font-bold leading-normal tracking-[0.015em] transition-colors">
+<span class="truncate">Logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8 overflow-y-auto">
+<div class="max-w-7xl mx-auto">
+<!-- Page Heading -->
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<h1 class="text-4xl font-black text-gray-800 dark:text-white tracking-tight">User Management</h1>
+<button class="flex items-center justify-center min-w-[84px] max-w-[480px] cursor-pointer overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined mr-2">add</span>
+<span class="truncate">Add New User</span>
+</button>
+</div>
+<!-- Search and Filters -->
+<div class="mb-6 bg-white dark:bg-background-dark p-4 rounded-xl shadow-sm">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="col-span-1 md:col-span-2">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-gray-400 dark:text-gray-500 flex bg-gray-100 dark:bg-gray-800 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-gray-800 dark:text-gray-200 focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-gray-100 dark:bg-gray-800 h-full placeholder:text-gray-400 dark:placeholder:text-gray-500 px-4 text-base font-normal leading-normal" placeholder="Search by name, username, or email..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex h-12 w-full shrink-0 items-center justify-between gap-x-2 rounded-lg bg-gray-100 dark:bg-gray-800 px-4 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<p>Filter by Role</p>
+<span class="material-symbols-outlined">arrow_drop_down</span>
+</button>
+<button class="flex h-12 w-full shrink-0 items-center justify-between gap-x-2 rounded-lg bg-gray-100 dark:bg-gray-800 px-4 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<p>Filter by Status</p>
+<span class="material-symbols-outlined">arrow_drop_down</span>
+</button>
+</div>
+</div>
+</div>
+<!-- User Table -->
+<div class="overflow-x-auto bg-white dark:bg-background-dark rounded-xl shadow-sm">
+<table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+<thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+<tr>
+<th class="p-4" scope="col">
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary dark:focus:ring-primary dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" id="checkbox-all-search" type="checkbox"/>
+<label class="sr-only" for="checkbox-all-search">checkbox</label>
+</div>
+</th>
+<th class="px-6 py-3" scope="col">User</th>
+<th class="px-6 py-3" scope="col">Email</th>
+<th class="px-6 py-3" scope="col">Role</th>
+<th class="px-6 py-3" scope="col">Status</th>
+<th class="px-6 py-3" scope="col">Last Login</th>
+<th class="px-6 py-3" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-white border-b dark:bg-background-dark dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800">
+<td class="w-4 p-4">
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary dark:focus:ring-primary dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" id="checkbox-table-search-1" type="checkbox"/>
+<label class="sr-only" for="checkbox-table-search-1">checkbox</label>
+</div>
+</td>
+<th class="flex items-center px-6 py-4 text-gray-900 whitespace-nowrap dark:text-white" scope="row">
+<img class="w-10 h-10 rounded-full" data-alt="John Doe's profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6vZNTH9gOttAUulz25mee901_eYlqp2eD0WNmE9LBGXHzIesflPm5u7WkgUNjUmDA9ORoudaBoJi13ZPIbx26GR2eg7x67qDU2IhjPBeIzF-daJSExU1fFdIj_iTvv13QcOl3HTPS631KZjtodKQrMsKwgE3eNnPCdNcs_xSYW09O6cPJANB7JJLIBlf7D_DGWBYG6qfWaZRQSKaxYFi-xXPUEEkBNu8HkY8HPL4SV1DLxCxOI1vnNHdAriIzLTJ5bNyhgrz2gUc"/>
+<div class="pl-3">
+<div class="text-base font-semibold">John Doe</div>
+<div class="font-normal text-gray-500">johndoe</div>
+</div>
+</th>
+<td class="px-6 py-4">john.doe@example.com</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 text-xs font-medium text-blue-800 bg-blue-100 rounded-full dark:bg-blue-900 dark:text-blue-300">Parent</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="h-2.5 w-2.5 rounded-full bg-green-500 mr-2"></div> Active
+                                    </div>
+</td>
+<td class="px-6 py-4">2023-10-27</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-2">
+<button class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-gray-400">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-gray-400">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="p-2 text-red-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-base">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="bg-white border-b dark:bg-background-dark dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800">
+<td class="w-4 p-4">
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary dark:focus:ring-primary dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" id="checkbox-table-search-2" type="checkbox"/>
+<label class="sr-only" for="checkbox-table-search-2">checkbox</label>
+</div>
+</td>
+<th class="flex items-center px-6 py-4 text-gray-900 whitespace-nowrap dark:text-white" scope="row">
+<img class="w-10 h-10 rounded-full" data-alt="Jane Smith's profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByF-5QJe8FM0cK4TJo0xEU0tg4QzTDeAImSB3K395I3jX90k-cS3FUv5E43ILyt1Z-fiqfOGTmbYraFWJ-_9-3Xqesrd7KRk2S8nJmyTBRsVJXR8U2tIdm4PGH6DzRiADooDE-aLEXQGg5qhyY1vuXhiCJ37UmzJ5MgQL57oKGuAhN7sUTvvYeK0MXWyx7wa-ZIxeIM4POr2yjY8UdTvjg5tWAVWtWLiZSw1c7cMu8kQ6G91-_gxfqzgV4zpEYcmCtOK5UpSaM3gY"/>
+<div class="pl-3">
+<div class="text-base font-semibold">Jane Smith</div>
+<div class="font-normal text-gray-500">janesmith</div>
+</div>
+</th>
+<td class="px-6 py-4">jane.smith@example.com</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 text-xs font-medium text-purple-800 bg-purple-100 rounded-full dark:bg-purple-900 dark:text-purple-300">Child</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="h-2.5 w-2.5 rounded-full bg-green-500 mr-2"></div> Active
+                                    </div>
+</td>
+<td class="px-6 py-4">2023-10-26</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-2">
+<button class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-gray-400">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-gray-400">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="p-2 text-red-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-base">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="bg-white border-b dark:bg-background-dark dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800">
+<td class="w-4 p-4">
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary dark:focus:ring-primary dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" id="checkbox-table-search-3" type="checkbox"/>
+<label class="sr-only" for="checkbox-table-search-3">checkbox</label>
+</div>
+</td>
+<th class="flex items-center px-6 py-4 text-gray-900 whitespace-nowrap dark:text-white" scope="row">
+<img class="w-10 h-10 rounded-full" data-alt="Peter Jones's profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsi--4Xjv_PHu5hBzqydxZx0Hlj1CWPqpVn_BGoFIOrSGZNPEjb7MyO5LiyoOX-KaKpePz0KmyX-mP1a-6e4eAnZBCRH6eBHeBsgRnxm-E1Ra1CnoQ9ujoGD-VQTQbAGCnybk6CGNqD8vLXxBx8p4_8yUeDGnp71bxqVXiobcl_3en54MRxf0Uhc1sw4CBpc8hDbv3Gq0vUt3u-CXRIm-JGKE8y1H7x5NoRuOtjvglZiEVcArb_reyq5wZb-1vH1yyk8ji4LBtS4M"/>
+<div class="pl-3">
+<div class="text-base font-semibold">Peter Jones</div>
+<div class="font-normal text-gray-500">peterjones</div>
+</div>
+</th>
+<td class="px-6 py-4">peter.jones@example.com</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 text-xs font-medium text-yellow-800 bg-yellow-100 rounded-full dark:bg-yellow-900 dark:text-yellow-300">Watcher</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="h-2.5 w-2.5 rounded-full bg-gray-400 mr-2"></div> Inactive
+                                    </div>
+</td>
+<td class="px-6 py-4">2023-10-25</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-2">
+<button class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-gray-400">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-gray-400">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="p-2 text-red-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-base">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="bg-white border-b dark:bg-background-dark dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800">
+<td class="w-4 p-4">
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary dark:focus:ring-primary dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" id="checkbox-table-search-4" type="checkbox"/>
+<label class="sr-only" for="checkbox-table-search-4">checkbox</label>
+</div>
+</td>
+<th class="flex items-center px-6 py-4 text-gray-900 whitespace-nowrap dark:text-white" scope="row">
+<img class="w-10 h-10 rounded-full" data-alt="Mary Williams's profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgf73SFlQRHTznUNAcYBKA_JIVr76_m63DCuqmklr12wLGlEhM29jHqeq5OEAAV79xwXYTxk4jjqhvLDiUxt7hms8H7Cq_7bYM6GZ5aBcCxgORz9r6OdrXubPRlDjOBO98AZ1_b_EsAShd-njJvYPHAiqBYWb9kk-cgJgnig54toTuchgKIY6nx641GNzTuAH-2CvqZ_2CYYbjaDQJ7awHRxqnYFOYxZU8mNuNNiGnmKqJ0pnsRPyGJqOPFx670RywGxZGlr0DiU0"/>
+<div class="pl-3">
+<div class="text-base font-semibold">Mary Williams</div>
+<div class="font-normal text-gray-500">marywilliams</div>
+</div>
+</th>
+<td class="px-6 py-4">mary.williams@example.com</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 text-xs font-medium text-green-800 bg-green-100 rounded-full dark:bg-green-900 dark:text-green-300">Teacher</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="h-2.5 w-2.5 rounded-full bg-green-500 mr-2"></div> Active
+                                    </div>
+</td>
+<td class="px-6 py-4">2023-10-27</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-2">
+<button class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-gray-400">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-gray-400">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="p-2 text-red-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-base">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="bg-white dark:bg-background-dark hover:bg-gray-50 dark:hover:bg-gray-800">
+<td class="w-4 p-4">
+<div class="flex items-center">
+<input class="w-4 h-4 text-primary bg-gray-100 border-gray-300 rounded focus:ring-primary dark:focus:ring-primary dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600" id="checkbox-table-search-5" type="checkbox"/>
+<label class="sr-only" for="checkbox-table-search-5">checkbox</label>
+</div>
+</td>
+<th class="flex items-center px-6 py-4 text-gray-900 whitespace-nowrap dark:text-white" scope="row">
+<img class="w-10 h-10 rounded-full" data-alt="David Brown's profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzIUKIcVDX-_dK7GXbaka_mtK4V_Mmaz5sb5rYeUx5eS-I545nrIjqYM0C5Xy_IRscaO7BwoIDRe_ks81bp_RwDF8UJmul_bp7vnDLo_jlTMGEn6fZoBni0BcsqaKklaJbu-u-kkbnIR66MvOxvKT5yxXNVcGsUGRdRRZLDfRJ4jofH8Qi7Yr7cgWbvRTpO2v3nCqTMPMl3DW5M8yIZ4m-7T-0HfbZ13f7UMfhwdYqFMZDRVVUQVV8zGG309vCUN1S6DcBt6SfrGw"/>
+<div class="pl-3">
+<div class="text-base font-semibold">David Brown</div>
+<div class="font-normal text-gray-500">davidbrown</div>
+</div>
+</th>
+<td class="px-6 py-4">david.brown@example.com</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 text-xs font-medium text-blue-800 bg-blue-100 rounded-full dark:bg-blue-900 dark:text-blue-300">Parent</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<div class="h-2.5 w-2.5 rounded-full bg-red-500 mr-2"></div> Deactivated
+                                    </div>
+</td>
+<td class="px-6 py-4">2023-10-24</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-2">
+<button class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-gray-400">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-gray-400">
+<span class="material-symbols-outlined text-base">edit</span>
+</button>
+<button class="p-2 text-red-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-base">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<nav aria-label="Table navigation" class="flex items-center justify-between p-4">
+<span class="text-sm font-normal text-gray-500 dark:text-gray-400">Showing <span class="font-semibold text-gray-900 dark:text-white">1-5</span> of <span class="font-semibold text-gray-900 dark:text-white">100</span></span>
+<ul class="inline-flex -space-x-px text-sm h-8">
+<li>
+<a class="flex items-center justify-center px-3 h-8 ml-0 leading-tight text-gray-500 bg-white border border-gray-300 rounded-l-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white" href="#">Previous</a>
+</li>
+<li>
+<a class="flex items-center justify-center px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white" href="#">1</a>
+</li>
+<li>
+<a class="flex items-center justify-center px-3 h-8 leading-tight text-primary bg-primary/10 border border-primary hover:bg-primary/20 hover:text-primary dark:bg-gray-700 dark:border-gray-600 dark:text-white" href="#">2</a>
+</li>
+<li>
+<a class="flex items-center justify-center px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white" href="#">3</a>
+</li>
+<li>
+<a class="flex items-center justify-center px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 rounded-r-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white" href="#">Next</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</main>
+</div>
+</body></html>

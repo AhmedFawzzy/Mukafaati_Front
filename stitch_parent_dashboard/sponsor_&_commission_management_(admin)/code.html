@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sponsor Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-background-dark dark:border-r dark:border-slate-800 flex flex-col justify-between p-4">
+<div class="flex flex-col gap-8">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="My Reward app logo" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAuVv2QsOx4P-04awDk0CmLsX6ysDIraUx0PHt0vjXv9VJmCr5xX1X4hpZEauVCE-ZiPBB288hU3Xxp42OJuDgrGbAsRAm6Dk4LK7-ftzhIYqZSjrD0NUEDYctPwAfud86FMc53QqEQY23EtMaBDNE3jRYf6DOgsIOxFYixnkEA23U761fZzA0L-Ic5t7TG5HoIa68iszNj3jpUIxDY-DS1TstZJQp6m-n_twGs9LdgImhFvVzm8TULpYdJ3dbKSvPEtXKPAYXY-20');"></div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-slate-50 text-base font-medium leading-normal">Admin</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">My Reward</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">groups</span>
+<p class="text-sm font-medium leading-normal">Children</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<p class="text-sm font-medium leading-normal">Tasks</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<p class="text-sm font-medium leading-normal">Rewards</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<p class="text-sm font-medium leading-normal">Sponsors</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<p class="text-sm font-medium leading-normal">Help</p>
+</a>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-50 text-sm font-bold leading-normal tracking-[0.015em] hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="truncate">Logout</span>
+</button>
+</div>
+</aside>
+<!-- Main content -->
+<main class="flex-1 p-8">
+<div class="max-w-7xl mx-auto">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+<h1 class="text-slate-900 dark:text-slate-50 text-4xl font-black leading-tight tracking-[-0.033em]">Sponsor Management</h1>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined mr-2">add</span>
+<span class="truncate">Add Sponsor</span>
+</button>
+</div>
+<!-- Search Bar -->
+<div class="mb-6">
+<label class="flex flex-col h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-slate-500 dark:text-slate-400 flex bg-white dark:bg-slate-800 items-center justify-center pl-4 rounded-l-lg border border-slate-200 dark:border-slate-700 border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-slate-50 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:border-primary h-full placeholder:text-slate-500 dark:placeholder:text-slate-400 px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search by sponsor name..." value=""/>
+</div>
+</label>
+</div>
+<!-- Table -->
+<div class="@container">
+<div class="overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+<table class="w-full">
+<thead class="bg-slate-50 dark:bg-slate-900/50">
+<tr>
+<th class="px-6 py-4 text-left text-slate-900 dark:text-slate-50 text-sm font-medium leading-normal">Sponsor Name</th>
+<th class="px-6 py-4 text-left text-slate-900 dark:text-slate-50 text-sm font-medium leading-normal">Contact Information</th>
+<th class="px-6 py-4 text-left text-slate-900 dark:text-slate-50 text-sm font-medium leading-normal">Commission Rate</th>
+<th class="px-6 py-4 text-left text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+<tr>
+<td class="px-6 py-4 text-slate-900 dark:text-slate-50 text-sm font-normal leading-normal">Nike</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">nike@gmail.com</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">5%</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm font-bold leading-normal tracking-[0.015em]">
+<div class="flex gap-4">
+<button class="text-primary hover:text-primary/80 transition-colors"><span class="material-symbols-outlined text-xl">edit</span></button>
+<button class="text-red-500 hover:text-red-400 transition-colors"><span class="material-symbols-outlined text-xl">delete</span></button>
+</div>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-slate-900 dark:text-slate-50 text-sm font-normal leading-normal">Adidas</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">adidas@gmail.com</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">4.5%</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm font-bold leading-normal tracking-[0.015em]">
+<div class="flex gap-4">
+<button class="text-primary hover:text-primary/80 transition-colors"><span class="material-symbols-outlined text-xl">edit</span></button>
+<button class="text-red-500 hover:text-red-400 transition-colors"><span class="material-symbols-outlined text-xl">delete</span></button>
+</div>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-slate-900 dark:text-slate-50 text-sm font-normal leading-normal">Puma</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">puma@gmail.com</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">4%</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm font-bold leading-normal tracking-[0.015em]">
+<div class="flex gap-4">
+<button class="text-primary hover:text-primary/80 transition-colors"><span class="material-symbols-outlined text-xl">edit</span></button>
+<button class="text-red-500 hover:text-red-400 transition-colors"><span class="material-symbols-outlined text-xl">delete</span></button>
+</div>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 text-slate-900 dark:text-slate-50 text-sm font-normal leading-normal">Reebok</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">reebok@gmail.com</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">3.5%</td>
+<td class="px-6 py-4 text-slate-500 dark:text-slate-400 text-sm font-bold leading-normal tracking-[0.015em]">
+<div class="flex gap-4">
+<button class="text-primary hover:text-primary/80 transition-colors"><span class="material-symbols-outlined text-xl">edit</span></button>
+<button class="text-red-500 hover:text-red-400 transition-colors"><span class="material-symbols-outlined text-xl">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-center pt-8">
+<a class="flex size-10 items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">chevron_left</span>
+</a>
+<a class="text-sm font-bold leading-normal tracking-[0.015em] flex size-10 items-center justify-center text-white bg-primary rounded-full" href="#">1</a>
+<a class="text-sm font-normal leading-normal flex size-10 items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-primary/10 hover:text-primary dark:hover:text-primary rounded-full transition-colors" href="#">2</a>
+<a class="text-sm font-normal leading-normal flex size-10 items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-primary/10 hover:text-primary dark:hover:text-primary rounded-full transition-colors" href="#">3</a>
+<span class="text-sm font-normal leading-normal flex size-10 items-center justify-center text-slate-500 dark:text-slate-400 rounded-full">...</span>
+<a class="text-sm font-normal leading-normal flex size-10 items-center justify-center text-slate-500 dark:text-slate-400 hover:bg-primary/10 hover:text-primary dark:hover:text-primary rounded-full transition-colors" href="#">10</a>
+<a class="flex size-10 items-center justify-center text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">chevron_right</span>
+</a>
+</div>
+</div>
+</main>
+</div>
+</body></html>

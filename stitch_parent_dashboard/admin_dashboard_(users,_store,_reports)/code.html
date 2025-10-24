@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Dashboard - My Reward</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4A90E2",
+                        "secondary": "#50E3C2",
+                        "accent": "#F8E71C",
+                        "background-light": "#F2F2F2",
+                        "background-dark": "#101922",
+                        "text-light": "#4A4A4A",
+                        "text-dark": "#F2F2F2",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 1,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="flex h-full grow flex-row">
+<aside class="flex flex-col gap-4 p-4 bg-white dark:bg-background-dark border-r border-gray-200 dark:border-gray-700 w-64">
+<div class="flex items-center gap-3 p-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Admin avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCmT7zUbcvyvOOod3aaNWUQApDP2ssoasPi6oR1gZVeXJV-4RgYPJueIyU54SrXOo1R-sMFhz8wQUPlvWzkiv1DdIf7HLObZQ02mAV2gTXpgxVOqPGBjUWKoSsvkUS5LAQ9qGFVmMB2S64gDf9IV3xixE9WP6hNXYJliwtQKOip_ATw8F4YLs8PPohupyaTTOm0x87kiKXBImxWq6vR7we9XOE2qNeBZ5xF-nPTrIuOHGdgTgsXtBbuz6IzGOJEfHyVKMg8_Th8DPI");'></div>
+<div class="flex flex-col">
+<h1 class="text-text-light dark:text-text-dark text-base font-medium leading-normal">Admin</h1>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">admin@myreward.com</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-light dark:text-text-dark hover:bg-primary/10" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium leading-normal">Users</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-light dark:text-text-dark hover:bg-primary/10" href="#">
+<span class="material-symbols-outlined">store</span>
+<p class="text-sm font-medium leading-normal">Reward Store</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-light dark:text-text-dark hover:bg-primary/10" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<p class="text-sm font-medium leading-normal">Reports</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-light dark:text-text-dark hover:bg-primary/10" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+</nav>
+</aside>
+<main class="flex-1 p-8">
+<div class="flex flex-wrap justify-between gap-3 p-4">
+<p class="text-text-light dark:text-text-dark text-4xl font-black leading-tight tracking-tight">Admin Dashboard</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+<div class="flex flex-1 flex-col gap-2 rounded-lg p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+<p class="text-text-light dark:text-text-dark text-base font-medium leading-normal">Total Active Users</p>
+<p class="text-text-light dark:text-text-dark tracking-light text-3xl font-bold leading-tight">1,234</p>
+<p class="text-secondary text-base font-medium leading-normal">+12% this week</p>
+</div>
+<div class="flex flex-1 flex-col gap-2 rounded-lg p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+<p class="text-text-light dark:text-text-dark text-base font-medium leading-normal">Total Rewards Redeemed</p>
+<p class="text-text-light dark:text-text-dark tracking-light text-3xl font-bold leading-tight">567</p>
+<p class="text-secondary text-base font-medium leading-normal">+5% last 30 days</p>
+</div>
+<div class="flex flex-1 flex-col gap-2 rounded-lg p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+<p class="text-text-light dark:text-text-dark text-base font-medium leading-normal">Pending Tasks</p>
+<p class="text-text-light dark:text-text-dark tracking-light text-3xl font-bold leading-tight">89</p>
+<p class="text-red-500 text-base font-medium leading-normal">-2% from yesterday</p>
+</div>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6 p-4">
+<div class="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-text-light dark:text-text-dark text-xl font-bold leading-tight">User Management</h2>
+<button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                                Add User
+                            </button>
+</div>
+<p class="text-gray-500 dark:text-gray-400 mb-4 text-sm">View, edit, and manage user roles and permissions.</p>
+<div class="mb-4">
+<label class="flex flex-col min-w-40 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-10">
+<div class="text-gray-400 flex border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 items-center justify-center pl-3 rounded-l-lg" data-icon="MagnifyingGlass">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-text-light dark:text-text-dark focus:outline-none focus:ring-2 focus:ring-primary border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 h-full placeholder:text-gray-400 px-4 text-sm font-normal" placeholder="Search users..."/>
+</div>
+</label>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+<thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+<tr>
+<th class="px-6 py-3" scope="col">User ID</th>
+<th class="px-6 py-3" scope="col">Name</th>
+<th class="px-6 py-3" scope="col">Role</th>
+<th class="px-6 py-3" scope="col">Last Active</th>
+<th class="px-6 py-3" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
+<td class="px-6 py-4">USR-001</td>
+<td class="px-6 py-4">John Doe</td>
+<td class="px-6 py-4">Parent</td>
+<td class="px-6 py-4">2023-10-27</td>
+<td class="px-6 py-4 flex gap-2">
+<button class="text-primary hover:text-primary/80"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-red-500 hover:text-red-400"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
+<td class="px-6 py-4">USR-002</td>
+<td class="px-6 py-4">Jane Smith</td>
+<td class="px-6 py-4">Child</td>
+<td class="px-6 py-4">2023-10-26</td>
+<td class="px-6 py-4 flex gap-2">
+<button class="text-primary hover:text-primary/80"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-red-500 hover:text-red-400"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-text-light dark:text-text-dark text-xl font-bold leading-tight">Reward Store Management</h2>
+<button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                                Add Reward
+                            </button>
+</div>
+<p class="text-gray-500 dark:text-gray-400 mb-4 text-sm">Add, edit, and track inventory for rewards in the store.</p>
+<div class="mb-4">
+<label class="flex flex-col min-w-40 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-10">
+<div class="text-gray-400 flex border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 items-center justify-center pl-3 rounded-l-lg" data-icon="MagnifyingGlass">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-text-light dark:text-text-dark focus:outline-none focus:ring-2 focus:ring-primary border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 h-full placeholder:text-gray-400 px-4 text-sm font-normal" placeholder="Search rewards..."/>
+</div>
+</label>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+<thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+<tr>
+<th class="px-6 py-3" scope="col">Item ID</th>
+<th class="px-6 py-3" scope="col">Name</th>
+<th class="px-6 py-3" scope="col">Point Cost</th>
+<th class="px-6 py-3" scope="col">Stock Level</th>
+<th class="px-6 py-3" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
+<td class="px-6 py-4">RWD-001</td>
+<td class="px-6 py-4">Video Game</td>
+<td class="px-6 py-4">1000</td>
+<td class="px-6 py-4">10 <span class="text-yellow-500">(Low Stock)</span></td>
+<td class="px-6 py-4 flex gap-2">
+<button class="text-primary hover:text-primary/80"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-red-500 hover:text-red-400"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
+<td class="px-6 py-4">RWD-002</td>
+<td class="px-6 py-4">Ice Cream</td>
+<td class="px-6 py-4">200</td>
+<td class="px-6 py-4">50</td>
+<td class="px-6 py-4 flex gap-2">
+<button class="text-primary hover:text-primary/80"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-red-500 hover:text-red-400"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="p-4">
+<div class="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
+<h2 class="text-text-light dark:text-text-dark text-xl font-bold leading-tight mb-4">Reports</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<a class="block p-4 rounded-lg bg-primary/10 hover:bg-primary/20" href="#">
+<h3 class="font-semibold text-primary">Task Completion Rates</h3>
+<p class="text-sm text-gray-600 dark:text-gray-400">View trends over time.</p>
+</a>
+<a class="block p-4 rounded-lg bg-primary/10 hover:bg-primary/20" href="#">
+<h3 class="font-semibold text-primary">Reward Redemption Trends</h3>
+<p class="text-sm text-gray-600 dark:text-gray-400">Analyze popular rewards.</p>
+</a>
+<a class="block p-4 rounded-lg bg-primary/10 hover:bg-primary/20" href="#">
+<h3 class="font-semibold text-primary">User Activity Log</h3>
+<p class="text-sm text-gray-600 dark:text-gray-400">Track user actions.</p>
+</a>
+</div>
+<div class="mt-6">
+<h3 class="text-lg font-semibold mb-2 text-text-light dark:text-text-dark">Reward Redemption by Category</h3>
+<div class="w-full h-64 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+<!-- Placeholder for Pie Chart -->
+<p class="text-gray-400">Pie Chart Placeholder</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

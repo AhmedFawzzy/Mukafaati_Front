@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Edit User Account</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#137fec",
+                "background-light": "#f6f7f8",
+                "background-dark": "#101922",
+              },
+              fontFamily: {
+                "display": ["Inter", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-white">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="flex h-full grow flex-row">
+<div class="w-64 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 flex flex-col">
+<div class="flex h-full min-h-[700px] flex-col justify-between p-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Admin avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBdVrepeZ530h-LFLjH9n7BJJXHk-MhpNlNruM-5EvNKPQmQj_UePtsohtDOAqyUjBCvb01UIRCXsfrpODKjaTCA-rpjYMadqC4iuRmJD9StQEVCnYY51vde6cdOO0CWWagvqdHNmAkuDOnQDfiq0xUt5eUvIfKyYml0ZXUDhM2WfKdgerLvhgnqd39439vnHUyebJESzUCHF-digf9BWDhvQip1sa6J1WsrusZxfzDNUEqna_wXZwiILVj5A97jxlTHT7coVBHaP4");'></div>
+<div class="flex flex-col">
+<h1 class="text-gray-900 dark:text-white text-base font-medium leading-normal">Admin</h1>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-normal leading-normal">admin@myreward.com</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<p class="text-sm font-medium leading-normal">Tasks</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<p class="text-sm font-medium leading-normal">Rewards</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+<p class="text-sm font-medium leading-normal">Users</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90">
+<span class="truncate">Logout</span>
+</button>
+</div>
+</div>
+</div>
+<main class="flex-1 p-8">
+<div class="max-w-4xl mx-auto">
+<div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+<p class="text-gray-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Edit John Doe's Account</p>
+</div>
+<div class="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-8">
+<h2 class="text-gray-900 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pb-6">User Information</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<label class="flex flex-col">
+<p class="text-gray-800 dark:text-gray-200 text-base font-medium leading-normal pb-2">Name</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-700 bg-background-light dark:bg-background-dark h-14 placeholder:text-gray-500 p-4 text-base font-normal leading-normal" value="John Doe"/>
+</label>
+<label class="flex flex-col">
+<p class="text-gray-800 dark:text-gray-200 text-base font-medium leading-normal pb-2">Email Address</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-700 bg-background-light dark:bg-background-dark h-14 placeholder:text-gray-500 p-4 text-base font-normal leading-normal" value="john.doe@example.com"/>
+</label>
+</div>
+<h2 class="text-gray-900 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pt-8 pb-6">Account Settings</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<label class="flex flex-col">
+<p class="text-gray-800 dark:text-gray-200 text-base font-medium leading-normal pb-2">Role</p>
+<select class="form-select flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-gray-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-gray-300 dark:border-gray-700 bg-background-light dark:bg-background-dark h-14 p-4 text-base font-normal leading-normal">
+<option>Parent</option>
+<option selected="">Child</option>
+<option>Administrator</option>
+</select>
+</label>
+<div class="flex flex-col">
+<p class="text-gray-800 dark:text-gray-200 text-base font-medium leading-normal pb-2">Account Status</p>
+<div class="flex items-center gap-4 h-14">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="form-radio h-4 w-4 text-primary focus:ring-primary/50" name="status" type="radio"/>
+<span class="text-gray-700 dark:text-gray-300">Active</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="form-radio h-4 w-4 text-primary focus:ring-primary/50" name="status" type="radio"/>
+<span class="text-gray-700 dark:text-gray-300">Inactive</span>
+</label>
+</div>
+</div>
+</div>
+<div class="mt-6">
+<p class="text-gray-800 dark:text-gray-200 text-base font-medium leading-normal pb-2">Permissions</p>
+<div class="space-y-3">
+<label class="flex items-center gap-3 bg-background-light dark:bg-background-dark p-3 rounded-lg border border-gray-200 dark:border-gray-800">
+<input checked="" class="form-checkbox h-5 w-5 rounded text-primary focus:ring-primary/50" type="checkbox"/>
+<span class="text-gray-700 dark:text-gray-300">Manage Tasks</span>
+</label>
+<label class="flex items-center gap-3 bg-background-light dark:bg-background-dark p-3 rounded-lg border border-gray-200 dark:border-gray-800">
+<input checked="" class="form-checkbox h-5 w-5 rounded text-primary focus:ring-primary/50" type="checkbox"/>
+<span class="text-gray-700 dark:text-gray-300">Approve Rewards</span>
+</label>
+<label class="flex items-center gap-3 bg-background-light dark:bg-background-dark p-3 rounded-lg border border-gray-200 dark:border-gray-800">
+<input class="form-checkbox h-5 w-5 rounded text-primary focus:ring-primary/50" type="checkbox"/>
+<span class="text-gray-700 dark:text-gray-300">Administer Accounts</span>
+</label>
+</div>
+</div>
+<h2 class="text-gray-900 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em] pt-8 pb-6">Account Management</h2>
+<div>
+<p class="text-gray-800 dark:text-gray-200 text-base font-medium leading-normal pb-2">Password</p>
+<button class="flex min-w-[84px] max-w-[240px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm font-bold leading-normal tracking-[0.015em] hover:bg-gray-300 dark:hover:bg-gray-600">
+<span class="truncate">Reset Password</span>
+</button>
+</div>
+<div class="flex justify-end gap-4 mt-12 pt-6 border-t border-gray-200 dark:border-gray-800">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-base font-bold leading-normal tracking-[0.015em] hover:bg-gray-300 dark:hover:bg-gray-600">
+<span class="truncate">Cancel</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90">
+<span class="truncate">Save Changes</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

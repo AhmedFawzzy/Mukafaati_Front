@@ -9,11 +9,9 @@ const Index = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  // Redirect users based on their role
+  // Redirect Child users to tasks page since they don't have access to dashboard
   useEffect(() => {
     if (user?.role === 'Child') {
-      navigate('/tasks', { replace: true });
-    } else if (user?.role === 'Parent') {
       navigate('/tasks', { replace: true });
     }
   }, [user?.role, navigate]);

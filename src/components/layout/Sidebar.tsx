@@ -63,20 +63,12 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
   ];
 
   const isActivePath = (path: string) => {
-    // For Child role users, consider wallet page as the dashboard
-    if (user?.role === 'Child' && path === '/' && location.pathname === '/wallet') {
-      return true;
-    }
     return location.pathname === path;
   };
 
   const handleNavigation = (path: string) => {
-    // For Child role users, redirect dashboard to wallet
-    if (user?.role === 'Child' && path === '/') {
-      navigate('/wallet');
-    } else {
-      navigate(path);
-    }
+    // Navigate to the specified path
+    navigate(path);
     onClose(); // Close sidebar on mobile after navigation
   };
 

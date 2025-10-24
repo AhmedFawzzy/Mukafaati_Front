@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reward Store Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full">
+<!-- Sidebar -->
+<aside class="w-64 bg-white dark:bg-background-dark/50 p-4 flex flex-col justify-between border-r border-gray-200 dark:border-gray-700">
+<div>
+<div class="flex items-center gap-3 mb-8">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Admin avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDoGJtp6harN1o2dEWayZI326HnpDtsL0qK0Wm-lYJuFzzTY2GBk9dL709ymFaAGErk-nxokmYSpBe9s_wvUh2X8maFE7y6OqG3JIouk14SrvBNFtZRBRKFYrx7hqhb2bz2BhJFMmX6mLgI4vUECS-y9UwPJPFGNQUlC4Xk59Dn9qntuRQBqwMHoi1SIQPVzprOriZjSXYkLpQjE2UKWDgErn7U8B4mtJhUa9EsGhQ_2SaHuXdtTkRBwt2-BkrbkzoaIfw15EcVzzg');"></div>
+<div class="flex flex-col">
+<h1 class="text-gray-900 dark:text-white text-base font-medium">Admin</h1>
+<p class="text-gray-500 dark:text-gray-400 text-sm">My Reward</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-primary/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-primary/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-gray-700 dark:text-gray-300 hover:bg-primary/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<span class="text-sm font-medium">Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-primary bg-primary/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">store</span>
+<span class="text-sm font-medium">Reward Store</span>
+</a>
+</nav>
+</div>
+<button class="flex items-center justify-center w-full h-10 px-4 mt-8 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">
+<span>Logout</span>
+</button>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8">
+<div class="max-w-7xl mx-auto">
+<!-- Header -->
+<header class="flex flex-wrap justify-between items-center gap-4 mb-6">
+<h1 class="text-gray-900 dark:text-white text-4xl font-black tracking-tighter">Reward Store Management</h1>
+<button class="flex items-center justify-center min-w-[84px] h-10 px-4 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">
+<span class="material-symbols-outlined mr-2">add</span>
+<span>Add New Reward</span>
+</button>
+</header>
+<!-- Search and Filters -->
+<div class="flex flex-wrap gap-4 mb-6">
+<div class="flex-1 min-w-[250px]">
+<label class="flex flex-col h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-gray-500 dark:text-gray-400 flex bg-white dark:bg-background-dark/50 items-center justify-center pl-4 rounded-l-lg border border-gray-200 dark:border-gray-700 border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark/50 h-full placeholder:text-gray-500 dark:placeholder:text-gray-400 px-4 text-base font-normal" placeholder="Search by reward name" value=""/>
+</div>
+</label>
+</div>
+<div class="flex gap-3">
+<button class="flex h-12 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-background-dark/50 border border-gray-200 dark:border-gray-700 px-4 hover:bg-gray-50 dark:hover:bg-gray-800">
+<p class="text-gray-700 dark:text-gray-300 text-sm font-medium">Status</p>
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400">expand_more</span>
+</button>
+<button class="flex h-12 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-background-dark/50 border border-gray-200 dark:border-gray-700 px-4 hover:bg-gray-50 dark:hover:bg-gray-800">
+<p class="text-gray-700 dark:text-gray-300 text-sm font-medium">Sponsor</p>
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Rewards Table -->
+<div class="bg-white dark:bg-background-dark/50 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left">
+<thead class="bg-gray-50 dark:bg-gray-800 text-xs text-gray-700 dark:text-gray-400 uppercase tracking-wider">
+<tr>
+<th class="px-6 py-3" scope="col">Reward Name</th>
+<th class="px-6 py-3" scope="col">Cost</th>
+<th class="px-6 py-3" scope="col">Stock</th>
+<th class="px-6 py-3" scope="col">Sponsor</th>
+<th class="px-6 py-3 text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-white dark:bg-background-dark/50 border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800">
+<th class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap flex items-center gap-4" scope="row">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-10" data-alt="Red sports shoe" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAXqxB-KEm7gz9WrDAqCPePAiYvk6QOUzxmqbeSq4oW0lBs0RDYCmJNrMMdxjz7gwPA9iJhd4qv7hfBc7mwV9lLcRkeu2-X2V0kirCesFJy3Fy5vtcMIh3hhICyRNHAUP93nDV_rXyS3vIw3mg7s8p2uwGj9pnJRpzoAec0r3xrSfyi-QFQRfHAMLbIN_Ez2ib2c85Lu_8ayYZSpUGR0qk7qPZzvyNX6C45vUmLqFSddh011urts80FmFxETzz6i540jGggE3lFb-Y');"></div>
+<span>Red Sports Shoe</span>
+</th>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">5000 points</td>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">12</td>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">Nike</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" title="Edit">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-red-500 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/50" title="Delete">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="bg-white dark:bg-background-dark/50 border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800">
+<th class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap flex items-center gap-4" scope="row">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-10" data-alt="Colorful sneaker" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAxqtPgnH9wmV6BNMXsQ49ORDKhCvTqbgi9ADCbjGk5tfLIJAjPt_ti8Co379sIL1j7LEVPpXje7nhs7rb350ShJH0mOulnXLbABzYJerjiuqB6jVTJN5-zj4Jw2OT8Vfbwmp4kOwgLrA5BjvYbiiB21c9ydkEhHJqVXoSxfJe6r8UEy5tZJURMMmvAOgKH6_cL3fXnExpIzwl6oCCuBlhwRRn14D3gQSpZzh-A-J8uqQ0E4wMtZYaZA1YklMgwiBl3k8B7eLKyc4s');"></div>
+<span>Colorful Sneaker</span>
+</th>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">6000 points</td>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">8</td>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">Adidas</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" title="Edit">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-red-500 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/50" title="Delete">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="bg-white dark:bg-background-dark/50 border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800">
+<th class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap flex items-center gap-4" scope="row">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-10" data-alt="Classic wrist watch" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAqaOgJWVL-a2fFTP6TmKlGNF4qlsTMgBGPgk7vet3R1wPyV85i3eRacRPb3k4bBGw-hqgstkCCkCbdrV6nAU95ds6h7q9ylitC5JOsmK0fXGxI6qPpFmDrbLVRV8LeWKo6GrLm2c23-056GXolSeylZ0kJ5-3X44ecsh09mPjIis8Gz8XWeJDyFRMmC2EYbitHv2V_hjEkzFuAo29lS_l3my8wHS0RNDQjvIB-UUwe0Uy1S-GARp7Hh6D4sdG6VzfS9XwrygUoIx8');"></div>
+<span>Classic Watch</span>
+</th>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">10000 points</td>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">5</td>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">Fossil</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" title="Edit">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-red-500 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/50" title="Delete">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="bg-white dark:bg-background-dark/50 border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800">
+<th class="px-6 py-4 font-medium text-gray-900 dark:text-white whitespace-nowrap flex items-center gap-4" scope="row">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-10" data-alt="Wireless headphones" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDcDEUlcZT9LNvpoJ7GNVmim0koWjSN80i0rmqSraMlig4tfnDmIuIl3K5R65XU1RDfkHeIE4DOQh7xVxyIoKDNd_bM1oS9yVOs7lGHLPL1UqafFMbwC7z5TMhQRk6ZUTZFE6JoXFKBWH0oOsqiBfwVKrKsQ_Y1CG7_s8iUuYsMOaMI6sS1ywzsYynelvvpFGgU1Z9oadbhkD45VyofgOcN_9ItQru5YAVdHkiN-j-E6pY8lS2Qh_ACXJ7jw550ouT0w5u6_l4IU3M');"></div>
+<span>Headphones</span>
+</th>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">8500 points</td>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">20</td>
+<td class="px-6 py-4 text-gray-500 dark:text-gray-400">Sony</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-gray-500 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700" title="Edit">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-red-500 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/50" title="Delete">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<nav aria-label="Table navigation" class="flex items-center justify-between p-4">
+<span class="text-sm font-normal text-gray-500 dark:text-gray-400">Showing <span class="font-semibold text-gray-900 dark:text-white">1-4</span> of <span class="font-semibold text-gray-900 dark:text-white">100</span></span>
+<ul class="inline-flex items-center -space-x-px">
+<li>
+<a class="px-3 h-8 ms-0 leading-tight text-gray-500 bg-white border border-gray-300 rounded-l-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white flex items-center" href="#">Previous</a>
+</li>
+<li>
+<a class="px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white flex items-center" href="#">1</a>
+</li>
+<li>
+<a aria-current="page" class="z-10 px-3 h-8 leading-tight text-primary bg-primary/10 border border-primary hover:bg-primary/20 dark:border-gray-700 dark:bg-gray-700 dark:text-white flex items-center" href="#">2</a>
+</li>
+<li>
+<a class="px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white flex items-center" href="#">3</a>
+</li>
+<li>
+<a class="px-3 h-8 leading-tight text-gray-500 bg-white border border-gray-300 rounded-r-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white flex items-center" href="#">Next</a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</main>
+</div>
+</body></html>

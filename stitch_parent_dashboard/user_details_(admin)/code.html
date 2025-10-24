@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Details - My Reward</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="flex flex-row h-full flex-1">
+<aside class="w-64 bg-white dark:bg-background-dark p-4 flex flex-col justify-between border-r border-slate-200 dark:border-slate-800">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2 px-3 py-2">
+<span class="material-symbols-outlined text-primary text-3xl">stars</span>
+<h1 class="text-slate-900 dark:text-white text-xl font-bold">My Reward</h1>
+</div>
+<div class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 dark:bg-primary/20 text-primary dark:text-primary" href="#">
+<span class="material-symbols-outlined">group</span>
+<p class="text-sm font-medium">Users</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<p class="text-sm font-medium">Tasks</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<p class="text-sm font-medium">Rewards</p>
+</a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Logout</span>
+</button>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<p class="text-sm font-medium">Support</p>
+</a>
+</div>
+</div>
+</aside>
+<main class="flex-1 p-8">
+<div class="max-w-4xl mx-auto">
+<div class="flex flex-wrap justify-between gap-3 p-4">
+<p class="text-slate-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em] min-w-72">User Details</p>
+</div>
+<div class="flex p-4 @container bg-white dark:bg-slate-900 rounded-xl mt-6">
+<div class="flex w-full flex-col gap-4 @[520px]:flex-row @[520px]:justify-between @[520px]:items-center">
+<div class="flex gap-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full min-h-32 w-32" data-alt="User avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA94RLIw8qJbGsd3zLwDqpyPlaGJ9yjOwxybuC_oc8UlPPVJlrnM-GU0wtXEQe_wo4BlIb1GWceKgK7aEBvzr6eOIngIQyrmtQfuO-BITRbnxH0AjMbyL7rPJkVfb30aAjqEj0gEH1wgdbRFfipKBlfEcWj9KwZ0y5IY1usU6gswutJHOjrKBhOEUQJjS7RXbsVuFkcQWMKv-JC44_y75eAIwqVPuZDGYRE7igMmzALgQn2ZHXoR11M81OpPBHtEXFgC2x-fXpKWIM");'></div>
+<div class="flex flex-col justify-center">
+<div class="flex items-center gap-3">
+<p class="text-slate-900 dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em]">Jane Doe</p>
+<span class="bg-yellow-400/20 text-yellow-600 dark:bg-yellow-500/30 dark:text-yellow-400 text-xs font-semibold px-2.5 py-0.5 rounded-full">Parent</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal leading-normal">parent</p>
+</div>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] w-full max-w-[480px] @[480px]:w-auto">
+<span class="truncate">Edit User</span>
+</button>
+</div>
+</div>
+<div class="mt-8">
+<div class="pb-3">
+<div class="flex border-b border-slate-200 dark:border-slate-800 px-4 gap-8">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-slate-900 dark:text-white pb-[13px] pt-4" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Personal Info</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 dark:text-slate-400 pb-[13px] pt-4" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Linked Accounts</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 dark:text-slate-400 pb-[13px] pt-4" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Assigned Tasks</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-slate-500 dark:text-slate-400 pb-[13px] pt-4" href="#">
+<p class="text-sm font-bold leading-normal tracking-[0.015em]">Activity Log</p>
+</a>
+</div>
+</div>
+<div class="p-4 grid grid-cols-1 md:grid-cols-2 bg-white dark:bg-slate-900 rounded-b-xl">
+<div class="flex flex-col gap-1 border-t border-solid border-slate-200 dark:border-slate-800 py-4 pr-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Full Name</p>
+<p class="text-slate-900 dark:text-white text-sm font-normal leading-normal">Jane Doe</p>
+</div>
+<div class="flex flex-col gap-1 border-t border-solid border-slate-200 dark:border-slate-800 py-4 pl-0 md:pl-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Username</p>
+<p class="text-slate-900 dark:text-white text-sm font-normal leading-normal">janedoe</p>
+</div>
+<div class="flex flex-col gap-1 border-t border-solid border-slate-200 dark:border-slate-800 py-4 pr-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Email Address</p>
+<p class="text-slate-900 dark:text-white text-sm font-normal leading-normal">jane.doe@email.com</p>
+</div>
+<div class="flex flex-col gap-1 border-t border-solid border-slate-200 dark:border-slate-800 py-4 pl-0 md:pl-2">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Account Creation Date</p>
+<p class="text-slate-900 dark:text-white text-sm font-normal leading-normal">2023-01-15</p>
+</div>
+<div class="flex flex-col gap-1 border-t border-solid border-slate-200 dark:border-slate-800 py-4 pr-2 md:col-span-2 md:pr-[50%]">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Last Login Date</p>
+<p class="text-slate-900 dark:text-white text-sm font-normal leading-normal">2023-10-26</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>
