@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import { apiService, ChildOverviewDto, ActivityItemDto, PendingApprovalDto } from "@/services/api";
 import ChildCard from "@/components/dashboard/ChildCard";
 import ActivityFeed from "@/components/dashboard/ActivityFeed";
 import PendingApprovals from "@/components/dashboard/PendingApprovals";
@@ -8,6 +9,17 @@ import PendingApprovals from "@/components/dashboard/PendingApprovals";
 const Index = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  interface ChildCardData {
+    id: string;
+    name: string;
+    age: number;
+    points: number;
+    completedTasks: number;
+    avatar?: string;
+  }
+  const [children, setChildren] = useState<ChildCardData[]>([]);
+  const [recentActivities, setRecentActivities] = useState<ActivityItemDto[]>([]);
+  const [pendingApprovals, setPendingApprovals] = useState<PendingApprovalDto[]>([]);
 
   // Redirect Child users to tasks page since they don't have access to dashboard
   useEffect(() => {
@@ -15,24 +27,33 @@ const Index = () => {
       navigate('/tasks', { replace: true });
     }
   }, [user?.role, navigate]);
-  const children = [
-    {
-      id: "1",
-      name: "Sophia",
-      age: 8,
-      points: 2500,
-      completedTasks: 12,
-      avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuBGB47c_B5Xdew6WIdXtw97-AhycLD7oMsyEvKd1m3Kpaa4hTDnGFkuRk_TlmJtgypLzcqqlx1tZSFk8JrcFgr-yxuCds_1Pca7S64qmafQxESOKRQEhndtJ8sCsZGBSXYsCrfcR1P7q1dGKu43U0x1EaD5Tas-Zb3KKxJ7Nw4dMR7RZgdAIIYqREc2I5q0r3ke4Ti0zvf4i7wXiN6Fl1OzyTVWZHsg1Rw22cyc7FvY55SB5oT6yCT1i9cT7RVeppboCeDsX2mtTus"
-    },
-    {
-      id: "2", 
-      name: "Ethan",
-      age: 10,
-      points: 3200,
-      completedTasks: 15,
-      avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuA9Hk2Im0lO9TDOHqBNzlz0g2HkDwM9x7yu-64Sv2rKRTRQ7zfajB_eMgxanuym67cWMq-rILORwGUEmhThHXXMegNF2ulmVORp4yWspDDXr3px7Oke4aXRWtiHn9jtqO5RanyrEgy6WFUI8O-tU64QZt8eFbjmNtaL9kSZQAup-lhIATmDrvPUmMzE32FW_JsaztewLQCMgu1Ze7VaLWbaLSFUvkvh6u4yiDDBd05DCHq08ANI7K92w5bLck9ApIdxZ8z51KNBSpU"
-    }
-  ];
+
+  // Load landing data (children overview)
+  useEffect(() => {
+    if (!user || user.role === 'Child') return;
+    let isMounted = true;
+    apiService
+      .getLandingPage()
+      .then((data) => {
+        if (!isMounted) return;
+        setChildren((data.children ?? []).map((c: ChildOverviewDto) => ({
+          id: c.id,
+          name: c.name ?? '',
+          age: c.age,
+          points: c.points,
+          completedTasks: c.completedTasks,
+          avatar: c.avatar ?? undefined,
+        })));
+        setRecentActivities(data.recentActivities ?? []);
+        setPendingApprovals(data.pendingApprovals ?? []);
+      })
+      .catch((err) => {
+        console.error('Failed to load landing data', err);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, [user]);
 
   return (
     <>
@@ -54,13 +75,13 @@ const Index = () => {
           </section>
 
           <section>
-            <ActivityFeed />
+            <ActivityFeed items={recentActivities} />
           </section>
         </div>
 
         {/* Pending Approvals - Full width on mobile, sidebar on desktop */}
         <div className="xl:col-span-1">
-          <PendingApprovals />
+          <PendingApprovals items={pendingApprovals} />
         </div>
       </div>
     </>

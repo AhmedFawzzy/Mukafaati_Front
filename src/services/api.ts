@@ -297,6 +297,37 @@ export enum ApprovalStatus {
   Rejected = 2,
   NeedsRevision = 3
 }
+ 
+// Dashboard landing DTOs
+export interface ChildOverviewDto {
+  id: string;
+  name?: string | null;
+  age: number;
+  points: number;
+  completedTasks: number;
+  avatar?: string | null;
+}
+
+export interface ActivityItemDto {
+  createdAt: string; // ISO date-time
+  childName?: string | null;
+  description?: string | null;
+  pointsChange?: number | null;
+}
+
+export interface PendingApprovalDto {
+  taskId: string;
+  title?: string | null;
+  childName?: string | null;
+  submittedAt: string; // ISO date-time
+  rewardPoints: number;
+}
+
+export interface LandingPageDto {
+  children?: ChildOverviewDto[] | null;
+  recentActivities?: ActivityItemDto[] | null;
+  pendingApprovals?: PendingApprovalDto[] | null;
+}
 
 export interface CreateTaskApprovalDto {
   taskId: string;
@@ -997,6 +1028,11 @@ class ApiService {
       method: 'POST',
       body: JSON.stringify(approvalData),
     });
+  }
+
+  // Dashboard endpoints
+  async getLandingPage(): Promise<LandingPageDto> {
+    return this.request<LandingPageDto>('/api/Dashboard/landing');
   }
 
   // Utility methods
