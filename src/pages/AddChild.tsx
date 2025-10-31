@@ -22,7 +22,6 @@ interface ChildFormData {
   allergies: string;
   emergencyContact: string;
   emergencyPhone: string;
-  email: string;
   password: string;
   confirmPassword: string;
 }
@@ -49,7 +48,6 @@ const AddChild = () => {
     allergies: "",
     emergencyContact: "",
     emergencyPhone: "",
-    email: "",
     password: "",
     confirmPassword: ""
   });
@@ -145,12 +143,6 @@ const AddChild = () => {
       newErrors.emergencyPhone = t('addChild.errors.validPhoneNumber');
     }
 
-    if (!formData.email.trim()) {
-      newErrors.email = t('addChild.errors.emailRequired');
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = t('addChild.errors.validEmail');
-    }
-
     if (!formData.password.trim()) {
       newErrors.password = t('addChild.errors.passwordRequired');
     } else if (formData.password.length < 6) {
@@ -209,8 +201,8 @@ const AddChild = () => {
         reviewerId: null,
       };
       
-      // Create child with email and password using the enhanced API call
-      await apiService.createChildWithCredentials(createChildDto, user.id, formData.email, formData.password, profileImage || undefined);
+      // Create child with password using the API call
+      await apiService.createChild(createChildDto, user.id, profileImage || undefined);
       
       toast({
         title: t('addChild.success.title'),
@@ -357,25 +349,6 @@ const AddChild = () => {
             {t('addChild.accountDescription')}
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="md:col-span-2">
-              <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="email">
-                {t('addChild.emailAddress')}
-              </label>
-              <input
-                className={`w-full h-12 px-4 rounded-lg border transition focus:ring-2 focus:ring-primary-500 focus:border-primary-500 ${
-                  errors.email ? 'border-red-500' : 'border-gray-300'
-                }`}
-                id="email"
-                name="email"
-                type="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder={t('addChild.placeholders.email')}
-              />
-              {errors.email && (
-                <p className={`mt-1 text-sm text-red-600 ${isRTL ? 'text-right' : 'text-left'}`}>{errors.email}</p>
-              )}
-            </div>
             <div>
               <label className={`block text-sm font-medium text-gray-700 mb-2 ${isRTL ? 'text-right' : 'text-left'}`} htmlFor="password">
                 {t('addChild.password')}
