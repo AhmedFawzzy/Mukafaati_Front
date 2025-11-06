@@ -42,11 +42,36 @@ export interface LoginRequest {
 }
 
 export interface RegisterRequest {
-  firstName: string | null;
-  lastName: string | null;
-  email: string | null;
-  password: string | null;
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
   role: UserRole;
+}
+
+export interface CreateFamilyDto {
+  name: string | null;
+  arabicName: string | null;
+  description: string | null;
+  arabicDescription: string | null;
+}
+
+export interface FamilyDto {
+  id: string;
+  name: string | null;
+  arabicName: string | null;
+  description: string | null;
+  arabicDescription: string | null;
+  createdAt: string;
+  updatedAt: string | null;
+  ownerId: string;
+  ownerName: string | null;
+}
+
+export interface FamilyDtoApiResponse {
+  isSuccess: boolean;
+  message: string;
+  data?: FamilyDto;
 }
 
 export interface CreateChildDto {
@@ -568,6 +593,14 @@ class ApiService {
     }
     
     return response;
+  }
+
+  // Family endpoints
+  async createFamily(familyData: CreateFamilyDto): Promise<FamilyDto> {
+    return this.request<FamilyDto>('/api/families', {
+      method: 'POST',
+      body: JSON.stringify(familyData),
+    });
   }
 
   // Children endpoints

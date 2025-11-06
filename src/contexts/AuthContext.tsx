@@ -164,8 +164,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       setIsLoading(true);
       
       const registerRequest: RegisterRequest = {
-        firstName: firstName || null,
-        lastName: lastName || null,
+        firstName: firstName,
+        lastName: lastName,
         email,
         password,
         role: UserRole.Parent, // Default to Parent role

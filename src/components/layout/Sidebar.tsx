@@ -60,6 +60,18 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
       icon: "family_restroom",
       roles: ['Parent', 'Admin']
     },
+    { 
+      name: t('navigation.familyTree'), 
+      path: "/family-tree", 
+      icon: "account_tree",
+      roles: ['Parent', 'Admin']
+    },
+    { 
+      name: t('navigation.tools'), 
+      path: "/tools", 
+      icon: "auto_stories",
+      roles: ['Parent', 'Child', 'Admin']
+    },
   ];
 
   const isActivePath = (path: string) => {

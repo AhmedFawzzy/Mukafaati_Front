@@ -24,6 +24,8 @@ import ChildRewardOrders from "./pages/ChildRewardOrders";
 import Children from "./pages/Children";
 import AddChild from "./pages/AddChild";
 import EditChild from "./pages/EditChild";
+import FamilyTree from "./pages/FamilyTree";
+import Tools from "./pages/Tools";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import NotFound from "./pages/NotFound";
@@ -154,6 +156,22 @@ const AuthenticatedApp = () => {
           element={
             <ProtectedRoute requiredRoles={['Parent', 'Admin']}>
               <EditChild />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/family-tree" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Admin']}>
+              <FamilyTree />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/tools" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Child', 'Admin']}>
+              <Tools />
             </ProtectedRoute>
           } 
         />

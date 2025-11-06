@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Reward - Family Tree</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#4A90E2",
+              "secondary": "#50E3C2",
+              "background-light": "#F4F7F9",
+              "background-dark": "#1e293b",
+              "text-primary-light": "#4A4A4A",
+              "text-secondary-light": "#9B9B9B",
+              "text-primary-dark": "#e2e8f0",
+              "text-secondary-dark": "#94a3b8",
+              "card-light": "#FFFFFF",
+              "card-dark": "#334155"
+            },
+            fontFamily: {
+              "display": ["Lexend", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+      .tree-line {
+        background-color: #d1d5db;}
+      .dark .tree-line {
+        background-color: #4b5563;}
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+<div class="relative flex min-h-screen w-full">
+<aside class="flex flex-col w-64 p-4 bg-card-light dark:bg-card-dark border-r border-gray-200 dark:border-gray-700">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="The Smith family profile picture, an abstract green and blue gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBitQTvGtoRVcR-6kgaxWl0nMRsPXZ_x9eeJbWIV5Oe17J5kW9vAefpVxJSyALMRdOkLDuxdAIWkNRMQZC5Ou3E6nBlWstfa2gimlLlNxnnL67FJkl8cj3ksGKCtDQFwgq0R6JUcoFAcpwGp1rwMFV6w6Rr-S0kzuM94Y5xTnNOnUMAS_qH59u76PJMyOms9fJz9wa0Ucr-7ghBZL6FiRBPhznEl0XG9_NWNTFmMvxRG_C8WsJMmi_TePzEF0-6nxVPTtVJlXb7zXk");'></div>
+<div class="flex flex-col">
+<h1 class="text-text-primary-light dark:text-text-primary-dark text-base font-medium leading-normal">The Smith Family</h1>
+<p class="text-primary text-sm font-normal leading-normal">Parent Account</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<p class="text-sm font-medium leading-normal">Tasks</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors" href="#">
+<span class="material-symbols-outlined">emoji_events</span>
+<p class="text-sm font-medium leading-normal">Rewards</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_tree</span>
+<p class="text-sm font-medium leading-normal">Family Tree</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+</nav>
+</div>
+<div class="mt-auto flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<p class="text-sm font-medium leading-normal">Help Center</p>
+</a>
+</div>
+</aside>
+<main class="flex-1 p-8 overflow-x-auto">
+<div class="max-w-7xl mx-auto">
+<header class="flex flex-wrap justify-between items-center gap-4 mb-8">
+<h1 class="text-text-primary-light dark:text-text-primary-dark text-4xl font-black leading-tight tracking-[-0.033em]">My Family Tree</h1>
+</header>
+<div class="relative flex flex-col items-center py-8">
+<div class="flex justify-center gap-4 z-10">
+<div class="relative flex flex-col items-center group">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-24 border-4 border-primary shadow-md" data-alt="Profile picture of Sarah Smith" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAfQbVD8zZnZ17VzhAgSG4Qr023nTuVuG0pPxlw-ZWzIUp4kn-dPnIbOeuIdiqJK1rrx2XkU_IqH3ELqnDQdRhrLgoqBn2ZzhpLRzDs6rcv8lTUsyiBLHDNjXghX7_8ksXvEVMngQjANldboEslcsDP2QDt6uNRVRj8zz0Qw7B5sjjavEaiUZDwBhEA8UVTgECag9Jc61x6VqyQcfu4CnT2JYapwDuAERzQcX8HVXzy6ZO6HygHBPhRzbRkQiGBJIHIiWr6h6pzQ60");'></div>
+<div class="mt-2 text-center">
+<p class="text-text-primary-light dark:text-text-primary-dark text-base font-bold leading-tight">Sarah Smith</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs">Parent</p>
+</div>
+<div class="absolute top-0 right-0 -mr-2 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col gap-1">
+<button class="size-7 rounded-full bg-card-light dark:bg-card-dark shadow-md flex items-center justify-center text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark"><span class="material-symbols-outlined text-sm">visibility</span></button>
+<button class="size-7 rounded-full bg-card-light dark:bg-card-dark shadow-md flex items-center justify-center text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark"><span class="material-symbols-outlined text-sm">manage_accounts</span></button>
+</div>
+</div>
+<div class="relative flex flex-col items-center group">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-24 border-4 border-primary shadow-md" data-alt="Profile picture of Tom Smith" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC661qAi6WPmtHbYslUAVyzCfwo8vJLnSf7Y1sUBD7-8dLApk8PiytL0c8yZBfH1o0dVIqOR3Ierup_5sUNDt93O7w5cb9eseLAA0urAADQUFeUmzJ5zFSls8Y2ub5K0b__4G0ke7BqdjN6oB4vI4fbW_toaiX-ND6-qY9tLSvwkIztWAmusAQCnZKjYplxh8A4bKSbbmVb4TX8MFImCzB4jmnxM197js8G8TNIbBBmfskFvmmocgf2RhQpg4P1gR-2al4wRutB5x0");'></div>
+<div class="mt-2 text-center">
+<p class="text-text-primary-light dark:text-text-primary-dark text-base font-bold leading-tight">Tom Smith</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs">Parent</p>
+</div>
+<div class="absolute top-0 right-0 -mr-2 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col gap-1">
+<button class="size-7 rounded-full bg-card-light dark:bg-card-dark shadow-md flex items-center justify-center text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark"><span class="material-symbols-outlined text-sm">visibility</span></button>
+<button class="size-7 rounded-full bg-card-light dark:bg-card-dark shadow-md flex items-center justify-center text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark"><span class="material-symbols-outlined text-sm">manage_accounts</span></button>
+</div>
+</div>
+</div>
+<div class="absolute top-[148px] h-12 w-px tree-line"></div>
+<div class="absolute top-[208px] left-1/2 -translate-x-1/2 w-[30%] h-px tree-line"></div>
+<button class="absolute top-[196px] left-1/2 -translate-x-1/2 z-20 size-6 rounded-full bg-card-light dark:bg-card-dark border-2 border-primary dark:border-primary flex items-center justify-center text-primary hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-base">expand_less</span>
+</button>
+<div class="mt-24 flex justify-center gap-16 w-full z-10">
+<div class="relative flex flex-col items-center">
+<div class="absolute bottom-full mb-0 h-10 w-px tree-line"></div>
+<div class="relative flex flex-col items-center group">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-24 border-4 border-secondary shadow-md" data-alt="Profile picture of Leo Smith" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCyMyVcRnAtmbTYnV4awOFlaSdRO-u8dtwx6h07xTmdhMOHi_cH3gX3uYqjAdqWE4tRQQzadnSFxRIaFqgsuuuzmhcSfHppyUNvvBoW0nYLLV1FoIGs69zS1K1vMoV3CZJgYaKE-KdAtNZDSSfVm2xbjQ3BJrAvhUE4dStLBWjcu4Dnl3SsyzJM4dnWuZX0iyn5RPEgK337TsN7hVeMUG3iouIgyScXzk4feAqFK37bDCLzcz5kcFOPpl1Zd5dOSj8uKiZ__F_dN34");'></div>
+<div class="mt-2 text-center">
+<p class="text-text-primary-light dark:text-text-primary-dark text-base font-bold leading-tight">Leo Smith</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs">Child</p>
+</div>
+<div class="absolute top-0 right-0 -mr-2 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col gap-1">
+<button class="size-7 rounded-full bg-card-light dark:bg-card-dark shadow-md flex items-center justify-center text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark"><span class="material-symbols-outlined text-sm">visibility</span></button>
+<button class="size-7 rounded-full bg-card-light dark:bg-card-dark shadow-md flex items-center justify-center text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark"><span class="material-symbols-outlined text-sm">manage_accounts</span></button>
+</div>
+</div>
+</div>
+<div class="relative flex flex-col items-center">
+<div class="absolute bottom-full mb-0 h-10 w-px tree-line"></div>
+<div class="relative flex flex-col items-center group">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-24 border-4 border-secondary shadow-md" data-alt="Profile picture of Mia Smith" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB1lB5e5QfFXsXu8atJoOhiP-8v-rVk4UU-POfF0k73XTBqWdfI5aJ2JIleUU8ZPJSnGXJf_8lNLNNpkZrkPRhno1HL0eUkUuk44eht5cA8AHmc2p7E6EOd4YKfzJxPmDtNiZxF0DaqoPjM1xxTLwq_Cxg3PeXc0GLkpEXRHsmd-zHhhovwNqN8CTf24q_migZnJGFq6OhSrr_eWSWEgdthqCvUcJx989uNvpDhWt7UeEm6hcBSnRSueObkP84_AAV828DQhDeFiRc");'></div>
+<div class="mt-2 text-center">
+<p class="text-text-primary-light dark:text-text-primary-dark text-base font-bold leading-tight">Mia Smith</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs">Child</p>
+</div>
+<div class="absolute top-0 right-0 -mr-2 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col gap-1">
+<button class="size-7 rounded-full bg-card-light dark:bg-card-dark shadow-md flex items-center justify-center text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark"><span class="material-symbols-outlined text-sm">visibility</span></button>
+<button class="size-7 rounded-full bg-card-light dark:bg-card-dark shadow-md flex items-center justify-center text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark"><span class="material-symbols-outlined text-sm">manage_accounts</span></button>
+</div>
+</div>
+<div class="absolute top-[148px] h-12 w-px tree-line"></div>
+<div class="mt-12 flex justify-center z-10">
+<div class="relative flex flex-col items-center group">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-24 border-4 border-dashed border-gray-400 dark:border-gray-500 shadow-md" data-alt="Profile picture of Aunt Jane" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDzi0ALay1GD5FkmHInb5WPMdY60ND-XzP6n0e9Wu8DAs5f-T-99FacheUYwKojXsDgCuTnzIFgt9xKoiaNYz2ZcaUBrC1NS6gM94m4V9cqHm4t6CavTF9Wwqi-w4dyRNBemOSFqTe7ATOXi7PHzMgXDBBvxkGdWAsaUuRU0zQiJLWi8UKxH5TwugWPTvCY7M_AqbGrHR4DG9KNlwoc1DDm60Jzrqe-mkUtSe8Jikr0EdzFmrU9wYP7mMK6KFWMNTGERliMegYbXqU");'></div>
+<div class="mt-2 text-center">
+<p class="text-text-primary-light dark:text-text-primary-dark text-base font-bold leading-tight">Aunt Jane</p>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs">Watcher</p>
+</div>
+<div class="absolute top-0 right-0 -mr-2 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col gap-1">
+<button class="size-7 rounded-full bg-card-light dark:bg-card-dark shadow-md flex items-center justify-center text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark"><span class="material-symbols-outlined text-sm">visibility</span></button>
+<button class="size-7 rounded-full bg-card-light dark:bg-card-dark shadow-md flex items-center justify-center text-text-primary-light dark:text-text-primary-dark hover:bg-background-light dark:hover:bg-background-dark"><span class="material-symbols-outlined text-sm">manage_accounts</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full flex justify-center mt-12">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined">add</span>
+<span class="truncate">Add Family Member</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

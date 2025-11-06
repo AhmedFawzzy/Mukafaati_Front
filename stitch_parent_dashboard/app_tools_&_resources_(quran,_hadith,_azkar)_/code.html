@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tools &amp; Learning Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#46ec13",
+              "background-light": "#f6f8f6",
+              "background-dark": "#142210",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="flex h-screen flex-col bg-[#1f3319] p-4 w-64 sticky top-0">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture of Aisha" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCoLqse7KRSl17poPCJCd0FlJUiGGG6-vyQjlbTirDsCgsrpNoyxOhX8yvvd5JN1wGuGwMaAom6SQlaxKaA8FcHA1hem9MXUMRtwXu1-vUfz0ZuUR7MX2vZlF6ntT5HLjqx3AvQ-YDaFT2x7dkOc8ZO7xDAniVnRcBhV9rHVmXE6owR12sbvDkoKRTE-22wFHvaRRGYo24OZNUpdqGNwHv_mHkjggx9OjYJHStjdOnTPkq9bQYd1RP_iM1LbkKCsXLZquS9sWp2lLA");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-medium leading-normal">Aisha</h1>
+<p class="text-primary/70 text-sm font-normal leading-normal">Parent Mode</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-white/70 hover:bg-black/20 transition-colors" href="#">
+<span class="material-symbols-outlined text-white/70">dashboard</span>
+<p class="text-white text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-white/70 hover:bg-black/20 transition-colors" href="#">
+<span class="material-symbols-outlined text-white/70">task_alt</span>
+<p class="text-white text-sm font-medium leading-normal">Tasks</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-white/70 hover:bg-black/20 transition-colors" href="#">
+<span class="material-symbols-outlined text-white/70">emoji_events</span>
+<p class="text-white text-sm font-medium leading-normal">Rewards</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20" href="#">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<p class="text-primary text-sm font-bold leading-normal">Resources</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-white/70 hover:bg-black/20 transition-colors" href="#">
+<span class="material-symbols-outlined text-white/70">settings</span>
+<p class="text-white text-sm font-medium leading-normal">Settings</p>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 p-8">
+<div class="flex flex-col gap-8">
+<!-- PageHeading -->
+<header>
+<p class="text-zinc-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Tools &amp; Learning Hub</p>
+</header>
+<!-- Featured Card -->
+<section class="@container">
+<div class="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-center shadow-sm bg-white/50 dark:bg-[#1f3319]">
+<div class="w-full @xl:w-2/5 h-48 @xl:h-full bg-center bg-no-repeat bg-cover rounded-t-xl @xl:rounded-l-xl @xl:rounded-tr-none" data-alt="Abstract image representing AI and sound waves" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuACZ0dOx4KNSuxrxtVgCI6ehGKJinOkwlfrjxU4rl6xZTBUnjGpREkHXcF5lBDJqKERuaRQLfGfMy69llLViulk1JiF0e2DSDFHGQYCFcbkNlFKG5cayryUBFd5vD7-k8W8iQeIKyz73cm6hC85ZTcynW_E4t3lEx0SPOkYPYodaV_OPLdykbF5bWh8Hi9qQY-Zf_uDkxMG_yjzetSMgcGPr1_BossJ_AX4W4_xjWOxqZeS39It6CczjrJ0hR8PZbd_ed49nreObbY");'></div>
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-2 p-6">
+<p class="text-zinc-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">New! AI Recitation Checker</p>
+<div class="flex flex-col @md:flex-row items-start @md:items-end gap-3 justify-between">
+<div class="flex flex-col gap-1">
+<p class="text-zinc-600 dark:text-[#9fc992] text-base font-normal leading-normal">Get instant feedback on your Quran recitation with our new AI-powered tool.</p>
+<p class="text-zinc-600 dark:text-[#9fc992] text-base font-normal leading-normal">Try it now in the Quran Practice section.</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-primary text-[#152211] text-sm font-bold leading-normal hover:bg-primary/90 transition-colors">
+<span class="truncate">Learn More</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- ImageGrid -->
+<section>
+<div class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-6">
+<div class="flex flex-col gap-3 pb-3 rounded-lg hover:bg-black/10 dark:hover:bg-white/5 transition-colors p-3 cursor-pointer">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl" data-alt="An open Quran on a stand" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBQzBhXHER9YtC5fO_5oczws5C_wnwWdjLbLFHplDsd-7IqNEQvI2t5rFjor7Pn-1vP6y0PWLetHzesVgOtpD_oG6650reW3Y1I6D3B8-dJkmWI7yC3iyubIwX0S1l4eqowKEpIQct3q36EVrt1LZ4HAczx_Jx6CMd__u-lfCbwv-g5qWX3GIQ6dhkc_qyfQ9SGH3MbhMwFrAjTmkVOfYv1nuM49MN-CN7KOqnug7QUsIX7ZyVwh-4aGVoIWe9cVXXu1veG5XmzPhc");'></div>
+<div>
+<p class="text-zinc-900 dark:text-white text-base font-bold leading-normal">Quran Practice</p>
+<p class="text-zinc-600 dark:text-[#9fc992] text-sm font-normal leading-normal">Listen to surahs and practice your recitation.</p>
+<p class="text-primary dark:text-primary/80 text-sm font-medium leading-normal mt-1">Open</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 rounded-lg hover:bg-black/10 dark:hover:bg-white/5 transition-colors p-3 cursor-pointer">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl" data-alt="An ancient scroll with Arabic calligraphy" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDl6Cln7OW0F62hd8b_Yo1NDx43IK--8D7RmV3urj6lvXjhDSGSAmZDmrV2_VHwkjOogH3cZO9bR442zGqE_hWxEw_dqeE7t0QXpQHawyQ-ym8QoOmiZHufPclnCSChwwhVKrMULcvpRQKW7vV-Vl3LuD_bVkCOk7zmuzqO5C3fQzto8TC1MjEc5-rcGEQ9Kr48NHnjN3WiFLGx3vB20zGd2fr90uhqc_N7WUp_-rDtF_tGZLsH10mIy6tZUyIgP9wV4RMNv33O7eU");'></div>
+<div>
+<p class="text-zinc-900 dark:text-white text-base font-bold leading-normal">Hadith Explorer</p>
+<p class="text-zinc-600 dark:text-[#9fc992] text-sm font-normal leading-normal">Discover the sayings of Prophet Muhammad (ﷺ).</p>
+<p class="text-primary dark:text-primary/80 text-sm font-medium leading-normal mt-1">Open</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 rounded-lg hover:bg-black/10 dark:hover:bg-white/5 transition-colors p-3 cursor-pointer">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl" data-alt="A person's hands in a state of prayer" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAjjJp5J7TJaK-4Dhxp1TxwvZUkY5W_2o3GeKCX8fc4RV_5mcJwabIXmemW_K6HtAMNwDNihR0m8AHiNSB5dSb6wn5SPmVyeP4UZxMM7EqNmzqQW2TzX6vNeXjzIPOIH5QvDJA-lsMPacaB9s6B-QM7HlgA8Zp93r0ZvPoDHy0m8MYKPOAl5CR74C06NBY22EFfX2sOLT_N0WyWSosYpXu_5YaQS4wRSz46y9ej1_w7CCWBBL2EHDB_XgQj0Rd6nedkPURWXOVkpWU");'></div>
+<div>
+<p class="text-zinc-900 dark:text-white text-base font-bold leading-normal">Daily Azkar</p>
+<p class="text-zinc-600 dark:text-[#9fc992] text-sm font-normal leading-normal">Learn and recite daily supplications.</p>
+<p class="text-primary dark:text-primary/80 text-sm font-medium leading-normal mt-1">Open</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 rounded-lg hover:bg-black/10 dark:hover:bg-white/5 transition-colors p-3 cursor-pointer">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl" data-alt="Intricate geometric pattern of a mosque ceiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCzj2rugHCEuq8SemosiXvhOsJtcennd6alvdJkdDe5u_tqxlR4zAmjEuVy8mpYvT0_oVFNEqFRjpgkVLr8tMUIBGX-guPzs1isoKKkYcZ7A9yFaUywIIlTirsgi_s07WPnbv94FR5od0G7sqO3rItSIzU64tDE2FgkyQK3TpNc8VUOag2_zXYMTSP6xZK_dCf999WwXC-7tjiscy-nXXSvCFVB5-BtyG7WSHsrpRt4bYh4Cc4Z-Dcr0u6YwkpForsAkhkD1ikevpg");'></div>
+<div>
+<p class="text-zinc-900 dark:text-white text-base font-bold leading-normal">99 Names of Allah</p>
+<p class="text-zinc-600 dark:text-[#9fc992] text-sm font-normal leading-normal">Explore and memorize the beautiful names of Allah.</p>
+<p class="text-primary dark:text-primary/80 text-sm font-medium leading-normal mt-1">Open</p>
+</div>
+</div>
+<div class="flex flex-col gap-3 pb-3 rounded-lg hover:bg-black/10 dark:hover:bg-white/5 transition-colors p-3 cursor-pointer">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl" data-alt="A desert landscape with sand dunes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCappiM5dH3n7UdLLQGG-haLfCTKzxmHNwUYcwUEqJf7J1Lr1pSws3QWiz249yHcsKYjdQdGr2efs9TN5EQ_H6PfiEhBons0peICHojafiHAu7lohvwzHi4gIAEpvRknhLI52rw9k-m804r1W1WGuhtaAOjF_6TwcJ1cLliOmCQxFuLtrz5gXyyu4CDgwWt6EeE6vR6Z6WaIA2UCYNuHFMZdXF3ziU_sTmvgyvxRA-gI1ee1ZJ_Z1tHy4ilPuDESfDcysEt8aSyOew");'></div>
+<div>
+<p class="text-zinc-900 dark:text-white text-base font-bold leading-normal">Prophets' Stories</p>
+<p class="text-zinc-600 dark:text-[#9fc992] text-sm font-normal leading-normal">Read inspiring stories about the prophets.</p>
+<p class="text-primary dark:text-primary/80 text-sm font-medium leading-normal mt-1">Open</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>

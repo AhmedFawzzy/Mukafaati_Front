@@ -45,7 +45,8 @@
     "settings": "Settings",
     "profile": "Profile",
     "logout": "Logout",
-    "wallet": "Wallet"
+    "wallet": "Wallet",
+    "tools": "Tools & Resources"
   },
   "auth": {
     "login": "Login",
@@ -65,7 +66,9 @@
     "emailRequired": "Email is required",
     "passwordRequired": "Password is required",
     "passwordTooShort": "Password must be at least 6 characters",
-    "passwordsDoNotMatch": "Passwords do not match"
+    "passwordsDoNotMatch": "Passwords do not match",
+    "firstNameRequired": "First name is required",
+    "lastNameRequired": "Last name is required"
   },
   "dashboard": {
     "welcome": "Welcome",
