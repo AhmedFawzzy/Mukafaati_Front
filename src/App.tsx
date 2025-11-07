@@ -26,6 +26,9 @@ import AddChild from "./pages/AddChild";
 import EditChild from "./pages/EditChild";
 import FamilyTree from "./pages/FamilyTree";
 import Tools from "./pages/Tools";
+import QuranChapters from "./pages/QuranChapters";
+import QuranChapter from "./pages/QuranChapter";
+import DailyAzkar from "./pages/DailyAzkar";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import NotFound from "./pages/NotFound";
@@ -172,6 +175,30 @@ const AuthenticatedApp = () => {
           element={
             <ProtectedRoute requiredRoles={['Parent', 'Child', 'Admin']}>
               <Tools />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/quran/chapter/:chapterId" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Child', 'Admin']}>
+              <QuranChapter />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/quran" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Child', 'Admin']}>
+              <QuranChapters />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/daily-azkar" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Child', 'Admin']}>
+              <DailyAzkar />
             </ProtectedRoute>
           } 
         />

@@ -11,64 +11,70 @@ const Tools = () => {
   const toolsData = [
     {
       id: "quran-practice",
-      title: "Quran Practice",
-      description: "Listen to surahs and practice your recitation.",
+      title: t('tools.quranPractice'),
+      description: t('tools.quranPracticeDesc'),
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuBQzBhXHER9YtC5fO_5oczws5C_wnwWdjLbLFHplDsd-7IqNEQvI2t5rFjor7Pn-1vP6y0PWLetHzesVgOtpD_oG6650reW3Y1I6D3B8-dJkmWI7yC3iyubIwX0S1l4eqowKEpIQct3q36EVrt1LZ4HAczx_Jx6CMd__u-lfCbwv-g5qWX3GIQ6dhkc_qyfQ9SGH3MbhMwFrAjTmkVOfYv1nuM49MN-CN7KOqnug7QUsIX7ZyVwh-4aGVoIWe9cVXXu1veG5XmzPhc",
-      status: "Open",
+      status: t('tools.open'),
       category: "Islamic Learning"
     },
     {
       id: "hadith-explorer",
-      title: "Hadith Explorer",
-      description: "Discover the sayings of Prophet Muhammad (ﷺ).",
+      title: t('tools.hadithExplorer'),
+      description: t('tools.hadithExplorerDesc'),
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDl6Cln7OW0F62hd8b_Yo1NDx43IK--8D7RmV3urj6lvXjhDSGSAmZDmrV2_VHwkjOogH3cZO9bR442zGqE_hWxEw_dqeE7t0QXpQHawyQ-ym8QoOmiZHufPclnCSChwwhVKrMULcvpRQKW7vV-Vl3LuD_bVkCOk7zmuzqO5C3fQzto8TC1MjEc5-rcGEQ9Kr48NHnjN3WiFLGx3vB20zGd2fr90uhqc_N7WUp_-rDtF_tGZLsH10mIy6tZUyIgP9wV4RMNv33O7eU",
-      status: "Open",
+      status: t('tools.open'),
       category: "Islamic Learning"
     },
     {
       id: "daily-azkar",
-      title: "Daily Azkar",
-      description: "Learn and recite daily supplications.",
+      title: t('tools.dailyAzkar'),
+      description: t('tools.dailyAzkarDesc'),
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAjjJp5J7TJaK-4Dhxp1TxwvZUkY5W_2o3GeKCX8fc4RV_5mcJwabIXmemW_K6HtAMNwDNihR0m8AHiNSB5dSb6wn5SPmVyeP4UZxMM7EqNmzqQW2TzX6vNeXjzIPOIH5QvDJA-lsMPacaB9s6B-QM7HlgA8Zp93r0ZvPoDHy0m8MYKPOAl5CR74C06NBY22EFfX2sOLT_N0WyWSosYpXu_5YaQS4wRSz46y9ej1_w7CCWBBL2EHDB_XgQj0Rd6nedkPURWXOVkpWU",
-      status: "Open",
+      status: t('tools.open'),
       category: "Islamic Learning"
     },
     {
       id: "99-names",
-      title: "99 Names of Allah",
-      description: "Explore and memorize the beautiful names of Allah.",
+      title: t('tools.99Names'),
+      description: t('tools.99NamesDesc'),
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCzj2rugHCEuq8SemosiXvhOsJtcennd6alvdJkdDe5u_tqxlR4zAmjEuVy8mpYvT0_oVFNEqFRjpgkVLr8tMUIBGX-guPzs1isoKKkYcZ7A9yFaUywIIlTirsgi_s07WPnbv94FR5od0G7sqO3rItSIzU64tDE2FgkyQK3TpNc8VUOag2_zXYMTSP6xZK_dCf999WwXC-7tjiscy-nXXSvCFVB5-BtyG7WSHsrpRt4bYh4Cc4Z-Dcr0u6YwkpForsAkhkD1ikevpg",
-      status: "Open",
+      status: t('tools.open'),
       category: "Islamic Learning"
     },
     {
       id: "prophets-stories",
-      title: "Prophets' Stories",
-      description: "Read inspiring stories about the prophets.",
+      title: t('tools.prophetsStories'),
+      description: t('tools.prophetsStoriesDesc'),
       image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCappiM5dH3n7UdLLQGG-haLfCTKzxmHNwUYcwUEqJf7J1Lr1pSws3QWiz249yHcsKYjdQdGr2efs9TN5EQ_H6PfiEhBons0peICHojafiHAu7lohvwzHi4gIAEpvRknhLI52rw9k-m804r1W1WGuhtaAOjF_6TwcJ1cLliOmCQxFuLtrz5gXyyu4CDgwWt6EeE6vR6Z6WaIA2UCYNuHFMZdXF3ziU_sTmvgyvxRA-gI1ee1ZJ_Z1tHy4ilPuDESfDcysEt8aSyOew",
-      status: "Open",
+      status: t('tools.open'),
       category: "Islamic Learning"
     },
     {
       id: "math-practice",
-      title: "Math Practice",
-      description: "Interactive math exercises and problem solving.",
+      title: t('tools.mathPractice'),
+      description: t('tools.mathPracticeDesc'),
       image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&h=400&fit=crop",
-      status: "Open",
+      status: t('tools.open'),
       category: "Educational"
     }
   ];
 
   const featuredTool = {
-    title: "New! AI Recitation Checker",
-    description: "Get instant feedback on your Quran recitation with our new AI-powered tool.",
-    subtitle: "Try it now in the Quran Practice section.",
+    title: t('tools.featuredTitle'),
+    description: t('tools.featuredDesc'),
+    subtitle: t('tools.featuredSubtitle'),
     image: "https://lh3.googleusercontent.com/aida-public/AB6AXuACZ0dOx4KNSuxrxtVgCI6ehGKJinOkwlfrjxU4rl6xZTBUnjGpREkHXcF5lBDJqKERuaRQLfGfMy69llLViulk1JiF0e2DSDFHGQYCFcbkNlFKG5cayryUBFd5vD7-k8W8iQeIKyz73cm6hC85ZTcynW_E4t3lEx0SPOkYPYodaV_OPLdykbF5bWh8Hi9qQY-Zf_uDkxMG_yjzetSMgcGPr1_BossJ_AX4W4_xjWOxqZeS39It6CczjrJ0hR8PZbd_ed49nreObbY"
   };
 
   const handleToolClick = (toolId: string) => {
     // Navigate to specific tool or show coming soon message
-    console.log(`Opening tool: ${toolId}`);
+    if (toolId === 'quran-practice') {
+      navigate('/quran'); // Navigate to chapters list
+    } else if (toolId === 'daily-azkar') {
+      navigate('/daily-azkar'); // Navigate to Daily Azkar
+    } else {
+      console.log(`Opening tool: ${toolId}`);
+    }
   };
 
   return (
@@ -77,7 +83,7 @@ const Tools = () => {
         {/* Page Header */}
         <header className="mb-8">
           <h1 className="text-gray-900 dark:text-gray-100 text-4xl font-black leading-tight tracking-[-0.033em]">
-            Tools & Learning Hub
+            {t('tools.title')}
           </h1>
         </header>
 
@@ -105,7 +111,7 @@ const Tools = () => {
                     onClick={() => handleToolClick('ai-recitation')}
                     className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-6 bg-primary-500 text-white text-sm font-bold leading-normal hover:bg-primary-600 transition-colors shadow-lg"
                   >
-                    <span className="truncate">Learn More</span>
+                    <span className="truncate">{t('tools.learnMore')}</span>
                   </button>
                 </div>
               </div>
@@ -152,7 +158,7 @@ const Tools = () => {
                       </span>
                       <div className="flex items-center gap-1">
                         <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                        <span className="text-xs text-gray-500 dark:text-gray-400">Available</span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400">{t('tools.available')}</span>
                       </div>
                     </div>
                   </div>
@@ -172,16 +178,15 @@ const Tools = () => {
                 </div>
                 <div className="flex-1">
                   <h3 className="text-gray-900 dark:text-gray-100 text-lg font-bold mb-2">
-                    More Tools Coming Soon!
+                    {t('tools.comingSoon')}
                   </h3>
                   <p className="text-gray-600 dark:text-gray-300 text-sm">
-                    We're working on adding more educational and Islamic learning tools. 
-                    Stay tuned for updates including Arabic language learning, Islamic history, and more interactive content.
+                    {t('tools.comingSoonDesc')}
                   </p>
                 </div>
                 <div className="flex-shrink-0">
                   <button className="px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors text-sm font-medium">
-                    Get Notified
+                    {t('tools.getNotified')}
                   </button>
                 </div>
               </div>

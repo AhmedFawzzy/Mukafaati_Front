@@ -1,0 +1,367 @@
+import { useState, useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+
+interface QuranWord {
+  id: number;
+  position: number;
+  text: string;
+  char_type_name: string;
+  translation: {
+    text: string;
+    language_name: string;
+  };
+  transliteration: {
+    text: string;
+    language_name: string;
+  };
+  audio_url: string | null;
+}
+
+interface QuranVerse {
+  id: number;
+  verse_number: number;
+  verse_key: string;
+  text_uthmani: string;
+  words: QuranWord[];
+}
+
+interface QuranResponse {
+  verses: QuranVerse[];
+  pagination: {
+    per_page: number;
+    current_page: number;
+    next_page: number | null;
+    total_pages: number;
+    total_records: number;
+  };
+}
+
+interface ChapterInfo {
+  id: number;
+  name_simple: string;
+  name_arabic: string;
+  translated_name: {
+    language_name: string;
+    name: string;
+  };
+  verses_count: number;
+}
+
+const QuranChapter = () => {
+  const { chapterId } = useParams<{ chapterId: string }>();
+  const navigate = useNavigate();
+  const { t } = useTranslation();
+  
+  const [verses, setVerses] = useState<QuranVerse[]>([]);
+  const [chapterInfo, setChapterInfo] = useState<ChapterInfo | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [playingAudio, setPlayingAudio] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pagination, setPagination] = useState<QuranResponse['pagination'] | null>(null);
+
+  // Default to chapter 1 (Al-Fatiha) if no chapterId provided
+  const chapterNumber = chapterId ? parseInt(chapterId) : 1;
+
+  // Fetch chapter info on mount or when chapter changes
+  useEffect(() => {
+    const fetchChapterInfo = async () => {
+      try {
+        const chapterResponse = await fetch(`https://api.quran.com/api/v4/chapters/${chapterNumber}`);
+        if (!chapterResponse.ok) {
+          throw new Error('Failed to fetch Quran chapter');
+        }
+        const chapterData = await chapterResponse.json();
+        setChapterInfo(chapterData.chapter);
+      } catch (err) {
+        console.error('Error fetching chapter info:', err);
+      }
+    };
+
+    fetchChapterInfo();
+    setCurrentPage(1); // Reset to page 1 when chapter changes
+  }, [chapterNumber]);
+
+  // Fetch verses for current page
+  useEffect(() => {
+    const fetchVerses = async () => {
+      try {
+        setIsLoading(true);
+        setError(null);
+        
+        const response = await fetch(
+          `https://api.quran.com/api/v4/verses/by_chapter/${chapterNumber}?language=en&words=true&fields=text_uthmani&page=${currentPage}`
+        );
+        
+        if (!response.ok) {
+          throw new Error('Failed to fetch Quran verses');
+        }
+        
+        const data: QuranResponse = await response.json();
+        setVerses(data.verses);
+        setPagination(data.pagination);
+        
+        // Scroll to top when page changes
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        console.error('Error fetching Quran verses:', err);
+        setError(err instanceof Error ? err.message : 'Failed to load verses');
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchVerses();
+  }, [chapterNumber, currentPage]);
+
+  const playAudio = (audioUrl: string | null, wordId: number) => {
+    if (!audioUrl) return;
+    
+    // Construct full audio URL - the API returns relative paths like "wbw/001_001_001.mp3"
+    const fullAudioUrl = `https://cdn.islamic.network/quran/audio-surah/128/${audioUrl}`;
+    const audio = new Audio(fullAudioUrl);
+    
+    // Stop currently playing audio
+    if (playingAudio) {
+      const currentAudio = document.querySelector(`audio[data-word-id="${playingAudio}"]`) as HTMLAudioElement;
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+      }
+    }
+    
+    setPlayingAudio(wordId.toString());
+    audio.dataset.wordId = wordId.toString();
+    
+    audio.onended = () => {
+      setPlayingAudio(null);
+    };
+    
+    audio.onerror = () => {
+      setPlayingAudio(null);
+      console.error('Error playing audio');
+    };
+    
+    audio.play().catch((err) => {
+      console.error('Error playing audio:', err);
+      setPlayingAudio(null);
+    });
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-[calc(100vh-8rem)] bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+        <div className="flex flex-col items-center space-y-4">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+          <p className="text-gray-600 dark:text-gray-300">{t('quranChapter.loading')}</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-[calc(100vh-8rem)] bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+        <Card className="max-w-md w-full">
+          <CardContent className="pt-6">
+            <div className="flex flex-col items-center space-y-4">
+              <span className="material-symbols-outlined text-red-500 text-4xl">error</span>
+              <p className="text-gray-600 dark:text-gray-300 text-center">{error}</p>
+              <Button onClick={() => navigate('/quran')} variant="outline">
+                <span className="material-symbols-outlined mr-2">arrow_back</span>
+                {t('quranChapter.backToChapters')}
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-[calc(100vh-8rem)] bg-gray-50 dark:bg-gray-900">
+      <div className="max-w-4xl mx-auto p-6 md:p-8">
+        {/* Header */}
+        <div className="mb-6 flex items-center justify-between">
+          <div>
+            <h1 className="text-gray-900 dark:text-gray-100 text-3xl font-bold mb-2">
+              {chapterInfo ? (
+                <>
+                  {t('quranChapter.title')} {chapterNumber} - {chapterInfo.name_simple}
+                </>
+              ) : (
+                `${t('quranChapter.title')} ${chapterNumber}`
+              )}
+            </h1>
+            <div className="flex items-center gap-4">
+              {chapterInfo && (
+                <div
+                  className="text-xl font-arabic text-right"
+                  dir="rtl"
+                  style={{ fontFamily: 'Amiri, "Arabic Typesetting", "Traditional Arabic", serif' }}
+                >
+                  {chapterInfo.name_arabic}
+                </div>
+              )}
+              <p className="text-gray-600 dark:text-gray-400 text-sm">
+                {chapterInfo?.verses_count || verses.length} {chapterInfo?.verses_count === 1 ? t('quranChapter.verse') : t('quranChapters.verses')}
+              </p>
+              {chapterInfo && (
+                <p className="text-gray-500 dark:text-gray-400 text-sm">
+                  {chapterInfo.translated_name.name}
+                </p>
+              )}
+            </div>
+          </div>
+          <Button onClick={() => navigate('/quran')} variant="outline">
+            <span className="material-symbols-outlined mr-2">arrow_back</span>
+            {t('quranChapter.backToChapters')}
+          </Button>
+        </div>
+
+        {/* Verses */}
+        <div className="space-y-6 mb-8">
+          {verses.map((verse) => (
+            <Card key={verse.id} className="bg-white dark:bg-gray-800">
+              <CardContent className="p-6">
+                {/* Verse Number */}
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-2">
+                    <span className="w-8 h-8 rounded-full bg-primary-100 dark:bg-primary-900 text-primary-600 dark:text-primary-400 flex items-center justify-center text-sm font-bold">
+                      {verse.verse_number}
+                    </span>
+                    <span className="text-gray-500 dark:text-gray-400 text-sm">
+                      {t('quranChapter.verse')} {verse.verse_number}
+                    </span>
+                  </div>
+                </div>
+
+                <Separator className="mb-4" />
+
+                {/* Arabic Text */}
+                <div 
+                  className="text-3xl md:text-4xl font-arabic text-right mb-6 leading-relaxed"
+                  dir="rtl"
+                  style={{ fontFamily: 'Amiri, "Arabic Typesetting", "Traditional Arabic", serif' }}
+                >
+                  {verse.text_uthmani}
+                </div>
+
+                {/* Words with Audio */}
+                <div className="mb-6">
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {verse.words
+                      .filter(word => word.char_type_name === 'word')
+                      .map((word) => (
+                        <div
+                          key={word.id}
+                          className="group relative"
+                        >
+                          <button
+                            onClick={() => playAudio(word.audio_url, word.id)}
+                            disabled={!word.audio_url || playingAudio === word.id.toString()}
+                            className={`
+                              px-3 py-2 rounded-lg border transition-all
+                              ${playingAudio === word.id.toString()
+                                ? 'bg-primary-100 dark:bg-primary-900 border-primary-500'
+                                : 'bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600'
+                              }
+                              ${!word.audio_url ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
+                            `}
+                          >
+                            <div className="text-sm text-gray-700 dark:text-gray-300 mb-1">
+                              {word.translation.text}
+                            </div>
+                            <div className="text-xs text-gray-500 dark:text-gray-400 italic">
+                              {word.transliteration.text}
+                            </div>
+                            {word.audio_url && (
+                              <div className="mt-1">
+                                <span className="material-symbols-outlined text-primary-500 text-sm">
+                                  {playingAudio === word.id.toString() ? 'volume_up' : 'play_circle'}
+                                </span>
+                              </div>
+                            )}
+                          </button>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+
+                {/* Full Translation */}
+                <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-4">
+                  <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+                    <span className="font-semibold text-primary-600 dark:text-primary-400">
+                      {t('quranChapter.translation')}
+                    </span>{' '}
+                    {verse.words
+                      .filter(word => word.char_type_name === 'word')
+                      .map(word => word.translation.text)
+                      .join(' ')}
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* Pagination Controls */}
+        {pagination && pagination.total_pages > 1 && (
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+            <div className="flex items-center gap-2">
+              <Button
+                onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                disabled={currentPage === 1 || isLoading}
+                variant="outline"
+                size="sm"
+              >
+                <span className="material-symbols-outlined mr-1">chevron_left</span>
+                {t('quranChapter.previous')}
+              </Button>
+              <Button
+                onClick={() => setCurrentPage(prev => Math.min(pagination.total_pages, prev + 1))}
+                disabled={currentPage === pagination.total_pages || isLoading}
+                variant="outline"
+                size="sm"
+              >
+                {t('quranChapter.next')}
+                <span className="material-symbols-outlined ml-1">chevron_right</span>
+              </Button>
+            </div>
+            
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-600 dark:text-gray-400">
+                {t('quranChapter.page')} {pagination.current_page} {t('quranChapter.of')} {pagination.total_pages}
+              </span>
+            </div>
+
+            {/* Page Number Input */}
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-600 dark:text-gray-400">{t('quranChapter.goTo')}</span>
+              <input
+                type="number"
+                min={1}
+                max={pagination.total_pages}
+                value={currentPage}
+                onChange={(e) => {
+                  const page = parseInt(e.target.value);
+                  if (page >= 1 && page <= pagination.total_pages) {
+                    setCurrentPage(page);
+                  }
+                }}
+                className="w-16 px-2 py-1 text-sm border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary-500"
+              />
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default QuranChapter;
+

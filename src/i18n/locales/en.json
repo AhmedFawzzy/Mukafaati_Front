@@ -36,6 +36,7 @@
   "navigation": {
     "dashboard": "Dashboard",
     "children": "Children",
+    "familyTree": "Family Tree",
     "tasks": "Tasks",
     "rewards": "Rewards",
     "childOrders": "Child Orders",
@@ -741,5 +742,74 @@
     "error": {
       "loading": "Error Loading Task"
     }
+  },
+  "familyTree": {
+    "inviteMember": "Invite Member",
+    "searchUsers": "Search Users",
+    "searchPlaceholder": "Search by name or email...",
+    "noUsersFound": "No users found",
+    "searching": "Searching...",
+    "selectUser": "Select User"
+  },
+  "tools": {
+    "title": "Tools & Learning Hub",
+    "quranPractice": "Quran Practice",
+    "quranPracticeDesc": "Listen to surahs and practice your recitation.",
+    "hadithExplorer": "Hadith Explorer",
+    "hadithExplorerDesc": "Discover the sayings of Prophet Muhammad (ﷺ).",
+    "dailyAzkar": "Daily Azkar",
+    "dailyAzkarDesc": "Learn and recite daily supplications.",
+    "99Names": "99 Names of Allah",
+    "99NamesDesc": "Explore and memorize the beautiful names of Allah.",
+    "prophetsStories": "Prophets' Stories",
+    "prophetsStoriesDesc": "Read inspiring stories about the prophets.",
+    "mathPractice": "Math Practice",
+    "mathPracticeDesc": "Interactive math exercises and problem solving.",
+    "featuredTitle": "New! AI Recitation Checker",
+    "featuredDesc": "Get instant feedback on your Quran recitation with our new AI-powered tool.",
+    "featuredSubtitle": "Try it now in the Quran Practice section.",
+    "learnMore": "Learn More",
+    "available": "Available",
+    "open": "Open",
+    "comingSoon": "More Tools Coming Soon!",
+    "comingSoonDesc": "We're working on adding more educational and Islamic learning tools. Stay tuned for updates including Arabic language learning, Islamic history, and more interactive content.",
+    "getNotified": "Get Notified"
+  },
+  "quranChapters": {
+    "title": "Quran Chapters",
+    "backToTools": "Back to Tools",
+    "loading": "Loading chapters...",
+    "error": "Failed to load chapters",
+    "searchPlaceholder": "Search chapters by name, Arabic name, or number...",
+    "chaptersCount": "of",
+    "chapters": "chapters",
+    "verse": "verse",
+    "verses": "verses",
+    "pages": "Pages",
+    "noResults": "No chapters found matching"
+  },
+  "quranChapter": {
+    "title": "Chapter",
+    "backToChapters": "Back to Chapters",
+    "loading": "Loading chapter...",
+    "error": "Failed to load chapter",
+    "verse": "Verse",
+    "translation": "Translation:",
+    "page": "Page",
+    "of": "of",
+    "goTo": "Go to:",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "dailyAzkar": {
+    "title": "Daily Azkar",
+    "backToTools": "Back to Tools",
+    "loading": "Loading Daily Azkar...",
+    "error": "Failed to load Daily Azkar",
+    "repeatCount": "Repeat Count",
+    "complete": "Complete!",
+    "count": "Count",
+    "done": "Done",
+    "reset": "Reset"
   }
 }

@@ -1085,6 +1085,18 @@ class ApiService {
   isAuthenticated(): boolean {
     return !!this.token;
   }
+
+  // User search endpoint
+  async searchUsers(query: string): Promise<UserResponse[]> {
+    if (!query || query.trim().length === 0) {
+      return [];
+    }
+    
+    const queryParams = new URLSearchParams();
+    queryParams.append('query', query.trim());
+    
+    return this.request<UserResponse[]>(`/api/Users/search?${queryParams.toString()}`);
+  }
 }
 
 // Create and export API instance

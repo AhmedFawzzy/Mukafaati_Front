@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import InviteMemberModal from "@/components/modals/InviteMemberModal";
+import { UserResponse } from "@/services/api";
 
 interface FamilyMember {
   id: string;
@@ -10,8 +13,10 @@ interface FamilyMember {
 
 const FamilyTree = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [scale, setScale] = useState(1);
   const [hoveredMember, setHoveredMember] = useState<string | null>(null);
+  const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
 
   // Static data matching the design
   const familyData = {
@@ -433,7 +438,14 @@ const FamilyTree = () => {
         </div>
 
         {/* bottom action -------------------------- */}
-        <div className="w-full flex justify-center mt-12">
+        <div className="w-full flex justify-center gap-4 mt-12">
+          <button
+            onClick={() => setIsInviteModalOpen(true)}
+            className="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl h-12 px-6 bg-primary-500 text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary-600 transition-colors shadow-lg shadow-primary-500/30"
+          >
+            <span className="material-symbols-outlined">person_add</span>
+            <span className="truncate">{t('familyTree.inviteMember')}</span>
+          </button>
           <button
             onClick={() => navigate("/children")}
             className="flex min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl h-12 px-6 bg-primary-500 text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary-600 transition-colors shadow-lg shadow-primary-500/30"
@@ -442,6 +454,17 @@ const FamilyTree = () => {
             <span className="truncate">Add Family Member</span>
           </button>
         </div>
+
+        {/* Invite Member Modal */}
+        <InviteMemberModal
+          isOpen={isInviteModalOpen}
+          onClose={() => setIsInviteModalOpen(false)}
+          onUserSelect={(user: UserResponse) => {
+            // TODO: Implement actual invite functionality
+            console.log('Selected user:', user);
+            // You can add API call here to invite the user to the family
+          }}
+        />
       </div>
     </div>
   );
