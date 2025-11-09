@@ -603,6 +603,32 @@ class ApiService {
     });
   }
 
+  async getFamilyTree(familyId: string): Promise<{ owner: { id: string; name: string; image: string | null }; members: Array<{ id: string; name: string; image: string | null; relationToOwner: string; relationTypeToOwner: number; children: Array<{ id: string; name: string; image: string | null; isMember: boolean }> }> }> {
+    // This endpoint returns wrapped response {isSuccess, message, data}
+    // So we need to handle it manually instead of using request() which extracts data
+    const url = `${this.baseURL}/api/families/${familyId}/tree/centered`;
+    
+    const response = await fetch(url, {
+      headers: {
+        'Content-Type': 'application/json',
+        ...(this.token && { Authorization: `Bearer ${this.token}` }),
+      },
+    });
+    
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+    }
+    
+    const result = await response.json();
+    
+    if (result.isSuccess && result.data) {
+      return result.data;
+    } else {
+      throw new Error(result.message || 'Failed to fetch family tree');
+    }
+  }
+
   // Children endpoints
   async createChild(childData: CreateChildDto, parentId: string, profileImage?: File): Promise<ChildDto> {
     if (profileImage) {
