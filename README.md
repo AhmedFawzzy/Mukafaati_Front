@@ -64,7 +64,7 @@ This project is built with:
 
 Simply open [Lovable](https://lovable.dev/projects/c65e8375-67e7-4a71-a48b-c7384efd7b6d) and click on Share -> Publish.
 
-## Can I connect a custom domain to my Lovable project?
+## Can I connect a custom domainn to my Lovable project?
 
 Yes, you can!
 
