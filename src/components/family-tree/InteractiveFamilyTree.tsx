@@ -14,7 +14,7 @@ export function InteractiveFamilyTree({ children, width = 2400, height = 1400 }:
       initialScale={0.8}
       minScale={0.3}
       maxScale={2.5}
-      centerOnInit={true}
+      centerOnInit={false}
       initialPositionX={0}
       initialPositionY={0}
       wheel={{ step: 0.08 }}
@@ -57,11 +57,11 @@ export function InteractiveFamilyTree({ children, width = 2400, height = 1400 }:
               <RotateCcw className="h-5 w-5 text-primary-700 dark:text-primary-300" />
             </Button>
             <Button
-              onClick={() => centerView(0.8, 200)}
+              onClick={() => centerView(0.8, 0)}
               size="icon"
               variant="outline"
               className="h-10 w-10 hover:bg-primary-50 dark:hover:bg-primary-900 hover:border-primary-400 transition-all"
-              title="Center View"
+              title="Position at Top"
             >
               <Maximize2 className="h-5 w-5 text-primary-700 dark:text-primary-300" />
             </Button>

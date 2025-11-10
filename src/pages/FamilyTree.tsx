@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { InteractiveFamilyTree } from "@/components/family-tree/InteractiveFamilyTree";
 import { AnimatedFamilyNode } from "@/components/family-tree/AnimatedFamilyNode";
 import { calculateTreeLayout } from "@/components/family-tree/calculateTreeLayout";
-import { apiService, UserResponse, CreateInvitationDto, handleApiError } from "@/services/api";
+import { apiService, CreateInvitationDto, handleApiError } from "@/services/api";
 import { Button } from "@/components/ui/button";
 import InviteMemberModal from "@/components/modals/InviteMemberModal";
 import { useToast } from "@/hooks/use-toast";
@@ -141,29 +141,10 @@ const FamilyTree = () => {
     navigate('/family/create');
   };
 
-  // Handle user selection from invite modal
-  const handleUserSelect = async (user: UserResponse) => {
-    if (!user.email) {
-      toast({
-        title: "Error",
-        description: "User email is required to send invitation",
-        variant: "destructive",
-      });
-      return;
-    }
-
+  // Handle invitation submission from invite modal
+  const handleInviteSubmit = async (invitationData: CreateInvitationDto) => {
     try {
-      console.log('Sending invitation to user:', user);
-      
-      const invitationData: CreateInvitationDto = {
-        invitedEmail: user.email,
-        invitedRole: 1, // Default family role (1 = Member)
-        relationshipType: RelationshipTypes.Sibling, // Default to Sibling relationship
-        message: null,
-        expirationDays: 7, // Default 7 days expiration
-      };
-
-      console.log('Invitation data:', invitationData);
+      console.log('Sending invitation with data:', invitationData);
       console.log('Calling apiService.inviteFamilyMember...');
       
       await apiService.inviteFamilyMember(invitationData);
@@ -172,7 +153,7 @@ const FamilyTree = () => {
       
       toast({
         title: "Invitation Sent",
-        description: `Invitation has been sent to ${user.email}`,
+        description: `Invitation has been sent to ${invitationData.invitedEmail}`,
       });
 
       // Refresh the family tree to show the new member
@@ -201,7 +182,7 @@ const FamilyTree = () => {
   const svgWidth = 2400;
   const svgHeight = 1400;
 
-  // Calculate tree bounds to center it
+  // Calculate tree bounds to position it at the top
   const treeBounds = useMemo(() => {
     if (nodes.length === 0) {
       return { minX: 0, maxX: 0, minY: 0, maxY: 0, centerX: 0, centerY: 0 };
@@ -263,7 +244,7 @@ const FamilyTree = () => {
         <div className="flex flex-col items-center space-y-6 max-w-md mx-auto p-8">
           <div className="w-24 h-24 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center">
             <span className="material-symbols-outlined text-primary-600 dark:text-primary-400 text-5xl">family_tree</span>
-            </div>
+              </div>
           <div className="text-center space-y-2">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">No Family Found</h2>
             <p className="text-gray-600 dark:text-gray-300">
@@ -290,8 +271,8 @@ const FamilyTree = () => {
         <div className="flex flex-col items-center space-y-4 max-w-md mx-auto p-6">
           <span className="material-symbols-outlined text-red-500 text-4xl">error</span>
           <p className="text-gray-600 dark:text-gray-300 text-center">{error || "Failed to load family tree"}</p>
-                    </div>
                   </div>
+                </div>
     );
   }
 
@@ -302,7 +283,7 @@ const FamilyTree = () => {
         <Button
             onClick={() => setIsInviteModalOpen(true)}
           className="bg-primary-600 hover:bg-primary-700 text-white shadow-lg"
-        >
+          >
           <span className="material-symbols-outlined mr-2">person_add</span>
           Add User to Family
         </Button>
@@ -312,8 +293,8 @@ const FamilyTree = () => {
         <InviteMemberModal
           isOpen={isInviteModalOpen}
           onClose={() => setIsInviteModalOpen(false)}
-        onUserSelect={handleUserSelect}
-      />
+          onInviteSubmit={handleInviteSubmit}
+        />
 
       {/* Interactive Tree Container */}
       <div className="flex-1 w-full bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm rounded-3xl shadow-2xl border-4 border-primary-200 dark:border-primary-800 overflow-hidden">
@@ -321,13 +302,9 @@ const FamilyTree = () => {
               <svg 
                 width={svgWidth} 
                 height={svgHeight}
-                viewBox={
-                  nodes.length > 0 && treeBounds.maxX > treeBounds.minX && treeBounds.maxY > treeBounds.minY
-                    ? `${treeBounds.minX - 200} ${treeBounds.minY - 400} ${treeBounds.maxX - treeBounds.minX + 400} ${treeBounds.maxY - treeBounds.minY + 600}`
-                    : `0 0 ${svgWidth} ${svgHeight}`
-                }
+                viewBox={`0 0 ${svgWidth} ${svgHeight}`}
                 className="max-w-none"
-                preserveAspectRatio="xMidYMid meet"
+                preserveAspectRatio="xMidYMin meet"
               >
                 {/* Define gradients and filters */}
                 <defs>
@@ -351,8 +328,8 @@ const FamilyTree = () => {
                   </filter>
                 </defs>
                 
-                {/* Tree content - no transform needed as viewBox handles centering */}
-                <g>
+                {/* Tree content - transform to center horizontally and position at top */}
+                <g transform={`translate(${svgWidth / 2}, 0)`}>
                   {/* Draw connection lines */}
                   {connections.map((conn, index) => {
                     const fromNode = nodes.find(n => n.id === conn.from);
@@ -475,7 +452,7 @@ const FamilyTree = () => {
                         y={node.y}
                         onHover={setHoveredNode}
                         isHighlighted={hoveredNode === node.id}
-                      />
+        />
                     )
                   ))}
                 </g>
