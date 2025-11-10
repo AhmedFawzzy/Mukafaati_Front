@@ -17,6 +17,7 @@ interface Child {
   totalTasks: number;
   completedTasks: number;
   pendingTasks: number;
+  email: string | null;
 }
 
 const Children = () => {
@@ -42,6 +43,7 @@ const Children = () => {
       totalTasks: childDto.totalTasks,
       completedTasks: childDto.completedTasks,
       pendingTasks: childDto.pendingTasks,
+      email: childDto.email || null,
     };
   };
 
@@ -314,7 +316,12 @@ const ChildCard = ({ child, onClick }: ChildCardProps) => {
       {/* Content Section */}
       <div className="p-5">
         <h3 className={`text-lg sm:text-xl font-bold text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`}>{child.name}</h3>
-        <p className={`text-gray-500 text-sm sm:text-base ${isRTL ? 'text-right' : 'text-left'}`}>
+        {child.email && (
+          <p className={`text-gray-600 text-sm ${isRTL ? 'text-right' : 'text-left'} mt-1`}>
+            {child.email}
+          </p>
+        )}
+        <p className={`text-gray-500 text-sm sm:text-base ${isRTL ? 'text-right' : 'text-left'} ${child.email ? 'mt-1' : ''}`}>
           {child.age} {child.age === 1 ? t('children.yearOld') : t('children.yearsOld')}
         </p>
         

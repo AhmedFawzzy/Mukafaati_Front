@@ -131,6 +131,7 @@ export interface ChildListDto {
   pendingTasks: number;
   progressPercentage: number;
   createdAt: string;
+  email: string | null;
 }
 
 export interface SchoolInfo {
