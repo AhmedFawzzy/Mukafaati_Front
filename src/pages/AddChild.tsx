@@ -202,7 +202,7 @@ const AddChild = () => {
       };
       
       // Create child with password using the API call
-      await apiService.createChild(createChildDto, user.id, profileImage || undefined);
+      await apiService.createChild(createChildDto, user.id, profileImage || undefined, formData.password);
       
       toast({
         title: t('addChild.success.title'),

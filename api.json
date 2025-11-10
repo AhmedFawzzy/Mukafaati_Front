@@ -1967,24 +1967,12 @@
         }
       }
     },
-    "/api/families/{familyId}/tree/centered": {
+    "/api/families/tree/centered": {
       "get": {
         "tags": [
           "FamilyTree"
         ],
         "summary": "Get centered view for family owner",
-        "parameters": [
-          {
-            "name": "familyId",
-            "in": "path",
-            "description": "Family ID",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "Family tree retrieved successfully",
@@ -15091,22 +15079,89 @@
         },
         "additionalProperties": false
       },
+      "CenteredFamilyMember": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "image": {
+            "type": "string",
+            "nullable": true
+          },
+          "relationToOwner": {
+            "type": "string",
+            "nullable": true
+          },
+          "relationTypeToOwner": {
+            "$ref": "#/components/schemas/RelationType"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CenteredFamilyMemberChild"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CenteredFamilyMemberChild": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "image": {
+            "type": "string",
+            "nullable": true
+          },
+          "isMember": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CenteredFamilyOwner": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "image": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "CenteredFamilyView": {
         "type": "object",
         "properties": {
           "owner": {
-            "$ref": "#/components/schemas/FamilyTreeNode"
+            "$ref": "#/components/schemas/CenteredFamilyOwner"
           },
-          "directMembers": {
+          "members": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/FamilyTreeNode"
+              "$ref": "#/components/schemas/CenteredFamilyMember"
             },
             "nullable": true
-          },
-          "totalVisibleMembers": {
-            "type": "integer",
-            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -16700,44 +16755,6 @@
         ],
         "type": "integer",
         "format": "int32"
-      },
-      "FamilyTreeNode": {
-        "type": "object",
-        "properties": {
-          "userId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "fullName": {
-            "type": "string",
-            "nullable": true
-          },
-          "profilePictureUrl": {
-            "type": "string",
-            "nullable": true
-          },
-          "relationshipToOwner": {
-            "$ref": "#/components/schemas/RelationType"
-          },
-          "parents": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FamilyMemberInfo"
-            },
-            "nullable": true
-          },
-          "children": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FamilyMemberInfo"
-            },
-            "nullable": true
-          },
-          "spouse": {
-            "$ref": "#/components/schemas/FamilyMemberInfo"
-          }
-        },
-        "additionalProperties": false
       },
       "FileType": {
         "enum": [

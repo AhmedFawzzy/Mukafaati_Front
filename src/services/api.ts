@@ -1,4 +1,6 @@
 // API Configuration and Base Service
+import type { NotificationDto } from '@/types/notification';
+
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5062';
 
 // Helper function to get auth headers
@@ -54,6 +56,14 @@ export interface CreateFamilyDto {
   arabicName: string | null;
   description: string | null;
   arabicDescription: string | null;
+}
+
+export interface CreateInvitationDto {
+  invitedEmail: string | null;
+  invitedRole: number; // FamilyRole enum: 1, 2, 3, 4
+  relationshipType: number; // RelationType enum
+  message: string | null;
+  expirationDays: number;
 }
 
 export interface FamilyDto {
@@ -603,10 +613,10 @@ class ApiService {
     });
   }
 
-  async getFamilyTree(familyId: string): Promise<{ owner: { id: string; name: string; image: string | null }; members: Array<{ id: string; name: string; image: string | null; relationToOwner: string; relationTypeToOwner: number; children: Array<{ id: string; name: string; image: string | null; isMember: boolean }> }> }> {
+  async getFamilyTree(): Promise<{ owner: { id: string; name: string; image: string | null }; members: Array<{ id: string; name: string; image: string | null; relationToOwner: string; relationTypeToOwner: number; children: Array<{ id: string; name: string; image: string | null; isMember: boolean }> }> }> {
     // This endpoint returns wrapped response {isSuccess, message, data}
     // So we need to handle it manually instead of using request() which extracts data
-    const url = `${this.baseURL}/api/families/${familyId}/tree/centered`;
+    const url = `${this.baseURL}/api/families/tree/centered`;
     
     const response = await fetch(url, {
       headers: {
@@ -617,7 +627,10 @@ class ApiService {
     
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
-      throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+      const error = new Error(errorData.message || `HTTP error! status: ${response.status}`);
+      // Add status code to error for better error handling
+      (error as any).status = response.status;
+      throw error;
     }
     
     const result = await response.json();
@@ -629,18 +642,119 @@ class ApiService {
     }
   }
 
-  // Children endpoints
-  async createChild(childData: CreateChildDto, parentId: string, profileImage?: File): Promise<ChildDto> {
-    if (profileImage) {
-      // Use multipart/form-data for file upload
-      return this.createChildWithImage(childData, parentId, profileImage);
-    } else {
-      // Use JSON for regular data
-      return this.request<ChildDto>(`/api/Children?parentId=${parentId}`, {
-        method: 'POST',
-        body: JSON.stringify(childData),
-      });
+  async inviteFamilyMember(invitationData: CreateInvitationDto): Promise<void> {
+    console.log('inviteFamilyMember called with:', invitationData);
+    console.log('Base URL:', this.baseURL);
+    console.log('Token:', this.token ? 'Present' : 'Missing');
+    
+    const url = `${this.baseURL}/api/families/invitations`;
+    console.log('Request URL:', url);
+    
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(this.token && { Authorization: `Bearer ${this.token}` }),
+      },
+      body: JSON.stringify(invitationData),
+    });
+    
+    console.log('Response status:', response.status);
+    console.log('Response ok:', response.ok);
+    
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      console.error('Error response:', errorData);
+      const error = new Error(errorData.message || `HTTP error! status: ${response.status}`);
+      (error as any).status = response.status;
+      throw error;
     }
+    
+    const result = await response.json();
+    console.log('Response result:', result);
+    
+    // Handle wrapped response format {isSuccess, message, data}
+    if (result && typeof result === 'object' && 'isSuccess' in result) {
+      if (!result.isSuccess) {
+        throw new Error(result.message || 'Failed to send invitation');
+      }
+      // If successful, return void
+      return;
+    }
+    
+    // If not wrapped, assume success
+    return;
+  }
+
+  // Children endpoints
+  async createChild(childData: CreateChildDto, parentId: string, profileImage?: File, password?: string): Promise<ChildDto> {
+    // API always expects multipart/form-data format
+    const formData = new FormData();
+    
+    // Add all form fields according to API specification
+    if (childData.firstName) formData.append('FirstName', childData.firstName);
+    if (childData.lastName) formData.append('LastName', childData.lastName);
+    if (password) formData.append('Password', password);
+    formData.append('DateOfBirth', childData.dateOfBirth);
+    formData.append('Gender', childData.gender.toString());
+    
+    // School info
+    if (childData.schoolInfo.schoolName) formData.append('SchoolInfo.SchoolName', childData.schoolInfo.schoolName);
+    formData.append('SchoolInfo.EducationType', childData.schoolInfo.educationType.toString());
+    if (childData.schoolInfo.grade) formData.append('SchoolInfo.Grade', childData.schoolInfo.grade);
+    if (childData.schoolInfo.className) formData.append('SchoolInfo.ClassName', childData.schoolInfo.className);
+    
+    // Daily schedule
+    formData.append('DailySchedule.WakeUpTime', childData.dailySchedule.wakeUpTime);
+    formData.append('DailySchedule.SleepTime', childData.dailySchedule.sleepTime);
+    if (childData.dailySchedule.schoolStartTime) formData.append('DailySchedule.SchoolStartTime', childData.dailySchedule.schoolStartTime);
+    if (childData.dailySchedule.schoolEndTime) formData.append('DailySchedule.SchoolEndTime', childData.dailySchedule.schoolEndTime);
+    if (childData.dailySchedule.studyTime) formData.append('DailySchedule.StudyTime', childData.dailySchedule.studyTime);
+    if (childData.dailySchedule.playTime) formData.append('DailySchedule.PlayTime', childData.dailySchedule.playTime);
+    
+    // Optional fields
+    if (childData.watcherId) formData.append('WatcherId', childData.watcherId);
+    if (childData.reviewerId) formData.append('ReviewerId', childData.reviewerId);
+    
+    // Profile image
+    if (profileImage) {
+      formData.append('ProfileImage', profileImage);
+    }
+
+    const url = `${this.baseURL}/api/Children?parentId=${parentId}`;
+    
+    const config: RequestInit = {
+      method: 'POST',
+      headers: {
+        ...(this.token && { Authorization: `Bearer ${this.token}` }),
+        // Don't set Content-Type for FormData, let browser set it with boundary
+      },
+      body: formData,
+    };
+
+    const response = await fetch(url, config);
+    
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new ApiError(
+        errorData.message || errorData.detail || errorData.title || `HTTP ${response.status}: ${response.statusText}`,
+        response.status,
+        errorData
+      );
+    }
+
+    const result = await response.json();
+    
+    // Handle wrapped response format {isSuccess, message, data}
+    if (result && typeof result === 'object' && 'isSuccess' in result) {
+      if (!result.isSuccess) {
+        throw new ApiError(result.message || 'Failed to create child', response.status, result);
+      }
+      return result.data;
+    }
+    
+    // If not wrapped, return directly
+    return result;
   }
 
   async createChildWithCredentials(childData: CreateChildDto, parentId: string, email: string, password: string, profileImage?: File): Promise<ChildDto> {
@@ -1122,6 +1236,223 @@ class ApiService {
     queryParams.append('query', query.trim());
     
     return this.request<UserResponse[]>(`/api/Users/search?${queryParams.toString()}`);
+  }
+
+  // Notification endpoints
+  async getNotifications(params?: {
+    unreadOnly?: boolean;
+    page?: number;
+    pageSize?: number;
+  }): Promise<NotificationDto[]> {
+    const queryParams = new URLSearchParams();
+    
+    if (params) {
+      if (params.unreadOnly !== undefined) {
+        queryParams.append('unreadOnly', params.unreadOnly.toString());
+      }
+      if (params.page !== undefined) {
+        queryParams.append('page', params.page.toString());
+      }
+      if (params.pageSize !== undefined) {
+        queryParams.append('pageSize', params.pageSize.toString());
+      }
+    }
+    
+    const queryString = queryParams.toString();
+    const endpoint = queryString ? `/api/notifications?${queryString}` : '/api/notifications';
+    
+    // Handle wrapped response format
+    const url = `${this.baseURL}${endpoint}`;
+    const response = await fetch(url, {
+      headers: {
+        'Content-Type': 'application/json',
+        ...(this.token && { Authorization: `Bearer ${this.token}` }),
+      },
+    });
+    
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+    }
+    
+    const result = await response.json();
+    
+    if (result && typeof result === 'object' && 'isSuccess' in result) {
+      if (!result.isSuccess) {
+        throw new Error(result.message || 'Failed to fetch notifications');
+      }
+      return result.data || [];
+    }
+    
+    return result || [];
+  }
+
+  async getUnreadNotificationCount(): Promise<number> {
+    const url = `${this.baseURL}/api/notifications/unread/count`;
+    const response = await fetch(url, {
+      headers: {
+        'Content-Type': 'application/json',
+        ...(this.token && { Authorization: `Bearer ${this.token}` }),
+      },
+    });
+    
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+    }
+    
+    const result = await response.json();
+    
+    if (result && typeof result === 'object' && 'isSuccess' in result) {
+      if (!result.isSuccess) {
+        throw new Error(result.message || 'Failed to fetch unread count');
+      }
+      return result.data || 0;
+    }
+    
+    return result || 0;
+  }
+
+  async markNotificationAsRead(notificationId: string): Promise<NotificationDto> {
+    const url = `${this.baseURL}/api/notifications/${notificationId}/read`;
+    const response = await fetch(url, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(this.token && { Authorization: `Bearer ${this.token}` }),
+      },
+    });
+    
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+    }
+    
+    const result = await response.json();
+    
+    if (result && typeof result === 'object' && 'isSuccess' in result) {
+      if (!result.isSuccess) {
+        throw new Error(result.message || 'Failed to mark notification as read');
+      }
+      return result.data;
+    }
+    
+    return result;
+  }
+
+  async markAllNotificationsAsRead(): Promise<void> {
+    const url = `${this.baseURL}/api/notifications/read-all`;
+    const response = await fetch(url, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(this.token && { Authorization: `Bearer ${this.token}` }),
+      },
+    });
+    
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+    }
+    
+    const result = await response.json();
+    
+    if (result && typeof result === 'object' && 'isSuccess' in result && !result.isSuccess) {
+      throw new Error(result.message || 'Failed to mark all notifications as read');
+    }
+  }
+
+  async deleteNotification(notificationId: string): Promise<void> {
+    const url = `${this.baseURL}/api/notifications/${notificationId}`;
+    const response = await fetch(url, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(this.token && { Authorization: `Bearer ${this.token}` }),
+      },
+    });
+    
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+    }
+    
+    const result = await response.json();
+    
+    if (result && typeof result === 'object' && 'isSuccess' in result && !result.isSuccess) {
+      throw new Error(result.message || 'Failed to delete notification');
+    }
+  }
+
+  // Family Invitation endpoints
+  async getInvitation(familyId: string, invitationId: string): Promise<any> {
+    const url = `${this.baseURL}/api/families/${familyId}/invitations/${invitationId}`;
+    const response = await fetch(url, {
+      headers: {
+        'Content-Type': 'application/json',
+        ...(this.token && { Authorization: `Bearer ${this.token}` }),
+      },
+    });
+    
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+    }
+    
+    const result = await response.json();
+    
+    if (result && typeof result === 'object' && 'isSuccess' in result) {
+      if (!result.isSuccess) {
+        throw new Error(result.message || 'Failed to fetch invitation');
+      }
+      return result.data;
+    }
+    
+    return result;
+  }
+
+  async acceptInvitation(familyId: string, invitationId: string): Promise<void> {
+    const url = `${this.baseURL}/api/families/${familyId}/invitations/${invitationId}/accept`;
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(this.token && { Authorization: `Bearer ${this.token}` }),
+      },
+    });
+    
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+    }
+    
+    const result = await response.json();
+    
+    if (result && typeof result === 'object' && 'isSuccess' in result && !result.isSuccess) {
+      throw new Error(result.message || 'Failed to accept invitation');
+    }
+  }
+
+  async rejectInvitation(familyId: string, invitationId: string): Promise<void> {
+    const url = `${this.baseURL}/api/families/${familyId}/invitations/${invitationId}/reject`;
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(this.token && { Authorization: `Bearer ${this.token}` }),
+      },
+    });
+    
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+    }
+    
+    const result = await response.json();
+    
+    if (result && typeof result === 'object' && 'isSuccess' in result && !result.isSuccess) {
+      throw new Error(result.message || 'Failed to reject invitation');
+    }
   }
 }
 

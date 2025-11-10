@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useBalance } from "@/contexts/BalanceContext";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 
 interface HeaderProps {
   onMenuClick: () => void;
@@ -57,14 +58,7 @@ const Header = ({ onMenuClick }: HeaderProps) => {
         <LanguageSwitcher />
 
         {/* Notifications */}
-        <Button 
-          variant="ghost" 
-          size="sm" 
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 relative"
-        >
-          <span className="material-symbols-outlined">notifications</span>
-          <span className="absolute right-2 top-2 block h-2 w-2 rounded-full bg-primary animate-glow"></span>
-        </Button>
+        <NotificationBell />
       </div>
     </header>
   );

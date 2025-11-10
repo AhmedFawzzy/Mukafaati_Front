@@ -25,6 +25,8 @@ import Children from "./pages/Children";
 import AddChild from "./pages/AddChild";
 import EditChild from "./pages/EditChild";
 import FamilyTree from "./pages/FamilyTree";
+import CreateFamily from "./pages/CreateFamily";
+import FamilyInvitation from "./pages/FamilyInvitation";
 import Tools from "./pages/Tools";
 import QuranChapters from "./pages/QuranChapters";
 import QuranChapter from "./pages/QuranChapter";
@@ -167,6 +169,22 @@ const AuthenticatedApp = () => {
           element={
             <ProtectedRoute requiredRoles={['Parent', 'Admin']}>
               <FamilyTree />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/family/create" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Admin']}>
+              <CreateFamily />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/family/invitation/:invitationId" 
+          element={
+            <ProtectedRoute>
+              <FamilyInvitation />
             </ProtectedRoute>
           } 
         />
