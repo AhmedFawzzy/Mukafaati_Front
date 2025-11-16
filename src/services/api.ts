@@ -1385,6 +1385,20 @@ class ApiService {
     }
   }
 
+  // Chatbot endpoints
+  async sendChatMessage(
+    message: string,
+    conversationHistory?: Array<{ role: string; content: string }>
+  ): Promise<{ response: string | null; timestamp: string }> {
+    return this.request<{ response: string | null; timestamp: string }>('/api/Chatbot/chat', {
+      method: 'POST',
+      body: JSON.stringify({
+        message,
+        conversationHistory: conversationHistory || null,
+      }),
+    });
+  }
+
   // Family Invitation endpoints
   async getInvitation(familyId: string, invitationId: string): Promise<any> {
     const url = `${this.baseURL}/api/families/${familyId}/invitations/${invitationId}`;

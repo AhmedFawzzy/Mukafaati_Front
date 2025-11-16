@@ -31,6 +31,7 @@ import Tools from "./pages/Tools";
 import QuranChapters from "./pages/QuranChapters";
 import QuranChapter from "./pages/QuranChapter";
 import DailyAzkar from "./pages/DailyAzkar";
+import ChatBot from "./pages/ChatBot";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import NotFound from "./pages/NotFound";
@@ -217,6 +218,14 @@ const AuthenticatedApp = () => {
           element={
             <ProtectedRoute requiredRoles={['Parent', 'Child', 'Admin']}>
               <DailyAzkar />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/chatbot/:chatbotType" 
+          element={
+            <ProtectedRoute requiredRoles={['Parent', 'Child', 'Admin']}>
+              <ChatBot />
             </ProtectedRoute>
           } 
         />

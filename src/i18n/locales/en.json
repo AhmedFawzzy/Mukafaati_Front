@@ -765,6 +765,10 @@
     "prophetsStoriesDesc": "Read inspiring stories about the prophets.",
     "mathPractice": "Math Practice",
     "mathPracticeDesc": "Interactive math exercises and problem solving.",
+    "mathTeacher": "Math Teacher",
+    "mathTeacherDesc": "Get personalized help with math problems from our AI math teacher.",
+    "englishTeacher": "English Teacher",
+    "englishTeacherDesc": "Improve your English skills with our AI English teacher.",
     "featuredTitle": "New! AI Recitation Checker",
     "featuredDesc": "Get instant feedback on your Quran recitation with our new AI-powered tool.",
     "featuredSubtitle": "Try it now in the Quran Practice section.",
@@ -811,5 +815,20 @@
     "count": "Count",
     "done": "Done",
     "reset": "Reset"
+  },
+  "chatbot": {
+    "mathTeacher": "Math Teacher",
+    "englishTeacher": "English Teacher",
+    "defaultTitle": "Chat Assistant",
+    "subtitle": "Ask me anything!",
+    "inputPlaceholder": "Type your message here...",
+    "clearChat": "Clear Chat",
+    "mathTeacherWelcome": "Hello! I'm your AI Math Teacher. I'm here to help you understand math concepts, solve problems step by step, and make learning math fun! What would you like to learn today?",
+    "englishTeacherWelcome": "Hello! I'm your AI English Teacher. I'm here to help you improve your English skills including grammar, vocabulary, reading, and writing. How can I help you today?",
+    "defaultWelcome": "Hello! How can I help you today?",
+    "noResponse": "I'm sorry, I couldn't generate a response. Please try again.",
+    "errorTitle": "Error",
+    "errorDescription": "Failed to send message. Please try again.",
+    "errorMessage": "I'm sorry, I encountered an error. Please try again later."
   }
 }

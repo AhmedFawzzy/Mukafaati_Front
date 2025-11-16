@@ -56,6 +56,22 @@ const Tools = () => {
       image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400&h=400&fit=crop",
       status: t('tools.open'),
       category: "Educational"
+    },
+    {
+      id: "math-teacher",
+      title: t('tools.mathTeacher'),
+      description: t('tools.mathTeacherDesc'),
+      image: "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=400&h=400&fit=crop",
+      status: t('tools.open'),
+      category: "Educational"
+    },
+    {
+      id: "english-teacher",
+      title: t('tools.englishTeacher'),
+      description: t('tools.englishTeacherDesc'),
+      image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&h=400&fit=crop",
+      status: t('tools.open'),
+      category: "Educational"
     }
   ];
 
@@ -72,6 +88,10 @@ const Tools = () => {
       navigate('/quran'); // Navigate to chapters list
     } else if (toolId === 'daily-azkar') {
       navigate('/daily-azkar'); // Navigate to Daily Azkar
+    } else if (toolId === 'math-teacher') {
+      navigate('/chatbot/math-teacher'); // Navigate to Math Teacher chatbot
+    } else if (toolId === 'english-teacher') {
+      navigate('/chatbot/english-teacher'); // Navigate to English Teacher chatbot
     } else {
       console.log(`Opening tool: ${toolId}`);
     }
