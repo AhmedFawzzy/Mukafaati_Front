@@ -803,7 +803,15 @@
     "of": "of",
     "goTo": "Go to:",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "recitation": "Recitation",
+    "selectRecitation": "Select Recitation",
+    "playRecitation": "Play Recitation",
+    "pauseRecitation": "Pause Recitation",
+    "stopRecitation": "Stop Recitation",
+    "loadingRecitation": "Loading recitation...",
+    "recitationError": "Failed to load recitation",
+    "noRecitationSelected": "No recitation selected"
   },
   "dailyAzkar": {
     "title": "Daily Azkar",

@@ -803,7 +803,15 @@
     "of": "من",
     "goTo": "انتقل إلى:",
     "previous": "السابق",
-    "next": "التالي"
+    "next": "التالي",
+    "recitation": "التلاوة",
+    "selectRecitation": "اختر التلاوة",
+    "playRecitation": "تشغيل التلاوة",
+    "pauseRecitation": "إيقاف التلاوة مؤقتاً",
+    "stopRecitation": "إيقاف التلاوة",
+    "loadingRecitation": "جاري تحميل التلاوة...",
+    "recitationError": "فشل تحميل التلاوة",
+    "noRecitationSelected": "لم يتم اختيار تلاوة"
   },
   "dailyAzkar": {
     "title": "الأذكار اليومية",
