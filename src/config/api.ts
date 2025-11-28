@@ -13,15 +13,16 @@ export const API_ENDPOINTS = {
   LOGOUT: '/api/Auth/logout',
   ME: '/api/Auth/me',
   REFRESH_TOKEN: '/api/Auth/refresh-token',
-  
+
   // Children endpoints
   CHILDREN: '/api/Children',
   CHILD_BY_ID: (id: string) => `/api/Children/${id}`,
-  
+
   // Future endpoints (when implemented)
   TASKS: '/api/Tasks',
   REWARDS: '/api/Rewards',
   WALLET: '/api/Wallet',
+  USERS: '/api/Users',
 };
 
 // HTTP Status Codes

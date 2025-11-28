@@ -120,6 +120,8 @@
     "taskConfiguration": "Task Configuration",
     "rewardsAndPenalties": "Rewards & Penalties",
     "additionalSettings": "Additional Settings",
+    "assignReviewer": "Assign Reviewer",
+    "selectReviewer": "Select a reviewer",
     "assignToChild": "Assign to Child",
     "selectChild": "Select a child",
     "child": "Child",
@@ -138,7 +140,9 @@
       "daily": "Daily",
       "weekly": "Weekly",
       "monthly": "Monthly",
-      "onetime": "One-time"
+      "onetime": "One-time",
+      "none": "None",
+      "custom": "Custom"
     },
     "rewardType": "Reward Type",
     "rewardTypes": {

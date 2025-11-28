@@ -120,6 +120,8 @@
     "taskConfiguration": "إعدادات المهمة",
     "rewardsAndPenalties": "المكافآت والعقوبات",
     "additionalSettings": "إعدادات إضافية",
+    "assignReviewer": "تعيين مراجع",
+    "selectReviewer": "اختر مراجعاً",
     "assignToChild": "تعيين للطفل",
     "selectChild": "اختر طفلاً",
     "child": "طفل",
@@ -138,7 +140,9 @@
       "daily": "يومي",
       "weekly": "أسبوعي",
       "monthly": "شهري",
-      "onetime": "مرة واحدة"
+      "onetime": "مرة واحدة",
+      "none": "لا يوجد",
+      "custom": "مخصص"
     },
     "rewardType": "نوع المكافأة",
     "rewardTypes": {

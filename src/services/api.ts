@@ -199,7 +199,8 @@ export enum RecurrencePattern {
   Daily = 2,
   Weekly = 3,
   Monthly = 4,
-  Yearly = 5
+  Yearly = 5,
+  Custom = 6
 }
 
 // Task-related interfaces
@@ -220,6 +221,8 @@ export interface CreateTaskDto {
   templateId?: string | null;
   customTitle?: string | null;
   categoryId?: string | null;
+  reviewerUserId?: string | null;
+  recurrencePattern?: RecurrencePattern | null;
 }
 
 export interface CreateTaskFromTemplateDto {
@@ -284,6 +287,7 @@ export interface TaskListDto {
   approvedAt?: string | null;
   assignedToName?: string | null;
   assignedByName?: string | null;
+  reviewerUserName?: string | null;
   templateName?: string | null;
   isOverdue: boolean;
   submissions?: TaskSubmissionDto[] | null;
@@ -333,7 +337,7 @@ export enum ApprovalStatus {
   Rejected = 2,
   NeedsRevision = 3
 }
- 
+
 // Dashboard landing DTOs
 export interface ChildOverviewDto {
   id: string;
@@ -502,7 +506,7 @@ class ApiService {
     options: RequestInit = {}
   ): Promise<T> {
     const url = `${this.baseURL}${endpoint}`;
-    
+
     const config: RequestInit = {
       headers: {
         'Content-Type': 'application/json',
@@ -514,7 +518,7 @@ class ApiService {
 
     try {
       const response = await fetch(url, config);
-      
+
       if (!response.ok) {
         const errorData: ProblemDetails = await response.json().catch(() => ({}));
         throw new Error(errorData.detail || `HTTP error! status: ${response.status}`);
@@ -526,7 +530,7 @@ class ApiService {
       }
 
       const result = await response.json();
-      
+
       // Handle new response format {isSuccess, message, data}
       if (result && typeof result === 'object' && 'isSuccess' in result) {
         if (result.isSuccess && result.data !== undefined) {
@@ -535,7 +539,7 @@ class ApiService {
           throw new Error(result.message || 'API request failed');
         }
       }
-      
+
       // Fallback to direct response for backward compatibility
       return result;
     } catch (error) {
@@ -551,14 +555,14 @@ class ApiService {
         method: 'POST',
         body: JSON.stringify(credentials),
       });
-      
+
       console.log('Login API response:', response);
-      
+
       if (response.token) {
         this.token = response.token;
         localStorage.setItem('authToken', response.token);
       }
-      
+
       return response;
     } catch (error) {
       console.error('Login API error:', error);
@@ -571,12 +575,12 @@ class ApiService {
       method: 'POST',
       body: JSON.stringify(userData),
     });
-    
+
     if (response.token) {
       this.token = response.token;
       localStorage.setItem('authToken', response.token);
     }
-    
+
     return response;
   }
 
@@ -584,7 +588,7 @@ class ApiService {
     await this.request('/api/Auth/logout', {
       method: 'POST',
     });
-    
+
     this.token = null;
     localStorage.removeItem('authToken');
   }
@@ -597,12 +601,12 @@ class ApiService {
     const response = await this.request<AuthResponse>('/api/Auth/refresh-token', {
       method: 'POST',
     });
-    
+
     if (response.token) {
       this.token = response.token;
       localStorage.setItem('authToken', response.token);
     }
-    
+
     return response;
   }
 
@@ -618,14 +622,14 @@ class ApiService {
     // This endpoint returns wrapped response {isSuccess, message, data}
     // So we need to handle it manually instead of using request() which extracts data
     const url = `${this.baseURL}/api/families/tree/centered`;
-    
+
     const response = await fetch(url, {
       headers: {
         'Content-Type': 'application/json',
         ...(this.token && { Authorization: `Bearer ${this.token}` }),
       },
     });
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       const error = new Error(errorData.message || `HTTP error! status: ${response.status}`);
@@ -633,9 +637,9 @@ class ApiService {
       (error as any).status = response.status;
       throw error;
     }
-    
+
     const result = await response.json();
-    
+
     if (result.isSuccess && result.data) {
       return result.data;
     } else {
@@ -647,10 +651,10 @@ class ApiService {
     console.log('inviteFamilyMember called with:', invitationData);
     console.log('Base URL:', this.baseURL);
     console.log('Token:', this.token ? 'Present' : 'Missing');
-    
+
     const url = `${this.baseURL}/api/families/invitations`;
     console.log('Request URL:', url);
-    
+
     const response = await fetch(url, {
       method: 'POST',
       headers: {
@@ -659,10 +663,10 @@ class ApiService {
       },
       body: JSON.stringify(invitationData),
     });
-    
+
     console.log('Response status:', response.status);
     console.log('Response ok:', response.ok);
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       console.error('Error response:', errorData);
@@ -670,10 +674,10 @@ class ApiService {
       (error as any).status = response.status;
       throw error;
     }
-    
+
     const result = await response.json();
     console.log('Response result:', result);
-    
+
     // Handle wrapped response format {isSuccess, message, data}
     if (result && typeof result === 'object' && 'isSuccess' in result) {
       if (!result.isSuccess) {
@@ -682,7 +686,7 @@ class ApiService {
       // If successful, return void
       return;
     }
-    
+
     // If not wrapped, assume success
     return;
   }
@@ -691,20 +695,20 @@ class ApiService {
   async createChild(childData: CreateChildDto, parentId: string, profileImage?: File, password?: string): Promise<ChildDto> {
     // API always expects multipart/form-data format
     const formData = new FormData();
-    
+
     // Add all form fields according to API specification
     if (childData.firstName) formData.append('FirstName', childData.firstName);
     if (childData.lastName) formData.append('LastName', childData.lastName);
     if (password) formData.append('Password', password);
     formData.append('DateOfBirth', childData.dateOfBirth);
     formData.append('Gender', childData.gender.toString());
-    
+
     // School info
     if (childData.schoolInfo.schoolName) formData.append('SchoolInfo.SchoolName', childData.schoolInfo.schoolName);
     formData.append('SchoolInfo.EducationType', childData.schoolInfo.educationType.toString());
     if (childData.schoolInfo.grade) formData.append('SchoolInfo.Grade', childData.schoolInfo.grade);
     if (childData.schoolInfo.className) formData.append('SchoolInfo.ClassName', childData.schoolInfo.className);
-    
+
     // Daily schedule
     formData.append('DailySchedule.WakeUpTime', childData.dailySchedule.wakeUpTime);
     formData.append('DailySchedule.SleepTime', childData.dailySchedule.sleepTime);
@@ -712,18 +716,18 @@ class ApiService {
     if (childData.dailySchedule.schoolEndTime) formData.append('DailySchedule.SchoolEndTime', childData.dailySchedule.schoolEndTime);
     if (childData.dailySchedule.studyTime) formData.append('DailySchedule.StudyTime', childData.dailySchedule.studyTime);
     if (childData.dailySchedule.playTime) formData.append('DailySchedule.PlayTime', childData.dailySchedule.playTime);
-    
+
     // Optional fields
     if (childData.watcherId) formData.append('WatcherId', childData.watcherId);
     if (childData.reviewerId) formData.append('ReviewerId', childData.reviewerId);
-    
+
     // Profile image
     if (profileImage) {
       formData.append('ProfileImage', profileImage);
     }
 
     const url = `${this.baseURL}/api/Children?parentId=${parentId}`;
-    
+
     const config: RequestInit = {
       method: 'POST',
       headers: {
@@ -734,7 +738,7 @@ class ApiService {
     };
 
     const response = await fetch(url, config);
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new ApiError(
@@ -745,7 +749,7 @@ class ApiService {
     }
 
     const result = await response.json();
-    
+
     // Handle wrapped response format {isSuccess, message, data}
     if (result && typeof result === 'object' && 'isSuccess' in result) {
       if (!result.isSuccess) {
@@ -753,14 +757,14 @@ class ApiService {
       }
       return result.data;
     }
-    
+
     // If not wrapped, return directly
     return result;
   }
 
   async createChildWithCredentials(childData: CreateChildDto, parentId: string, email: string, password: string, profileImage?: File): Promise<ChildDto> {
     const formData = new FormData();
-    
+
     // Add all form fields according to API specification
     if (childData.firstName) formData.append('FirstName', childData.firstName);
     if (childData.lastName) formData.append('LastName', childData.lastName);
@@ -768,13 +772,13 @@ class ApiService {
     formData.append('Password', password);
     formData.append('DateOfBirth', childData.dateOfBirth);
     formData.append('Gender', childData.gender.toString());
-    
+
     // School info
     if (childData.schoolInfo.schoolName) formData.append('SchoolInfo.SchoolName', childData.schoolInfo.schoolName);
     formData.append('SchoolInfo.EducationType', childData.schoolInfo.educationType.toString());
     if (childData.schoolInfo.grade) formData.append('SchoolInfo.Grade', childData.schoolInfo.grade);
     if (childData.schoolInfo.className) formData.append('SchoolInfo.ClassName', childData.schoolInfo.className);
-    
+
     // Daily schedule
     formData.append('DailySchedule.WakeUpTime', childData.dailySchedule.wakeUpTime);
     formData.append('DailySchedule.SleepTime', childData.dailySchedule.sleepTime);
@@ -782,18 +786,18 @@ class ApiService {
     if (childData.dailySchedule.schoolEndTime) formData.append('DailySchedule.SchoolEndTime', childData.dailySchedule.schoolEndTime);
     if (childData.dailySchedule.studyTime) formData.append('DailySchedule.StudyTime', childData.dailySchedule.studyTime);
     if (childData.dailySchedule.playTime) formData.append('DailySchedule.PlayTime', childData.dailySchedule.playTime);
-    
+
     // Optional fields
     if (childData.watcherId) formData.append('WatcherId', childData.watcherId);
     if (childData.reviewerId) formData.append('ReviewerId', childData.reviewerId);
-    
+
     // Profile image
     if (profileImage) {
       formData.append('ProfileImage', profileImage);
     }
 
     const url = `${this.baseURL}/api/Children?parentId=${parentId}`;
-    
+
     const config: RequestInit = {
       method: 'POST',
       headers: {
@@ -804,7 +808,7 @@ class ApiService {
     };
 
     const response = await fetch(url, config);
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new ApiError(
@@ -819,19 +823,19 @@ class ApiService {
 
   private async createChildWithImage(childData: CreateChildDto, parentId: string, profileImage: File): Promise<ChildDto> {
     const formData = new FormData();
-    
+
     // Add all form fields according to API specification
     if (childData.firstName) formData.append('FirstName', childData.firstName);
     if (childData.lastName) formData.append('LastName', childData.lastName);
     formData.append('DateOfBirth', childData.dateOfBirth);
     formData.append('Gender', childData.gender.toString());
-    
+
     // School info
     if (childData.schoolInfo.schoolName) formData.append('SchoolInfo.SchoolName', childData.schoolInfo.schoolName);
     formData.append('SchoolInfo.EducationType', childData.schoolInfo.educationType.toString());
     if (childData.schoolInfo.grade) formData.append('SchoolInfo.Grade', childData.schoolInfo.grade);
     if (childData.schoolInfo.className) formData.append('SchoolInfo.ClassName', childData.schoolInfo.className);
-    
+
     // Daily schedule
     formData.append('DailySchedule.WakeUpTime', childData.dailySchedule.wakeUpTime);
     formData.append('DailySchedule.SleepTime', childData.dailySchedule.sleepTime);
@@ -839,16 +843,16 @@ class ApiService {
     if (childData.dailySchedule.schoolEndTime) formData.append('DailySchedule.SchoolEndTime', childData.dailySchedule.schoolEndTime);
     if (childData.dailySchedule.studyTime) formData.append('DailySchedule.StudyTime', childData.dailySchedule.studyTime);
     if (childData.dailySchedule.playTime) formData.append('DailySchedule.PlayTime', childData.dailySchedule.playTime);
-    
+
     // Optional fields
     if (childData.watcherId) formData.append('WatcherId', childData.watcherId);
     if (childData.reviewerId) formData.append('ReviewerId', childData.reviewerId);
-    
+
     // Profile image
     formData.append('ProfileImage', profileImage);
 
     const url = `${this.baseURL}/api/Children?parentId=${parentId}`;
-    
+
     const config: RequestInit = {
       method: 'POST',
       headers: {
@@ -859,7 +863,7 @@ class ApiService {
     };
 
     const response = await fetch(url, config);
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new ApiError(
@@ -878,6 +882,24 @@ class ApiService {
 
   async getChildrenList(parentId: string): Promise<ChildListDto[]> {
     return this.request<ChildListDto[]>(`/api/Children?parentId=${parentId}`);
+  }
+
+  async getUsers(role?: UserRole): Promise<UserResponse[]> {
+    const queryParams = new URLSearchParams();
+    if (role) queryParams.append('role', role.toString());
+
+    // We want all active users
+    queryParams.append('isActive', 'true');
+    queryParams.append('pageSize', '100'); // Get enough users
+
+    const response = await this.request<any>(`/api/Users?${queryParams.toString()}`);
+
+    // Handle paginated response
+    if (response && response.items) {
+      return response.items;
+    }
+
+    return [];
   }
 
   // Task endpoints
@@ -905,7 +927,7 @@ class ApiService {
     SortDirection?: string;
   }): Promise<TaskListDto[]> {
     const queryParams = new URLSearchParams();
-    
+
     if (params) {
       Object.entries(params).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
@@ -913,10 +935,10 @@ class ApiService {
         }
       });
     }
-    
+
     const queryString = queryParams.toString();
     const endpoint = queryString ? `/api/Tasks?${queryString}` : '/api/Tasks';
-    
+
     return this.request<TaskListDto[]>(endpoint);
   }
 
@@ -944,7 +966,7 @@ class ApiService {
       // For now, just complete the task
       console.log('Submission data:', submissionData);
     }
-    
+
     return this.completeTask(id);
   }
 
@@ -962,7 +984,7 @@ class ApiService {
     imageFile?: File
   ): Promise<TaskSubmissionDto> {
     const formData = new FormData();
-    
+
     formData.append('TaskId', taskId);
     if (submissionText) {
       formData.append('SubmissionText', submissionText);
@@ -975,7 +997,7 @@ class ApiService {
     }
 
     const url = `${this.baseURL}/api/TaskSubmissions/with-files`;
-    
+
     const config: RequestInit = {
       method: 'POST',
       headers: {
@@ -986,7 +1008,7 @@ class ApiService {
     };
 
     const response = await fetch(url, config);
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new ApiError(
@@ -1005,7 +1027,7 @@ class ApiService {
     formData.append('file', file);
 
     const url = `${this.baseURL}/api/TaskSubmissions/upload/audio`;
-    
+
     const config: RequestInit = {
       method: 'POST',
       headers: {
@@ -1016,7 +1038,7 @@ class ApiService {
     };
 
     const response = await fetch(url, config);
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new ApiError(
@@ -1034,7 +1056,7 @@ class ApiService {
     formData.append('file', file);
 
     const url = `${this.baseURL}/api/TaskSubmissions/upload/image`;
-    
+
     const config: RequestInit = {
       method: 'POST',
       headers: {
@@ -1045,7 +1067,7 @@ class ApiService {
     };
 
     const response = await fetch(url, config);
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new ApiError(
@@ -1075,7 +1097,7 @@ class ApiService {
     SortDirection?: string;
   }): Promise<TaskListDto[]> {
     const queryParams = new URLSearchParams();
-    
+
     if (params) {
       Object.entries(params).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
@@ -1083,10 +1105,10 @@ class ApiService {
         }
       });
     }
-    
+
     const queryString = queryParams.toString();
     const endpoint = queryString ? `/api/Tasks/my-children?${queryString}` : '/api/Tasks/my-children';
-    
+
     return this.request<TaskListDto[]>(endpoint);
   }
 
@@ -1107,7 +1129,7 @@ class ApiService {
     SortDirection?: string;
   }): Promise<TaskListDto[]> {
     const queryParams = new URLSearchParams();
-    
+
     if (params) {
       Object.entries(params).forEach(([key, value]) => {
         if (value !== undefined && value !== null) {
@@ -1115,10 +1137,10 @@ class ApiService {
         }
       });
     }
-    
+
     const queryString = queryParams.toString();
     const endpoint = queryString ? `/api/Tasks/child/${childId}?${queryString}` : `/api/Tasks/child/${childId}`;
-    
+
     return this.request<TaskListDto[]>(endpoint);
   }
 
@@ -1232,10 +1254,10 @@ class ApiService {
     if (!query || query.trim().length === 0) {
       return [];
     }
-    
+
     const queryParams = new URLSearchParams();
     queryParams.append('query', query.trim());
-    
+
     return this.request<UserResponse[]>(`/api/Users/search?${queryParams.toString()}`);
   }
 
@@ -1246,7 +1268,7 @@ class ApiService {
     pageSize?: number;
   }): Promise<NotificationDto[]> {
     const queryParams = new URLSearchParams();
-    
+
     if (params) {
       if (params.unreadOnly !== undefined) {
         queryParams.append('unreadOnly', params.unreadOnly.toString());
@@ -1258,10 +1280,10 @@ class ApiService {
         queryParams.append('pageSize', params.pageSize.toString());
       }
     }
-    
+
     const queryString = queryParams.toString();
     const endpoint = queryString ? `/api/notifications?${queryString}` : '/api/notifications';
-    
+
     // Handle wrapped response format
     const url = `${this.baseURL}${endpoint}`;
     const response = await fetch(url, {
@@ -1270,21 +1292,21 @@ class ApiService {
         ...(this.token && { Authorization: `Bearer ${this.token}` }),
       },
     });
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
     }
-    
+
     const result = await response.json();
-    
+
     if (result && typeof result === 'object' && 'isSuccess' in result) {
       if (!result.isSuccess) {
         throw new Error(result.message || 'Failed to fetch notifications');
       }
       return result.data || [];
     }
-    
+
     return result || [];
   }
 
@@ -1296,21 +1318,21 @@ class ApiService {
         ...(this.token && { Authorization: `Bearer ${this.token}` }),
       },
     });
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
     }
-    
+
     const result = await response.json();
-    
+
     if (result && typeof result === 'object' && 'isSuccess' in result) {
       if (!result.isSuccess) {
         throw new Error(result.message || 'Failed to fetch unread count');
       }
       return result.data || 0;
     }
-    
+
     return result || 0;
   }
 
@@ -1323,21 +1345,21 @@ class ApiService {
         ...(this.token && { Authorization: `Bearer ${this.token}` }),
       },
     });
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
     }
-    
+
     const result = await response.json();
-    
+
     if (result && typeof result === 'object' && 'isSuccess' in result) {
       if (!result.isSuccess) {
         throw new Error(result.message || 'Failed to mark notification as read');
       }
       return result.data;
     }
-    
+
     return result;
   }
 
@@ -1350,14 +1372,14 @@ class ApiService {
         ...(this.token && { Authorization: `Bearer ${this.token}` }),
       },
     });
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
     }
-    
+
     const result = await response.json();
-    
+
     if (result && typeof result === 'object' && 'isSuccess' in result && !result.isSuccess) {
       throw new Error(result.message || 'Failed to mark all notifications as read');
     }
@@ -1372,14 +1394,14 @@ class ApiService {
         ...(this.token && { Authorization: `Bearer ${this.token}` }),
       },
     });
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
     }
-    
+
     const result = await response.json();
-    
+
     if (result && typeof result === 'object' && 'isSuccess' in result && !result.isSuccess) {
       throw new Error(result.message || 'Failed to delete notification');
     }
@@ -1408,21 +1430,21 @@ class ApiService {
         ...(this.token && { Authorization: `Bearer ${this.token}` }),
       },
     });
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
     }
-    
+
     const result = await response.json();
-    
+
     if (result && typeof result === 'object' && 'isSuccess' in result) {
       if (!result.isSuccess) {
         throw new Error(result.message || 'Failed to fetch invitation');
       }
       return result.data;
     }
-    
+
     return result;
   }
 
@@ -1435,14 +1457,14 @@ class ApiService {
         ...(this.token && { Authorization: `Bearer ${this.token}` }),
       },
     });
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
     }
-    
+
     const result = await response.json();
-    
+
     if (result && typeof result === 'object' && 'isSuccess' in result && !result.isSuccess) {
       throw new Error(result.message || 'Failed to accept invitation');
     }
@@ -1457,14 +1479,14 @@ class ApiService {
         ...(this.token && { Authorization: `Bearer ${this.token}` }),
       },
     });
-    
+
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
     }
-    
+
     const result = await response.json();
-    
+
     if (result && typeof result === 'object' && 'isSuccess' in result && !result.isSuccess) {
       throw new Error(result.message || 'Failed to reject invitation');
     }
@@ -1489,11 +1511,11 @@ export const calculateAge = (dateOfBirth: string): number => {
   const today = new Date();
   let age = today.getFullYear() - birthDate.getFullYear();
   const monthDiff = today.getMonth() - birthDate.getMonth();
-  
+
   if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
     age--;
   }
-  
+
   return age;
 };
 
@@ -1670,17 +1692,17 @@ export const rewardsApi = {
     const response = await fetch(`${API_BASE_URL}/api/Rewards`, {
       headers: getAuthHeaders(),
     });
-    
+
     if (!response.ok) {
       throw new ApiError('Failed to fetch rewards', response.status);
     }
-    
+
     const result: ApiResponse<RewardDto[]> = await response.json();
-    
+
     if (result.isSuccess && Array.isArray(result.data)) {
       return result.data;
     }
-    
+
     // Return empty array if no valid data found
     return [];
   },
@@ -1690,17 +1712,17 @@ export const rewardsApi = {
     const response = await fetch(`${API_BASE_URL}/api/Rewards/featured`, {
       headers: getAuthHeaders(),
     });
-    
+
     if (!response.ok) {
       throw new ApiError('Failed to fetch featured rewards', response.status);
     }
-    
+
     const result: ApiResponse<RewardDto[]> = await response.json();
-    
+
     if (result.isSuccess && Array.isArray(result.data)) {
       return result.data;
     }
-    
+
     // Return empty array if no valid data found
     return [];
   },
@@ -1710,17 +1732,17 @@ export const rewardsApi = {
     const response = await fetch(`${API_BASE_URL}/api/Rewards/${id}`, {
       headers: getAuthHeaders(),
     });
-    
+
     if (!response.ok) {
       throw new ApiError('Failed to fetch reward', response.status);
     }
-    
+
     const result: ApiResponse<RewardDto> = await response.json();
-    
+
     if (result.isSuccess && result.data) {
       return result.data;
     }
-    
+
     throw new ApiError(result.message || 'Invalid reward data received', response.status);
   },
 
@@ -1731,17 +1753,17 @@ export const rewardsApi = {
       headers: getAuthHeaders(),
       body: JSON.stringify(reward),
     });
-    
+
     if (!response.ok) {
       throw new ApiError('Failed to create reward', response.status);
     }
-    
+
     const result: ApiResponse<RewardDto> = await response.json();
-    
+
     if (result.isSuccess && result.data) {
       return result.data;
     }
-    
+
     throw new ApiError(result.message || 'Failed to create reward', response.status);
   },
 
@@ -1752,17 +1774,17 @@ export const rewardsApi = {
       headers: getAuthHeaders(),
       body: JSON.stringify(reward),
     });
-    
+
     if (!response.ok) {
       throw new ApiError('Failed to update reward', response.status);
     }
-    
+
     const result: ApiResponse<RewardDto> = await response.json();
-    
+
     if (result.isSuccess && result.data) {
       return result.data;
     }
-    
+
     throw new ApiError(result.message || 'Failed to update reward', response.status);
   },
 
@@ -1772,7 +1794,7 @@ export const rewardsApi = {
       method: 'DELETE',
       headers: getAuthHeaders(),
     });
-    
+
     if (!response.ok) {
       throw new ApiError('Failed to delete reward', response.status);
     }
@@ -1783,17 +1805,17 @@ export const rewardsApi = {
     const response = await fetch(`${API_BASE_URL}/api/Rewards/child-orders`, {
       headers: getAuthHeaders(),
     });
-    
+
     if (!response.ok) {
       throw new ApiError('Failed to fetch child reward orders', response.status);
     }
-    
+
     const result: ApiResponse<ParentChildrenRewardOrdersDto> = await response.json();
-    
+
     if (result.isSuccess && result.data) {
       return result.data;
     }
-    
+
     throw new ApiError(result.message || 'Failed to fetch child reward orders', response.status);
   },
 
@@ -1810,17 +1832,17 @@ export const rewardsApi = {
       },
       body: formData,
     });
-    
+
     if (!response.ok) {
       throw new ApiError('Failed to upload image', response.status);
     }
-    
+
     const result: ApiResponse<{ imageUrl: string }> = await response.json();
-    
+
     if (result.isSuccess && result.data?.imageUrl) {
       return result.data.imageUrl;
     }
-    
+
     throw new ApiError(result.message || 'Failed to upload image', response.status);
   },
 };
@@ -1832,17 +1854,17 @@ export const balanceApi = {
     const response = await fetch(`${API_BASE_URL}/api/children/${childId}/Balance`, {
       headers: getAuthHeaders(),
     });
-    
+
     if (!response.ok) {
       throw new ApiError('Failed to fetch balance', response.status);
     }
-    
+
     const result: ApiResponse<BalanceDto> = await response.json();
-    
+
     if (result.isSuccess && result.data) {
       return result.data;
     }
-    
+
     // Return default balance if no valid data found
     return {
       currentBalance: 0,
@@ -1858,17 +1880,17 @@ export const balanceApi = {
       headers: getAuthHeaders(),
       body: JSON.stringify(update),
     });
-    
+
     if (!response.ok) {
       throw new ApiError('Failed to update balance', response.status);
     }
-    
+
     const result: ApiResponse<BalanceDto> = await response.json();
-    
+
     if (result.isSuccess && result.data) {
       return result.data;
     }
-    
+
     throw new ApiError(result.message || 'Failed to update balance', response.status);
   },
 };
@@ -1880,17 +1902,17 @@ export const transactionsApi = {
     const response = await fetch(`${API_BASE_URL}/api/Transactions/children/${childId}`, {
       headers: getAuthHeaders(),
     });
-    
+
     if (!response.ok) {
       throw new ApiError('Failed to fetch transactions', response.status);
     }
-    
+
     const result: ApiResponse<TransactionDto[]> = await response.json();
-    
+
     if (result.isSuccess && Array.isArray(result.data)) {
       return result.data;
     }
-    
+
     // Return empty array if no valid data found
     return [];
   },
@@ -1902,17 +1924,17 @@ export const transactionsApi = {
       headers: getAuthHeaders(),
       body: JSON.stringify(transaction),
     });
-    
+
     if (!response.ok) {
       throw new ApiError('Failed to create transaction', response.status);
     }
-    
+
     const result: ApiResponse<TransactionDto> = await response.json();
-    
+
     if (result.isSuccess && result.data) {
       return result.data;
     }
-    
+
     throw new ApiError(result.message || 'Failed to create transaction', response.status);
   },
 };
@@ -1926,17 +1948,17 @@ export const redemptionApi = {
       headers: getAuthHeaders(),
       body: JSON.stringify(redemption),
     });
-    
+
     if (!response.ok) {
       throw new ApiError('Failed to redeem reward', response.status);
     }
-    
+
     const result: ApiResponse<RedemptionResponseDto> = await response.json();
-    
+
     if (result.isSuccess && result.data) {
       return result.data;
     }
-    
+
     // Return default response if no valid data found
     return {
       success: false,
@@ -1951,17 +1973,17 @@ export const redemptionApi = {
     const response = await fetch(`${API_BASE_URL}/api/RewardRedemption/children/${childId}`, {
       headers: getAuthHeaders(),
     });
-    
+
     if (!response.ok) {
       throw new ApiError('Failed to fetch redemptions', response.status);
     }
-    
+
     const result: ApiResponse<RewardRedemptionDto[]> = await response.json();
-    
+
     if (result.isSuccess && Array.isArray(result.data)) {
       return result.data;
     }
-    
+
     // Return empty array if no valid data found
     return [];
   },
@@ -1973,17 +1995,17 @@ export const redemptionApi = {
       headers: getAuthHeaders(),
       body: JSON.stringify({ notes }),
     });
-    
+
     if (!response.ok) {
       throw new ApiError('Failed to approve redemption', response.status);
     }
-    
+
     const result: ApiResponse<RewardRedemptionDto> = await response.json();
-    
+
     if (result.isSuccess && result.data) {
       return result.data;
     }
-    
+
     throw new ApiError(result.message || 'Failed to approve redemption', response.status);
   },
 
@@ -1994,17 +2016,17 @@ export const redemptionApi = {
       headers: getAuthHeaders(),
       body: JSON.stringify({ notes }),
     });
-    
+
     if (!response.ok) {
       throw new ApiError('Failed to deny redemption', response.status);
     }
-    
+
     const result: ApiResponse<RewardRedemptionDto> = await response.json();
-    
+
     if (result.isSuccess && result.data) {
       return result.data;
     }
-    
+
     throw new ApiError(result.message || 'Failed to deny redemption', response.status);
   },
 };
@@ -2013,10 +2035,10 @@ export const handleApiError = (error: any): string => {
   if (error instanceof ApiError) {
     return error.message;
   }
-  
+
   if (error.message) {
     return error.message;
   }
-  
+
   return 'An unexpected error occurred. Please try again.';
 };
