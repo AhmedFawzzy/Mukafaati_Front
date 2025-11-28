@@ -71,21 +71,17 @@ export function calculateTreeLayout(data: FamilyData): {
   connections: TreeConnection[];
   generations: GenerationRow[]
 } {
-  const NODE_SPACING_X = 180;
-  const NODE_SPACING_Y = 220;
-  const START_Y = 100;
+  const NODE_SPACING_X = 200;
+  const NODE_SPACING_Y = 180;
+  const START_Y = 80;
+  const SIBLING_SPACING = 160;
+  const SPOUSE_OFFSET = 120;
 
   const allNodes: TreeNode[] = [];
   const connections: TreeConnection[] = [];
   const generations: GenerationRow[] = [];
 
-  // Helper: Get relationship string from type number
-  const getRelationString = (type: number): string => {
-    const entry = Object.entries(RelationshipTypes).find(([key, val]) => val === type);
-    return entry ? entry[0] : 'Unknown';
-  };
-
-  // Helper: Create node with positioning
+  // Helper: Create node
   const createNode = (member: any, x: number, y: number, isOwner = false): TreeNode => ({
     id: member.id,
     name: member.name,
@@ -98,24 +94,22 @@ export function calculateTreeLayout(data: FamilyData): {
     y
   });
 
-  // *** GENERATION 1: Grandparents ***
+  // *** GENERATION 1: Grandparents (Root of tree) ***
   const grandparents = data.members.filter(m =>
     m.relationTypeToOwner === RelationshipTypes.Grandparent
   );
 
+  let generation1Y = START_Y;
   if (grandparents.length > 0) {
-    const genY = START_Y;
     const startX = -(grandparents.length - 1) * NODE_SPACING_X / 2;
-
     const nodes = grandparents.map((m, i) =>
-      createNode(m, startX + i * NODE_SPACING_X, genY)
+      createNode(m, startX + i * NODE_SPACING_X, generation1Y)
     );
-
     allNodes.push(...nodes);
-    generations.push({ label: 'Grandparents', nodes, y: genY });
+    generations.push({ label: 'Grandparents', nodes, y: generation1Y });
   }
 
-  // *** GENERATION 2: Parents & In-Laws & Uncles/Aunts ***
+  // *** GENERATION 2: Parents, In-Laws, Uncles/Aunts ***
   const parents = data.members.filter(m =>
     m.relationTypeToOwner === RelationshipTypes.Parent ||
     m.relationTypeToOwner === RelationshipTypes.ParentInLaw
@@ -126,21 +120,35 @@ export function calculateTreeLayout(data: FamilyData): {
     m.relationTypeToOwner === RelationshipTypes.Aunt
   );
 
-  const generation2 = [...parents, ...unclesAunts];
+  const generation2Members = [...parents, ...unclesAunts];
+  const generation2Y = START_Y + NODE_SPACING_Y;
 
-  if (generation2.length > 0) {
-    const genY = START_Y + NODE_SPACING_Y;
-    const startX = -(generation2.length - 1) * NODE_SPACING_X / 2;
+  if (generation2Members.length > 0) {
+    // Group parents together, then uncles/aunts
+    const parentNodes: TreeNode[] = [];
+    const uncleAuntNodes: TreeNode[] = [];
 
-    const nodes = generation2.map((m, i) =>
-      createNode(m, startX + i * NODE_SPACING_X, genY)
-    );
+    // Place parents in center
+    const parentStartX = -(parents.length - 1) * SIBLING_SPACING / 2;
+    parents.forEach((m, i) => {
+      const node = createNode(m, parentStartX + i * SIBLING_SPACING, generation2Y);
+      parentNodes.push(node);
+      allNodes.push(node);
+    });
 
-    allNodes.push(...nodes);
-    generations.push({ label: 'Parents Generation', nodes, y: genY });
+    // Place uncles/aunts to the sides
+    const uncleStartX = parentStartX - (unclesAunts.length > 0 ? NODE_SPACING_X * 1.5 : 0);
+    unclesAunts.forEach((m, i) => {
+      const node = createNode(m, uncleStartX + i * SIBLING_SPACING, generation2Y);
+      uncleAuntNodes.push(node);
+      allNodes.push(node);
+    });
+
+    const allGen2Nodes = [...parentNodes, ...uncleAuntNodes];
+    generations.push({ label: 'Parents Generation', nodes: allGen2Nodes, y: generation2Y });
   }
 
-  // *** GENERATION 3: Owner + Siblings + Spouses + Cousins ***
+  // *** GENERATION 3: Owner + Siblings + Spouses + Cousins (Main generation) ***
   const siblings = data.members.filter(m =>
     m.relationTypeToOwner === RelationshipTypes.Sibling
   );
@@ -153,30 +161,57 @@ export function calculateTreeLayout(data: FamilyData): {
     m.relationTypeToOwner === RelationshipTypes.Cousin
   );
 
-  // Build generation 3 array
-  const generation3Array = [
-    ...siblings,
-    { // Owner as pseudo-member
-      ...data.owner,
-      relationToOwner: 'You',
-      relationTypeToOwner: 0,
-      children: [] // Will be populated from child members
-    },
-    ...spouses,
-    ...cousins
-  ];
+  const generation3Y = START_Y + NODE_SPACING_Y * 2;
 
-  const genY = START_Y + NODE_SPACING_Y * 2;
-  const startX = -(generation3Array.length - 1) * NODE_SPACING_X / 2;
+  // Build sibling group (including owner)
+  const siblingGroup = [...siblings];
+  const ownerIndex = Math.floor(siblingGroup.length / 2); // Place owner in middle
 
-  const generation3Nodes = generation3Array.map((m, i) =>
-    createNode(m, startX + i * NODE_SPACING_Y, genY, m.id === data.owner.id)
+  // Calculate positions
+  const generation3Nodes: TreeNode[] = [];
+
+  // Position siblings and owner
+  const siblingStartX = -(siblingGroup.length) * SIBLING_SPACING / 2;
+
+  siblingGroup.forEach((sibling, i) => {
+    const x = siblingStartX + i * SIBLING_SPACING;
+    const node = createNode(sibling, x, generation3Y);
+    generation3Nodes.push(node);
+    allNodes.push(node);
+  });
+
+  // Add owner in the middle
+  const ownerX = siblingStartX + ownerIndex * SIBLING_SPACING;
+  const ownerNode = createNode(
+    { ...data.owner, relationToOwner: 'You', relationTypeToOwner: 0, children: [] },
+    ownerX,
+    generation3Y,
+    true
   );
+  generation3Nodes.splice(ownerIndex, 0, ownerNode);
+  allNodes.push(ownerNode);
 
-  allNodes.push(...generation3Nodes);
-  generations.push({ label: 'Your Generation', nodes: generation3Nodes, y: genY });
+  // Position spouses next to owner
+  spouses.forEach((spouse, i) => {
+    const x = ownerX + SPOUSE_OFFSET * (i + 1);
+    const node = createNode(spouse, x, generation3Y);
+    generation3Nodes.push(node);
+    allNodes.push(node);
+  });
 
-  // *** GENERATION 4: Children ***
+  // Position cousins to the far sides
+  cousins.forEach((cousin, i) => {
+    const x = i % 2 === 0
+      ? siblingStartX - NODE_SPACING_X * (Math.floor(i / 2) + 1)
+      : siblingStartX + (siblingGroup.length + 1) * SIBLING_SPACING + NODE_SPACING_X * Math.floor(i / 2);
+    const node = createNode(cousin, x, generation3Y);
+    generation3Nodes.push(node);
+    allNodes.push(node);
+  });
+
+  generations.push({ label: 'Your Generation', nodes: generation3Nodes, y: generation3Y });
+
+  // *** GENERATION 4: Children & Nephews/Nieces ***
   const childMembers = data.members.filter(m =>
     m.relationTypeToOwner === RelationshipTypes.Child
   );
@@ -186,113 +221,93 @@ export function calculateTreeLayout(data: FamilyData): {
     m.relationTypeToOwner === RelationshipTypes.Niece
   );
 
+  const generation4Y = START_Y + NODE_SPACING_Y * 3;
+
+  // Group children under their parents
+  const childrenByParent = new Map<string, Array<Child & { parentId: string }>>();
+
+  // Owner's children
+  childMembers.forEach(child => {
+    const children = childrenByParent.get(data.owner.id) || [];
+    children.push({
+      id: child.id,
+      name: child.name,
+      image: child.image,
+      isMember: true,
+      parentId: data.owner.id
+    });
+    childrenByParent.set(data.owner.id, children);
+  });
+
+  // Siblings' children
+  siblings.forEach(sibling => {
+    sibling.children.forEach(child => {
+      const children = childrenByParent.get(sibling.id) || [];
+      children.push({ ...child, parentId: sibling.id });
+      childrenByParent.set(sibling.id, children);
+    });
+  });
+
+  // Position children under their parents
+  const childNodes: TreeNode[] = [];
+  childrenByParent.forEach((children, parentId) => {
+    const parentNode = allNodes.find(n => n.id === parentId);
+    if (!parentNode) return;
+
+    const childCount = children.length;
+    const childStartX = parentNode.x! - (childCount - 1) * SIBLING_SPACING / 2;
+
+    children.forEach((child, i) => {
+      const x = childStartX + i * SIBLING_SPACING;
+      const node: TreeNode = {
+        id: child.id,
+        name: child.name,
+        image: child.image,
+        relation: 'Child',
+        children: [],
+        x,
+        y: generation4Y,
+        parentId: child.parentId
+      };
+      childNodes.push(node);
+      allNodes.push(node);
+    });
+  });
+
+  if (childNodes.length > 0) {
+    generations.push({ label: 'Children', nodes: childNodes, y: generation4Y });
+  }
+
+  // *** GENERATION 5: Grandchildren ***
   const grandchildren = data.members.filter(m =>
     m.relationTypeToOwner === RelationshipTypes.Grandchild
   );
 
-  // Collect children from ALL nodes (including owner and siblings)
-  const allChildren: Array<Child & { parentId: string }> = [];
+  if (grandchildren.length > 0) {
+    const generation5Y = START_Y + NODE_SPACING_Y * 4;
+    const grandchildStartX = -(grandchildren.length - 1) * SIBLING_SPACING / 2;
 
-  // Owner's children (from child members)
-  childMembers.forEach(childMember => {
-    const ownerNode = generation3Nodes.find(n => n.isOwner);
-    if (ownerNode) {
-      allChildren.push({
-        id: childMember.id,
-        name: childMember.name,
-        image: childMember.image,
-        isMember: true,
-        parentId: data.owner.id
-      });
-    }
-  });
-
-  // Siblings' children (nieces/nephews)
-  siblings.forEach(sibling => {
-    sibling.children.forEach(child => {
-      allChildren.push({
-        ...child,
-        parentId: sibling.id
-      });
+    const grandchildNodes = grandchildren.map((m, i) => {
+      const node = createNode(m, grandchildStartX + i * SIBLING_SPACING, generation5Y);
+      allNodes.push(node);
+      return node;
     });
-  });
 
-  // Children from nephews/nieces (great-nieces/nephews)
-  nephewNieces.forEach(nn => {
-    nn.children.forEach(child => {
-      allChildren.push({
-        ...child,
-        parentId: nn.id
-      });
-    });
-  });
-
-  // Remove duplicates
-  const uniqueChildren = Array.from(
-    new Map(allChildren.map(c => [c.id, c])).values()
-  );
-
-  if (uniqueChildren.length > 0) {
-    const childrenGenY = START_Y + NODE_SPACING_Y * 3;
-    const childrenStartX = -(uniqueChildren.length - 1) * NODE_SPACING_X / 2;
-
-    const childNodes = uniqueChildren.map((child, i) => ({
-      id: child.id,
-      name: child.name,
-      image: child.image,
-      relation: 'Child',
-      children: [], // Children will be processed in next generation
-      x: childrenStartX + i * NODE_SPACING_X,
-      y: childrenGenY,
-      parentId: child.parentId
-    }));
-
-    allNodes.push(...childNodes);
-    generations.push({ label: 'Children', nodes: childNodes, y: childrenGenY });
+    generations.push({ label: 'Grandchildren', nodes: grandchildNodes, y: generation5Y });
   }
 
-  // *** GENERATION 5: Grandchildren ***
-  const grandchildrenNodes: TreeNode[] = [];
-
-  grandchildren.forEach(member => {
-    grandchildrenNodes.push({
-      id: member.id,
-      name: member.name,
-      image: member.image,
-      relation: member.relationToOwner,
-      children: member.children,
-      member: member
-    });
-  });
-
-  if (grandchildrenNodes.length > 0) {
-    const grandChildrenGenY = START_Y + NODE_SPACING_Y * 4;
-    const grandChildrenStartX = -(grandchildrenNodes.length - 1) * NODE_SPACING_X / 2;
-
-    grandchildrenNodes.forEach((node, i) => {
-      node.x = grandChildrenStartX + i * NODE_SPACING_X;
-      node.y = grandChildrenGenY;
-    });
-
-    allNodes.push(...grandchildrenNodes);
-    generations.push({ label: 'Grandchildren', nodes: grandchildrenNodes, y: grandChildrenGenY });
-  }
-
-  // ==================== CONNECTION BUILDING PHASE ====================
-
-  // Map nodes by ID for O(1) lookups
+  // ==================== CONNECTIONS ====================
   const nodeMap = new Map(allNodes.map(n => [n.id, n]));
 
-  // 1. Parent-Child Connections (from relationTypeToOwner)
+  // 1. Parent-Child connections
   data.members.forEach(member => {
     const childNode = nodeMap.get(member.id);
     if (!childNode) return;
 
-    // Find parent based on relation type
     let parentNode: TreeNode | undefined;
 
     if (member.relationTypeToOwner === RelationshipTypes.Child) {
-      parentNode = allNodes.find(n => n.isOwner); // Owner is parent
+      parentNode = allNodes.find(n => n.isOwner);
     } else if (member.relationTypeToOwner === RelationshipTypes.Grandchild) {
       parentNode = allNodes.find(n =>
         n.member?.relationTypeToOwner === RelationshipTypes.Child
@@ -313,7 +328,21 @@ export function calculateTreeLayout(data: FamilyData): {
     }
   });
 
-  // 2. Spouse Connections
+  // 2. Children under parents from childrenByParent map
+  childrenByParent.forEach((children, parentId) => {
+    children.forEach(child => {
+      const exists = connections.some(c => c.from === parentId && c.to === child.id);
+      if (!exists) {
+        connections.push({
+          from: parentId,
+          to: child.id,
+          type: 'parent'
+        });
+      }
+    });
+  });
+
+  // 3. Spouse connections
   spouses.forEach(spouse => {
     const ownerNode = allNodes.find(n => n.isOwner);
     const spouseNode = nodeMap.get(spouse.id);
@@ -326,41 +355,19 @@ export function calculateTreeLayout(data: FamilyData): {
     }
   });
 
-  // 3. Sibling Connections
+  // 4. Sibling connections (connect adjacent siblings)
   const siblingNodes = allNodes.filter(n =>
-    n.member?.relationTypeToOwner === RelationshipTypes.Sibling
-  );
-  for (let i = 0; i < siblingNodes.length; i++) {
-    for (let j = i + 1; j < siblingNodes.length; j++) {
-      connections.push({
-        from: siblingNodes[i].id,
-        to: siblingNodes[j].id,
-        type: 'sibling'
-      });
-    }
-  }
+    (n.member?.relationTypeToOwner === RelationshipTypes.Sibling || n.isOwner) &&
+    n.y === generation3Y
+  ).sort((a, b) => a.x! - b.x!);
 
-  // 4. Node.children array connections (for deeply nested children)
-  allNodes.forEach(parentNode => {
-    if (parentNode.children && parentNode.children.length > 0) {
-      parentNode.children.forEach(child => {
-        const childNode = nodeMap.get(child.id);
-        if (childNode && childNode.id !== parentNode.id) {
-          // Avoid duplicate connections
-          const exists = connections.some(c =>
-            c.from === parentNode.id && c.to === childNode.id
-          );
-          if (!exists) {
-            connections.push({
-              from: parentNode.id,
-              to: childNode.id,
-              type: 'parent'
-            });
-          }
-        }
-      });
-    }
-  });
+  for (let i = 0; i < siblingNodes.length - 1; i++) {
+    connections.push({
+      from: siblingNodes[i].id,
+      to: siblingNodes[i + 1].id,
+      type: 'sibling'
+    });
+  }
 
   return { nodes: allNodes, connections, generations };
 }

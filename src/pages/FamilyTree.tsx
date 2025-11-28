@@ -180,55 +180,12 @@ const FamilyTree = () => {
 
   // SVG dimensions
   const svgWidth = 2400;
-  const svgHeight = 1400;
-
-  // Calculate tree bounds to position it at the top
-  const treeBounds = useMemo(() => {
-    if (nodes.length === 0) {
-      return { minX: 0, maxX: 0, minY: 0, maxY: 0, centerX: 0, centerY: 0 };
-    }
-
-    const validNodes = nodes.filter(n => n.x !== undefined && n.y !== undefined);
-    if (validNodes.length === 0) {
-      return { minX: 0, maxX: 0, minY: 0, maxY: 0, centerX: 0, centerY: 0 };
-    }
-
-    const xs = validNodes.map(n => n.x!);
-    const ys = validNodes.map(n => n.y!);
-
-    const minX = Math.min(...xs);
-    const maxX = Math.max(...xs);
-    const minY = Math.min(...ys);
-    const maxY = Math.max(...ys);
-
-    // Node dimensions: approximately 100px wide, 120px tall (including text)
-    const nodeWidth = 100;
-    const nodeHeight = 120;
-
-    // Calculate bounds including node dimensions
-    const actualMinX = minX - nodeWidth / 2;
-    const actualMaxX = maxX + nodeWidth / 2;
-    const actualMinY = minY - nodeHeight / 2;
-    const actualMaxY = maxY + nodeHeight / 2;
-
-    // Calculate center of the actual tree bounds
-    const centerX = (actualMinX + actualMaxX) / 2;
-    const centerY = (actualMinY + actualMaxY) / 2;
-
-    return {
-      minX: actualMinX,
-      maxX: actualMaxX,
-      minY: actualMinY,
-      maxY: actualMaxY,
-      centerX,
-      centerY
-    };
-  }, [nodes]);
+  const svgHeight = 1600;
 
   // Loading state
   if (isLoading) {
     return (
-      <div className="h-[calc(100vh-8rem)] bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
+      <div className="h-[calc(100vh-8rem)] bg-gradient-to-b from-sky-100 via-amber-50 to-green-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
         <div className="flex flex-col items-center space-y-4">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
           <p className="text-gray-600 dark:text-gray-300">Loading family tree...</p>
@@ -240,7 +197,7 @@ const FamilyTree = () => {
   // Family not found state - show create family button
   if (isFamilyNotFound) {
     return (
-      <div className="h-[calc(100vh-8rem)] bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
+      <div className="h-[calc(100vh-8rem)] bg-gradient-to-b from-sky-100 via-amber-50 to-green-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
         <div className="flex flex-col items-center space-y-6 max-w-md mx-auto p-8">
           <div className="w-24 h-24 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center">
             <span className="material-symbols-outlined text-primary-600 dark:text-primary-400 text-5xl">family_tree</span>
@@ -267,7 +224,7 @@ const FamilyTree = () => {
   // Error state
   if (error || !familyData) {
     return (
-      <div className="h-[calc(100vh-8rem)] bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
+      <div className="h-[calc(100vh-8rem)] bg-gradient-to-b from-sky-100 via-amber-50 to-green-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex items-center justify-center">
         <div className="flex flex-col items-center space-y-4 max-w-md mx-auto p-6">
           <span className="material-symbols-outlined text-red-500 text-4xl">error</span>
           <p className="text-gray-600 dark:text-gray-300 text-center">{error || "Failed to load family tree"}</p>
@@ -277,7 +234,7 @@ const FamilyTree = () => {
   }
 
   return (
-    <div className="h-[calc(100vh-8rem)] bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex flex-col">
+    <div className="h-[calc(100vh-8rem)] bg-gradient-to-b from-sky-100 via-amber-50 to-green-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 flex flex-col">
       {/* Header Section with Add User Button */}
       <div className="flex justify-end items-center p-4">
         <Button
@@ -297,7 +254,7 @@ const FamilyTree = () => {
       />
 
       {/* Interactive Tree Container */}
-      <div className="flex-1 w-full bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm rounded-3xl shadow-2xl border-4 border-primary-200 dark:border-primary-800 overflow-hidden">
+      <div className="flex-1 w-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-3xl shadow-2xl border-4 border-amber-200 dark:border-amber-800 overflow-hidden">
         <InteractiveFamilyTree width={svgWidth} height={svgHeight}>
           <svg
             width={svgWidth}
@@ -306,30 +263,99 @@ const FamilyTree = () => {
             className="max-w-none"
             preserveAspectRatio="xMidYMin meet"
           >
-            {/* Define gradients and filters */}
+            {/* Define gradients, filters, and patterns */}
             <defs>
-              <radialGradient id="glowGradient">
-                <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.6" />
-                <stop offset="100%" stopColor="#f59e0b" stopOpacity="0" />
-              </radialGradient>
+              {/* Sky gradient */}
+              <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#dbeafe" stopOpacity="0.3" />
+                <stop offset="50%" stopColor="#fed7aa" stopOpacity="0.2" />
+                <stop offset="100%" stopColor="#dcfce7" stopOpacity="0.1" />
+              </linearGradient>
 
+              {/* Branch gradient */}
+              <linearGradient id="branchGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#8b5cf6" />
+                <stop offset="100%" stopColor="#6d28d9" />
+              </linearGradient>
+
+              {/* Wood texture pattern */}
+              <pattern id="woodTexture" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+                <rect width="100" height="100" fill="#78350f" opacity="0.03" />
+                <path d="M0,50 Q25,45 50,50 T100,50" stroke="#92400e" strokeWidth="1" opacity="0.05" fill="none" />
+                <path d="M0,30 Q25,28 50,30 T100,30" stroke="#92400e" strokeWidth="0.5" opacity="0.03" fill="none" />
+              </pattern>
+
+              {/* Crown gradient */}
               <linearGradient id="crownGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#fbbf24" />
                 <stop offset="100%" stopColor="#f59e0b" />
               </linearGradient>
 
+              {/* You gradient */}
               <linearGradient id="youGradient" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stopColor="#f59e0b" />
                 <stop offset="100%" stopColor="#d97706" />
               </linearGradient>
 
+              {/* Leaf pattern */}
+              <g id="leafPattern">
+                <ellipse cx="0" cy="0" rx="8" ry="12" fill="#86efac" opacity="0.4" />
+                <path d="M0,-12 Q0,0 0,12" stroke="#4ade80" strokeWidth="1" opacity="0.6" />
+              </g>
+
+              {/* Shadow filter */}
               <filter id="shadowFilter">
-                <feDropShadow dx="0" dy="2" stdDeviation="3" floodOpacity="0.2" />
+                <feDropShadow dx="0" dy="3" stdDeviation="4" floodOpacity="0.25" />
+              </filter>
+
+              {/* Glow filter */}
+              <filter id="glowFilter">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+                <feMerge>
+                  <feMergeNode in="coloredBlur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
               </filter>
             </defs>
 
-            {/* Tree content - transform to center horizontally and position at top */}
+            {/* Background rectangle with gradient */}
+            <rect width={svgWidth} height={svgHeight} fill="url(#skyGradient)" />
+
+            {/* Decorative leaves scattered */}
+            {[...Array(20)].map((_, i) => (
+              <motion.use
+                key={`leaf-${i}`}
+                href="#leafPattern"
+                x={Math.random() * svgWidth}
+                y={Math.random() * svgHeight}
+                initial={{ opacity: 0, scale: 0 }}
+                animate={{
+                  opacity: [0.3, 0.6, 0.3],
+                  scale: [0.8, 1.2, 0.8],
+                  rotate: [0, 360]
+                }}
+                transition={{
+                  duration: 8 + Math.random() * 4,
+                  repeat: Infinity,
+                  delay: i * 0.2
+                }}
+              />
+            ))}
+
+            {/* Tree content - transform to center horizontally */}
             <g transform={`translate(${svgWidth / 2}, 0)`}>
+              {/* Main trunk at bottom (subtle) */}
+              <rect
+                x={-40}
+                y={1200}
+                width="80"
+                height="300"
+                fill="url(#woodTexture)"
+                rx="15"
+                opacity="0.2"
+                filter="url(#shadowFilter)"
+              />
+
               {/* Draw connection lines */}
               {connections.map((conn, index) => {
                 const fromNode = nodes.find(n => n.id === conn.from);
@@ -340,8 +366,8 @@ const FamilyTree = () => {
                 const isHighlighted = hoveredNode === conn.from || hoveredNode === conn.to;
 
                 // Different line styles for different connection types
-                let stroke = '#fcd34d';
-                let strokeWidth = 2;
+                let stroke = '#a78bfa';
+                let strokeWidth = 2.5;
                 let strokeDasharray = '';
 
                 if (conn.type === 'spouse') {
@@ -350,27 +376,68 @@ const FamilyTree = () => {
                 } else if (conn.type === 'sibling') {
                   stroke = '#fbbf24';
                   strokeDasharray = '5,5';
-                  strokeWidth = 1.5;
+                  strokeWidth = 2;
+                } else if (conn.type === 'parent') {
+                  stroke = '#8b5cf6';
+                  strokeWidth = 3;
                 }
 
-                // Draw curved path for parent-child connections
+                // Parent-child: Organic curved branches
                 if (conn.type === 'parent') {
-                  const midY = (fromNode.y! + toNode.y!) / 2;
+                  const startY = fromNode.y! + 60;
+                  const endY = toNode.y! - 60;
+                  const controlY = (startY + endY) / 2;
+                  const dx = toNode.x - fromNode.x;
+
                   return (
-                    <motion.path
-                      key={index}
-                      d={`M ${fromNode.x} ${fromNode.y! + 50} 
-                              L ${fromNode.x} ${midY}
-                              L ${toNode.x} ${midY}
-                              L ${toNode.x} ${toNode.y! - 50}`}
-                      stroke={isHighlighted ? '#f59e0b' : stroke}
-                      strokeWidth={isHighlighted ? strokeWidth + 1 : strokeWidth}
-                      fill="none"
-                      strokeDasharray={strokeDasharray}
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      animate={{ pathLength: 1, opacity: 1 }}
-                      transition={{ duration: 0.8, delay: index * 0.05 }}
-                    />
+                    <g key={index}>
+                      {/* Branch shadow for depth */}
+                      <motion.path
+                        d={`M ${fromNode.x} ${startY} 
+                            Q ${fromNode.x + dx * 0.3} ${controlY - 20}, 
+                              ${fromNode.x + dx * 0.5} ${controlY}
+                            Q ${fromNode.x + dx * 0.7} ${controlY + 20}, 
+                              ${toNode.x} ${endY}`}
+                        stroke="rgba(0,0,0,0.1)"
+                        strokeWidth={strokeWidth + 2}
+                        fill="none"
+                        initial={{ pathLength: 0, opacity: 0 }}
+                        animate={{ pathLength: 1, opacity: 0.5 }}
+                        transition={{ duration: 0.8, delay: index * 0.05 }}
+                      />
+                      {/* Main branch */}
+                      <motion.path
+                        d={`M ${fromNode.x} ${startY} 
+                            Q ${fromNode.x + dx * 0.3} ${controlY - 20}, 
+                              ${fromNode.x + dx * 0.5} ${controlY}
+                            Q ${fromNode.x + dx * 0.7} ${controlY + 20}, 
+                              ${toNode.x} ${endY}`}
+                        stroke={isHighlighted ? '#7c3aed' : stroke}
+                        strokeWidth={isHighlighted ? strokeWidth + 1.5 : strokeWidth}
+                        fill="none"
+                        strokeLinecap="round"
+                        filter={isHighlighted ? "url(#glowFilter)" : undefined}
+                        initial={{ pathLength: 0, opacity: 0 }}
+                        animate={{ pathLength: 1, opacity: 1 }}
+                        transition={{ duration: 0.8, delay: index * 0.05 }}
+                      />
+                      {/* Branch texture lines */}
+                      <motion.path
+                        d={`M ${fromNode.x} ${startY} 
+                            Q ${fromNode.x + dx * 0.3} ${controlY - 20}, 
+                              ${fromNode.x + dx * 0.5} ${controlY}
+                            Q ${fromNode.x + dx * 0.7} ${controlY + 20}, 
+                              ${toNode.x} ${endY}`}
+                        stroke={isHighlighted ? '#a78bfa' : 'rgba(139, 92, 246, 0.3)'}
+                        strokeWidth={1}
+                        fill="none"
+                        strokeLinecap="round"
+                        strokeDasharray="2,4"
+                        initial={{ pathLength: 0, opacity: 0 }}
+                        animate={{ pathLength: 1, opacity: 0.6 }}
+                        transition={{ duration: 0.8, delay: index * 0.05 + 0.2 }}
+                      />
+                    </g>
                   );
                 }
 
@@ -382,12 +449,13 @@ const FamilyTree = () => {
                   return (
                     <g key={index}>
                       <motion.line
-                        x1={fromNode.x}
+                        x1={fromNode.x + 50}
                         y1={fromNode.y}
-                        x2={toNode.x}
+                        x2={toNode.x - 50}
                         y2={toNode.y}
                         stroke={isHighlighted ? '#fb7185' : stroke}
                         strokeWidth={isHighlighted ? strokeWidth + 1 : strokeWidth}
+                        strokeLinecap="round"
                         initial={{ pathLength: 0, opacity: 0 }}
                         animate={{ pathLength: 1, opacity: 1 }}
                         transition={{ duration: 0.5, delay: index * 0.05 }}
@@ -402,57 +470,79 @@ const FamilyTree = () => {
                         <circle
                           cx="0"
                           cy="0"
-                          r="10"
+                          r="14"
                           fill="white"
                           stroke="#fb923c"
-                          strokeWidth="2"
+                          strokeWidth="2.5"
+                          filter="url(#shadowFilter)"
                         />
                         <motion.path
-                          d="M-4,-2 C-4,-4 -6,-5 -7,-4 C-8,-3 -8,-1 -6,1 L0,5 L6,1 C8,-1 8,-3 7,-4 C6,-5 4,-4 4,-2 C4,-4 2,-5 1,-4 C0,-3 0,-1 -2,1 Z"
+                          d="M-5,-2 C-5,-5 -8,-6 -9,-4 C-10,-2 -9,0 -7,2 L0,7 L7,2 C9,0 10,-2 9,-4 C8,-6 5,-5 5,-2 C5,-5 2,-6 1,-4 C0,-2 1,0 3,2 Z"
                           fill="#fb7185"
-                          transform="scale(0.7)"
-                          animate={{ scale: [0.7, 0.85, 0.7] }}
-                          transition={{ duration: 2, repeat: Infinity }}
+                          transform="scale(0.6)"
+                          animate={{ scale: [0.6, 0.75, 0.6] }}
+                          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                         />
                       </motion.g>
                     </g>
                   );
                 }
 
-                // Straight line for sibling connections
-                return (
-                  <motion.line
-                    key={index}
-                    x1={fromNode.x}
-                    y1={fromNode.y}
-                    x2={toNode.x}
-                    y2={toNode.y}
-                    stroke={isHighlighted ? '#f59e0b' : stroke}
-                    strokeWidth={isHighlighted ? strokeWidth + 1 : strokeWidth}
-                    strokeDasharray={strokeDasharray}
-                    initial={{ pathLength: 0, opacity: 0 }}
-                    animate={{ pathLength: 1, opacity: 1 }}
-                    transition={{ duration: 0.5, delay: index * 0.05 }}
-                  />
-                );
+                // Sibling connection: Subtle arc
+                if (conn.type === 'sibling') {
+                  const midY = fromNode.y! - 30;
+                  return (
+                    <motion.path
+                      key={index}
+                      d={`M ${fromNode.x + 40} ${fromNode.y! - 40}
+                          Q ${(fromNode.x + toNode.x) / 2} ${midY}
+                            ${toNode.x - 40} ${toNode.y! - 40}`}
+                      stroke={isHighlighted ? '#fbbf24' : stroke}
+                      strokeWidth={isHighlighted ? strokeWidth + 0.5 : strokeWidth}
+                      strokeDasharray={strokeDasharray}
+                      fill="none"
+                      strokeLinecap="round"
+                      initial={{ pathLength: 0, opacity: 0 }}
+                      animate={{ pathLength: 1, opacity: 0.6 }}
+                      transition={{ duration: 0.5, delay: index * 0.05 }}
+                    />
+                  );
+                }
+
+                return null;
               })}
 
               {/* Draw all nodes */}
               {nodes.map(node => (
                 node.x !== undefined && node.y !== undefined && (
-                  <AnimatedFamilyNode
-                    key={node.id}
-                    id={node.id}
-                    name={node.name}
-                    image={node.image}
-                    relation={node.relation}
-                    isOwner={node.isOwner}
-                    children={node.children}
-                    x={node.x}
-                    y={node.y}
-                    onHover={setHoveredNode}
-                    isHighlighted={hoveredNode === node.id}
-                  />
+                  <g key={node.id}>
+                    {/* Leaf background for each node */}
+                    <motion.ellipse
+                      cx={node.x}
+                      cy={node.y}
+                      rx="70"
+                      ry="75"
+                      fill="#dcfce7"
+                      opacity="0.25"
+                      stroke="#86efac"
+                      strokeWidth="2"
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 0.25 }}
+                      transition={{ delay: 0.3, duration: 0.5 }}
+                    />
+                    <AnimatedFamilyNode
+                      id={node.id}
+                      name={node.name}
+                      image={node.image}
+                      relation={node.relation}
+                      isOwner={node.isOwner}
+                      children={node.children}
+                      x={node.x}
+                      y={node.y}
+                      onHover={setHoveredNode}
+                      isHighlighted={hoveredNode === node.id}
+                    />
+                  </g>
                 )
               ))}
             </g>
