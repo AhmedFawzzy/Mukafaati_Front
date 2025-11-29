@@ -25,7 +25,7 @@ export function InteractiveFamilyTree({ children, width = 2400, height = 1400 }:
       {({ zoomIn, zoomOut, resetTransform, centerView }) => (
         <div className="relative">
           {/* Control Panel */}
-          <div className="absolute top-4 right-4 z-20 flex flex-col gap-2 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-xl p-2 shadow-lg border-2 border-primary-200 dark:border-primary-800">
+          <div className="absolute top-4 right-4 z-20 flex flex-col gap-2 bg-gradient-to-b from-sky-100 via-amber-50 to-green-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 backdrop-blur-sm rounded-xl p-2 shadow-lg border-2 border-primary-200 dark:border-primary-800">
             <Button
               onClick={() => zoomIn()}
               size="icon"
@@ -68,7 +68,7 @@ export function InteractiveFamilyTree({ children, width = 2400, height = 1400 }:
           </div>
 
           {/* Hint Text */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-full px-6 py-2 shadow-lg border-2 border-primary-200 dark:border-primary-800">
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-gradient-to-b from-sky-100 via-amber-50 to-green-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 backdrop-blur-sm rounded-full px-6 py-2 shadow-lg border-2 border-primary-200 dark:border-primary-800">
             <p className="text-xs text-primary-700 dark:text-primary-300">
               🖱️ Drag to pan • 🔍 Scroll to zoom • 👆 Double-click to zoom in
             </p>

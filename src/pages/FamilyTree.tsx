@@ -254,7 +254,7 @@ const FamilyTree = () => {
       />
 
       {/* Interactive Tree Container */}
-      <div className="flex-1 w-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-3xl shadow-2xl border-4 border-amber-200 dark:border-amber-800 overflow-hidden">
+      <div className="flex-1 w-full bg-gradient-to-b from-sky-100 via-amber-50 to-green-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 backdrop-blur-sm rounded-3xl shadow-2xl border-4 border-amber-200 dark:border-amber-800 overflow-hidden">
         <InteractiveFamilyTree width={svgWidth} height={svgHeight}>
           <svg
             width={svgWidth}
@@ -277,6 +277,7 @@ const FamilyTree = () => {
                 <stop offset="0%" stopColor="#8b5cf6" />
                 <stop offset="100%" stopColor="#6d28d9" />
               </linearGradient>
+
 
               {/* Wood texture pattern */}
               <pattern id="woodTexture" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
@@ -317,9 +318,6 @@ const FamilyTree = () => {
                 </feMerge>
               </filter>
             </defs>
-
-            {/* Background rectangle with gradient */}
-            <rect width={svgWidth} height={svgHeight} fill="url(#skyGradient)" />
 
             {/* Decorative leaves scattered */}
             {[...Array(20)].map((_, i) => (
@@ -394,10 +392,10 @@ const FamilyTree = () => {
                       {/* Branch shadow for depth */}
                       <motion.path
                         d={`M ${fromNode.x} ${startY} 
-                            Q ${fromNode.x + dx * 0.3} ${controlY - 20}, 
-                              ${fromNode.x + dx * 0.5} ${controlY}
-                            Q ${fromNode.x + dx * 0.7} ${controlY + 20}, 
-                              ${toNode.x} ${endY}`}
+                        Q ${fromNode.x + dx * 0.3} ${controlY - 20}, 
+                          ${fromNode.x + dx * 0.5} ${controlY}
+                        Q ${fromNode.x + dx * 0.7} ${controlY + 20}, 
+                          ${toNode.x} ${endY}`}
                         stroke="rgba(0,0,0,0.1)"
                         strokeWidth={strokeWidth + 2}
                         fill="none"
@@ -408,10 +406,10 @@ const FamilyTree = () => {
                       {/* Main branch */}
                       <motion.path
                         d={`M ${fromNode.x} ${startY} 
-                            Q ${fromNode.x + dx * 0.3} ${controlY - 20}, 
-                              ${fromNode.x + dx * 0.5} ${controlY}
-                            Q ${fromNode.x + dx * 0.7} ${controlY + 20}, 
-                              ${toNode.x} ${endY}`}
+                        Q ${fromNode.x + dx * 0.3} ${controlY - 20}, 
+                          ${fromNode.x + dx * 0.5} ${controlY}
+                        Q ${fromNode.x + dx * 0.7} ${controlY + 20}, 
+                          ${toNode.x} ${endY}`}
                         stroke={isHighlighted ? '#7c3aed' : stroke}
                         strokeWidth={isHighlighted ? strokeWidth + 1.5 : strokeWidth}
                         fill="none"
@@ -424,10 +422,10 @@ const FamilyTree = () => {
                       {/* Branch texture lines */}
                       <motion.path
                         d={`M ${fromNode.x} ${startY} 
-                            Q ${fromNode.x + dx * 0.3} ${controlY - 20}, 
-                              ${fromNode.x + dx * 0.5} ${controlY}
-                            Q ${fromNode.x + dx * 0.7} ${controlY + 20}, 
-                              ${toNode.x} ${endY}`}
+                        Q ${fromNode.x + dx * 0.3} ${controlY - 20}, 
+                          ${fromNode.x + dx * 0.5} ${controlY}
+                        Q ${fromNode.x + dx * 0.7} ${controlY + 20}, 
+                          ${toNode.x} ${endY}`}
                         stroke={isHighlighted ? '#a78bfa' : 'rgba(139, 92, 246, 0.3)'}
                         strokeWidth={1}
                         fill="none"
@@ -495,8 +493,8 @@ const FamilyTree = () => {
                     <motion.path
                       key={index}
                       d={`M ${fromNode.x + 40} ${fromNode.y! - 40}
-                          Q ${(fromNode.x + toNode.x) / 2} ${midY}
-                            ${toNode.x - 40} ${toNode.y! - 40}`}
+                      Q ${(fromNode.x + toNode.x) / 2} ${midY}
+                        ${toNode.x - 40} ${toNode.y! - 40}`}
                       stroke={isHighlighted ? '#fbbf24' : stroke}
                       strokeWidth={isHighlighted ? strokeWidth + 0.5 : strokeWidth}
                       strokeDasharray={strokeDasharray}
