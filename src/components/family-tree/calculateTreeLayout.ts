@@ -73,7 +73,7 @@ export function calculateTreeLayout(data: FamilyData): {
 } {
   const NODE_SPACING_X = 200;
   const NODE_SPACING_Y = 180;
-  const START_Y = 80;
+  const START_Y = -200;
   const SIBLING_SPACING = 160;
   const SPOUSE_OFFSET = 120;
 

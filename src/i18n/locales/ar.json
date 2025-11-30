@@ -842,5 +842,40 @@
     "errorTitle": "خطأ",
     "errorDescription": "فشل إرسال الرسالة. يرجى المحاولة مرة أخرى.",
     "errorMessage": "عذراً، واجهت خطأً. يرجى المحاولة لاحقاً."
+  },
+  "profile": {
+    "title": "الملف الشخصي",
+    "subtitle": "إدارة معلوماتك الشخصية",
+    "editButton": "تعديل الملف الشخصي",
+    "personalInformation": "المعلومات الشخصية",
+    "addressInformation": "معلومات العنوان",
+    "accountInformation": "معلومات الحساب",
+    "firstName": "الاسم الأول",
+    "arabicFirstName": "الاسم الأول (بالعربية)",
+    "lastName": "اسم العائلة",
+    "arabicLastName": "اسم العائلة (بالعربية)",
+    "phoneNumber": "رقم الهاتف",
+    "email": "البريد الإلكتروني",
+    "street": "العنوان",
+    "city": "المدينة",
+    "state": "المنطقة/المحافظة",
+    "country": "البلد",
+    "postalCode": "الرمز البريدي",
+    "createdAt": "عضو منذ",
+    "lastLogin": "آخر تسجيل دخول",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "success": {
+      "title": "تم تحديث الملف الشخصي",
+      "description": "تم تحديث ملفك الشخصي بنجاح"
+    },
+    "error": {
+      "loadingTitle": "خطأ في تحميل الملف الشخصي",
+      "loadingDescription": "فشل تحميل ملفك الشخصي. يرجى المحاولة مرة أخرى.",
+      "updateTitle": "فشل التحديث",
+      "updateDescription": "فشل تحديث ملفك الشخصي. يرجى المحاولة مرة أخرى.",
+      "notFoundTitle": "الملف الشخصي غير موجود",
+      "notFoundDescription": "لم نتمكن من العثور على معلومات ملفك الشخصي."
+    }
   }
 }

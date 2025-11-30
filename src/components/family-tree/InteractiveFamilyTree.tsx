@@ -14,9 +14,8 @@ export function InteractiveFamilyTree({ children, width = 2400, height = 1400 }:
       initialScale={0.8}
       minScale={0.3}
       maxScale={2.5}
-      centerOnInit={false}
-      initialPositionX={0}
-      initialPositionY={0}
+      centerOnInit={true}
+      centerZoomedOut={true}
       wheel={{ step: 0.08 }}
       doubleClick={{ mode: 'zoomIn' }}
       limitToBounds={false}

@@ -230,6 +230,8 @@ export interface CreateTaskFromTemplateDto {
   customTitle?: string | null;
   dueDate?: string | null; // ISO date-time
   useHijriCalendar: boolean;
+  reviewerUserId?: string | null;
+  recurrencePattern?: RecurrencePattern | null;
 }
 
 export interface TaskDto {
@@ -489,6 +491,44 @@ export interface ProblemDetails {
   status: number | null;
   detail: string | null;
   instance: string | null;
+}
+
+// User Profile Interfaces
+export interface Address {
+  street?: string | null;
+  city?: string | null;
+  state?: string | null;
+  country?: string | null;
+  postalCode?: string | null;
+}
+
+export interface UserDto {
+  id: string;
+  createdAt: string;
+  updatedAt?: string | null;
+  firstName?: string | null;
+  arabicFirstName?: string | null;
+  lastName?: string | null;
+  arabicLastName?: string | null;
+  email?: string | null;
+  phoneNumber?: string | null;
+  role: UserRole;
+  isActive: boolean;
+  lastLoginAt?: string | null;
+  profileImageUrl?: string | null;
+  address?: Address | null;
+  childId?: string | null;
+  roleNames?: string[] | null;
+}
+
+export interface UpdateUserDto {
+  firstName?: string | null;
+  arabicFirstName?: string | null;
+  lastName?: string | null;
+  arabicLastName?: string | null;
+  phoneNumber?: string | null;
+  profileImageUrl?: string | null;
+  address?: Address | null;
 }
 
 // API Service Class
@@ -940,6 +980,10 @@ class ApiService {
     const endpoint = queryString ? `/api/Tasks?${queryString}` : '/api/Tasks';
 
     return this.request<TaskListDto[]>(endpoint);
+  }
+
+  async getPendingApprovalTasks(): Promise<TaskListDto[]> {
+    return this.request<TaskListDto[]>('/api/Tasks/pending-approval');
   }
 
   async getTask(id: string): Promise<TaskDto> {
@@ -1490,6 +1534,18 @@ class ApiService {
     if (result && typeof result === 'object' && 'isSuccess' in result && !result.isSuccess) {
       throw new Error(result.message || 'Failed to reject invitation');
     }
+  }
+
+  // User Profile endpoints
+  async getUserById(userId: string): Promise<UserDto> {
+    return this.request<UserDto>(`/api/Users/${userId}`);
+  }
+
+  async updateUser(userId: string, userData: UpdateUserDto): Promise<UserDto> {
+    return this.request<UserDto>(`/api/Users/${userId}`, {
+      method: 'PUT',
+      body: JSON.stringify(userData),
+    });
   }
 }
 

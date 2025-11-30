@@ -18,57 +18,63 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
   const { isRTL } = useLanguage();
 
   const navItems = [
-    { 
-      name: t('navigation.dashboard'), 
-      path: "/", 
+    {
+      name: t('navigation.dashboard'),
+      path: "/",
       icon: "dashboard",
       roles: ['Parent', 'Admin']
     },
-    { 
-      name: t('navigation.tasks'), 
-      path: "/tasks", 
+    {
+      name: t('navigation.tasks'),
+      path: "/tasks",
       icon: "checklist",
       roles: ['Parent', 'Child', 'Admin']
     },
-    { 
-      name: t('navigation.rewards'), 
-      path: "/rewards", 
+    {
+      name: t('navigation.pendingTasks'),
+      path: "/pending-tasks",
+      icon: "pending_actions",
+      roles: ['Parent', 'Admin']
+    },
+    {
+      name: t('navigation.rewards'),
+      path: "/rewards",
       icon: "store",
       roles: ['Parent', 'Child', 'Admin']
     },
-    { 
-      name: t('navigation.taskTemplates'), 
-      path: "/templates", 
+    {
+      name: t('navigation.taskTemplates'),
+      path: "/templates",
       icon: "content_copy",
       roles: ['Parent', 'Admin']
     },
-    { 
-      name: t('navigation.childOrders'), 
-      path: "/child-orders", 
+    {
+      name: t('navigation.childOrders'),
+      path: "/child-orders",
       icon: "shopping_bag",
       roles: ['Parent', 'Admin']
     },
-    { 
-      name: t('navigation.wallet'), 
-      path: "/wallet", 
+    {
+      name: t('navigation.wallet'),
+      path: "/wallet",
       icon: "account_balance_wallet",
       roles: ['Child']
     },
-    { 
-      name: t('navigation.children'), 
-      path: "/children", 
+    {
+      name: t('navigation.children'),
+      path: "/children",
       icon: "family_restroom",
       roles: ['Parent', 'Admin']
     },
-    { 
-      name: t('navigation.familyTree'), 
-      path: "/family-tree", 
+    {
+      name: t('navigation.familyTree'),
+      path: "/family-tree",
       icon: "account_tree",
       roles: ['Parent', 'Admin']
     },
-    { 
-      name: t('navigation.tools'), 
-      path: "/tools", 
+    {
+      name: t('navigation.tools'),
+      path: "/tools",
       icon: "auto_stories",
       roles: ['Parent', 'Child', 'Admin']
     },
@@ -87,15 +93,13 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className={`hidden lg:flex w-64 h-screen flex-col border-solid border-gray-200 bg-white fixed top-0 z-40 ${
-        isRTL 
-          ? 'right-0 border-l' 
+      <aside className={`hidden lg:flex w-64 h-screen flex-col border-solid border-gray-200 bg-white fixed top-0 z-40 ${isRTL
+          ? 'right-0 border-l'
           : 'left-0 border-r'
-      }`}>
-        {/* Logo/Branding Header */}
-        <div className={`flex h-[65px] items-center gap-4 border-b border-solid border-gray-200 px-6 ${
-          isRTL ? '' : ''
         }`}>
+        {/* Logo/Branding Header */}
+        <div className={`flex h-[65px] items-center gap-4 border-b border-solid border-gray-200 px-6 ${isRTL ? '' : ''
+          }`}>
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white shadow-md">
             <span className="material-symbols-outlined animate-bounce-gentle">stars</span>
           </div>
@@ -108,11 +112,10 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
             <RoleGuard key={item.path} requiredRoles={item.roles}>
               <button
                 onClick={() => handleNavigation(item.path)}
-                className={`flex items-center gap-3 rounded-md px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-gray-100 ${
-                  isActivePath(item.path)
+                className={`flex items-center gap-3 rounded-md px-4 py-2 text-sm font-medium transition-all duration-200 hover:bg-gray-100 ${isActivePath(item.path)
                     ? "bg-primary-50 text-primary-600 font-bold"
                     : "text-gray-600"
-                } ${isRTL ? ' justify-start' : 'justify-start'}`}
+                  } ${isRTL ? ' justify-start' : 'justify-start'}`}
               >
                 <span className="material-symbols-outlined">{item.icon}</span>
                 <span className={`${isRTL ? 'text-right' : 'text-left'}`}>{item.name}</span>
@@ -132,12 +135,11 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
               <p className="text-xs text-gray-500">{isRTL && user?.arabicRole ? user.arabicRole : (user?.role || 'User')}</p>
             </div>
           </div>
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             onClick={logout}
-            className={`flex h-10 w-full items-center justify-center gap-2 border-gray-200 bg-white text-sm font-medium text-gray-700 hover:bg-gray-100 ${
-              isRTL ? 'flex-row-reverse' : ''
-            }`}
+            className={`flex h-10 w-full items-center justify-center gap-2 border-gray-200 bg-white text-sm font-medium text-gray-700 hover:bg-gray-100 ${isRTL ? 'flex-row-reverse' : ''
+              }`}
           >
             <span className="material-symbols-outlined">logout</span>
             <span>{t('navigation.logout')}</span>
@@ -146,15 +148,13 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
       </aside>
 
       {/* Mobile Sidebar */}
-      <aside className={`lg:hidden fixed inset-y-0 z-50 w-64 flex flex-col border-solid border-gray-200 bg-white transform transition-transform duration-300 ease-in-out ${
-        isRTL 
+      <aside className={`lg:hidden fixed inset-y-0 z-50 w-64 flex flex-col border-solid border-gray-200 bg-white transform transition-transform duration-300 ease-in-out ${isRTL
           ? `right-0 border-l ${isOpen ? 'translate-x-0' : 'translate-x-full'}`
           : `left-0 border-r ${isOpen ? 'translate-x-0' : '-translate-x-full'}`
-      }`}>
-        {/* Logo/Branding Header with Close Button */}
-        <div className={`flex h-[65px] items-center gap-4 border-b border-solid border-gray-200 px-6 ${
-          isRTL ? 'flex-row-reverse' : ''
         }`}>
+        {/* Logo/Branding Header with Close Button */}
+        <div className={`flex h-[65px] items-center gap-4 border-b border-solid border-gray-200 px-6 ${isRTL ? 'flex-row-reverse' : ''
+          }`}>
           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white shadow-md">
             <span className="material-symbols-outlined animate-bounce-gentle">stars</span>
           </div>
@@ -173,11 +173,10 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
             <RoleGuard key={item.path} requiredRoles={item.roles}>
               <button
                 onClick={() => handleNavigation(item.path)}
-                className={`flex items-center gap-3 rounded-md px-4 py-3 text-base font-medium transition-all duration-200 hover:bg-gray-100 ${
-                  isActivePath(item.path)
+                className={`flex items-center gap-3 rounded-md px-4 py-3 text-base font-medium transition-all duration-200 hover:bg-gray-100 ${isActivePath(item.path)
                     ? "bg-primary-50 text-primary-600 font-bold"
                     : "text-gray-600"
-                } ${isRTL ? ' justify-start' : 'justify-start'}`}
+                  } ${isRTL ? ' justify-start' : 'justify-start'}`}
               >
                 <span className="material-symbols-outlined">{item.icon}</span>
                 <span className={`${isRTL ? 'text-right' : 'text-left'}`}>{item.name}</span>
@@ -197,12 +196,11 @@ const Sidebar = ({ isOpen, onClose }: SidebarProps) => {
               <p className="text-xs text-gray-500">{isRTL && user?.arabicRole ? user.arabicRole : (user?.role || 'User')}</p>
             </div>
           </div>
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             onClick={logout}
-            className={`flex h-10 w-full items-center justify-center gap-2 border-gray-200 bg-white text-sm font-medium text-gray-700 hover:bg-gray-100 ${
-              isRTL ? 'flex-row-reverse' : ''
-            }`}
+            className={`flex h-10 w-full items-center justify-center gap-2 border-gray-200 bg-white text-sm font-medium text-gray-700 hover:bg-gray-100 ${isRTL ? 'flex-row-reverse' : ''
+              }`}
           >
             <span className="material-symbols-outlined">logout</span>
             <span>{t('navigation.logout')}</span>

@@ -20,6 +20,7 @@ export const API_ENDPOINTS = {
 
   // Future endpoints (when implemented)
   TASKS: '/api/Tasks',
+  PENDING_APPROVAL: '/api/Tasks/pending-approval',
   REWARDS: '/api/Rewards',
   WALLET: '/api/Wallet',
   USERS: '/api/Users',
