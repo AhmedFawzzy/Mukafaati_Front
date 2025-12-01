@@ -47,7 +47,9 @@
     "profile": "Profile",
     "logout": "Logout",
     "wallet": "Wallet",
-    "tools": "Tools & Resources"
+    "tools": "Tools & Resources",
+    "pendingTasks": "Pending Tasks",
+    "toggleSidebar": "Toggle Sidebar"
   },
   "auth": {
     "login": "Login",
@@ -212,6 +214,10 @@
     "completed": "Completed",
     "approved": "Approved",
     "rejected": "Rejected",
+    "cancelled": "Cancelled",
+    "overdue": "Overdue",
+    "audio": "Audio",
+    "photo": "Photo",
     "createTaskSuccess": "Task created successfully!",
     "updateTaskSuccess": "Task updated successfully!",
     "deleteTaskSuccess": "Task deleted successfully!",
@@ -241,6 +247,16 @@
       "dueInDays": "Due in {days} days",
       "noDeadline": "No deadline"
     }
+  },
+  "pendingTasks": {
+    "title": "Pending Tasks",
+    "subtitle": "Tasks waiting for your approval",
+    "noPendingTasks": "No Pending Tasks",
+    "noPendingTasksDescription": "You have no tasks waiting for approval.",
+    "audioSubmission": "Audio submission",
+    "imageSubmission": "Image submission",
+    "failedToLoadImage": "Failed to load image",
+    "browserNotSupported": "Your browser does not support the audio element."
   },
   "rewards": {
     "title": "Reward Store",

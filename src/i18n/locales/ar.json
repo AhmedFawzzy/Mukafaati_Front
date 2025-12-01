@@ -47,7 +47,9 @@
     "profile": "الملف الشخصي",
     "logout": "تسجيل الخروج",
     "wallet": "المحفظة",
-    "tools": "الأدوات والموارد"
+    "tools": "الأدوات والموارد",
+    "pendingTasks": "المهام المعلقة",
+    "toggleSidebar": "تبديل الشريط الجانبي"
   },
   "auth": {
     "login": "تسجيل الدخول",
@@ -212,6 +214,10 @@
     "completed": "مكتمل",
     "approved": "موافق عليه",
     "rejected": "مرفوض",
+    "cancelled": "ملغى",
+    "overdue": "متأخر",
+    "audio": "صوت",
+    "photo": "صورة",
     "createTaskSuccess": "تم إنشاء المهمة بنجاح!",
     "updateTaskSuccess": "تم تحديث المهمة بنجاح!",
     "deleteTaskSuccess": "تم حذف المهمة بنجاح!",
@@ -241,6 +247,16 @@
       "dueInDays": "مستحق خلال {days} أيام",
       "noDeadline": "لا يوجد موعد نهائي"
     }
+  },
+  "pendingTasks": {
+    "title": "المهام المعلقة",
+    "subtitle": "المهام في انتظار موافقتك",
+    "noPendingTasks": "لا توجد مهام معلقة",
+    "noPendingTasksDescription": "ليس لديك مهام في انتظار الموافقة.",
+    "audioSubmission": "تسليم صوتي",
+    "imageSubmission": "تسليم صورة",
+    "failedToLoadImage": "فشل تحميل الصورة",
+    "browserNotSupported": "متصفحك لا يدعم عنصر الصوت."
   },
   "rewards": {
     "title": "متجر المكافآت",
